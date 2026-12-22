@@ -1,0 +1,2586 @@
+{
+  "season": "2026",
+  "updatedAt": "2026-12-22T17:00:02.466Z",
+  "byPlayerId": {
+    "1": {
+      "lastCost": 61,
+      "consumedNet": 1067,
+      "lastCumulativeNet": 1067
+    },
+    "2": {
+      "lastCost": 53,
+      "consumedNet": -206,
+      "lastCumulativeNet": -206
+    },
+    "3": {
+      "lastCost": 48,
+      "consumedNet": -53,
+      "lastCumulativeNet": -53
+    },
+    "4": {
+      "lastCost": 73,
+      "consumedNet": -193,
+      "lastCumulativeNet": -193
+    },
+    "5": {
+      "lastCost": 62,
+      "consumedNet": -2674,
+      "lastCumulativeNet": -2674
+    },
+    "6": {
+      "lastCost": 63,
+      "consumedNet": 1478,
+      "lastCumulativeNet": 1478
+    },
+    "7": {
+      "lastCost": 57,
+      "consumedNet": -1286,
+      "lastCumulativeNet": -1286
+    },
+    "8": {
+      "lastCost": 58,
+      "consumedNet": -381,
+      "lastCumulativeNet": -381
+    },
+    "9": {
+      "lastCost": 58,
+      "consumedNet": -376,
+      "lastCumulativeNet": -376
+    },
+    "10": {
+      "lastCost": 59,
+      "consumedNet": -208,
+      "lastCumulativeNet": -208
+    },
+    "11": {
+      "lastCost": 97,
+      "consumedNet": 3760,
+      "lastCumulativeNet": 3760
+    },
+    "12": {
+      "lastCost": 93,
+      "consumedNet": -59,
+      "lastCumulativeNet": -59
+    },
+    "13": {
+      "lastCost": 86,
+      "consumedNet": -785,
+      "lastCumulativeNet": -785
+    },
+    "14": {
+      "lastCost": 88,
+      "consumedNet": -1687,
+      "lastCumulativeNet": -1687
+    },
+    "15": {
+      "lastCost": 75,
+      "consumedNet": -647,
+      "lastCumulativeNet": -647
+    },
+    "16": {
+      "lastCost": 72,
+      "consumedNet": 0,
+      "lastCumulativeNet": 0
+    },
+    "17": {
+      "lastCost": 68,
+      "consumedNet": -205,
+      "lastCumulativeNet": -205
+    },
+    "18": {
+      "lastCost": 52,
+      "consumedNet": -246,
+      "lastCumulativeNet": -246
+    },
+    "19": {
+      "lastCost": 51,
+      "consumedNet": -235,
+      "lastCumulativeNet": -235
+    },
+    "20": {
+      "lastCost": 50,
+      "consumedNet": 30,
+      "lastCumulativeNet": 30
+    },
+    "21": {
+      "lastCost": 49,
+      "consumedNet": 576,
+      "lastCumulativeNet": 576
+    },
+    "22": {
+      "lastCost": 100,
+      "consumedNet": -2682,
+      "lastCumulativeNet": -2682
+    },
+    "23": {
+      "lastCost": 72,
+      "consumedNet": -917,
+      "lastCumulativeNet": -917
+    },
+    "24": {
+      "lastCost": 74,
+      "consumedNet": -201,
+      "lastCumulativeNet": -201
+    },
+    "25": {
+      "lastCost": 60,
+      "consumedNet": -927,
+      "lastCumulativeNet": -927
+    },
+    "26": {
+      "lastCost": 54,
+      "consumedNet": -132,
+      "lastCumulativeNet": -132
+    },
+    "27": {
+      "lastCost": 49,
+      "consumedNet": -3,
+      "lastCumulativeNet": -3
+    },
+    "28": {
+      "lastCost": 74,
+      "consumedNet": -199,
+      "lastCumulativeNet": -199
+    },
+    "29": {
+      "lastCost": 63,
+      "consumedNet": -6722,
+      "lastCumulativeNet": -6722
+    },
+    "30": {
+      "lastCost": 69,
+      "consumedNet": 4290,
+      "lastCumulativeNet": 4290
+    },
+    "31": {
+      "lastCost": 68,
+      "consumedNet": 7770,
+      "lastCumulativeNet": 7770
+    },
+    "32": {
+      "lastCost": 53,
+      "consumedNet": 213,
+      "lastCumulativeNet": 213
+    },
+    "33": {
+      "lastCost": 53,
+      "consumedNet": -15,
+      "lastCumulativeNet": -15
+    },
+    "34": {
+      "lastCost": 54,
+      "consumedNet": -16,
+      "lastCumulativeNet": -16
+    },
+    "35": {
+      "lastCost": 49,
+      "consumedNet": 391,
+      "lastCumulativeNet": 391
+    },
+    "36": {
+      "lastCost": 131,
+      "consumedNet": -13817,
+      "lastCumulativeNet": -13817
+    },
+    "37": {
+      "lastCost": 109,
+      "consumedNet": 16062,
+      "lastCumulativeNet": 16062
+    },
+    "38": {
+      "lastCost": 91,
+      "consumedNet": 498,
+      "lastCumulativeNet": 498
+    },
+    "39": {
+      "lastCost": 76,
+      "consumedNet": -102,
+      "lastCumulativeNet": -102
+    },
+    "40": {
+      "lastCost": 62,
+      "consumedNet": -67,
+      "lastCumulativeNet": -67
+    },
+    "41": {
+      "lastCost": 58,
+      "consumedNet": -2,
+      "lastCumulativeNet": -2
+    },
+    "42": {
+      "lastCost": 52,
+      "consumedNet": -1266,
+      "lastCumulativeNet": -1266
+    },
+    "43": {
+      "lastCost": 53,
+      "consumedNet": -3399,
+      "lastCumulativeNet": -3399
+    },
+    "44": {
+      "lastCost": 47,
+      "consumedNet": -16,
+      "lastCumulativeNet": -16
+    },
+    "45": {
+      "lastCost": 48,
+      "consumedNet": -33,
+      "lastCumulativeNet": -33
+    },
+    "46": {
+      "lastCost": 45,
+      "consumedNet": 17,
+      "lastCumulativeNet": 17
+    },
+    "47": {
+      "lastCost": 108,
+      "consumedNet": 13089,
+      "lastCumulativeNet": 13089
+    },
+    "48": {
+      "lastCost": 78,
+      "consumedNet": -1205,
+      "lastCumulativeNet": -1205
+    },
+    "49": {
+      "lastCost": 75,
+      "consumedNet": 281,
+      "lastCumulativeNet": 281
+    },
+    "50": {
+      "lastCost": 53,
+      "consumedNet": 1852,
+      "lastCumulativeNet": 1852
+    },
+    "51": {
+      "lastCost": 42,
+      "consumedNet": -664,
+      "lastCumulativeNet": -664
+    },
+    "52": {
+      "lastCost": 68,
+      "consumedNet": 3864,
+      "lastCumulativeNet": 3864
+    },
+    "53": {
+      "lastCost": 52,
+      "consumedNet": 1851,
+      "lastCumulativeNet": 1851
+    },
+    "54": {
+      "lastCost": 52,
+      "consumedNet": 1772,
+      "lastCumulativeNet": 1772
+    },
+    "55": {
+      "lastCost": 50,
+      "consumedNet": -1225,
+      "lastCumulativeNet": -1225
+    },
+    "56": {
+      "lastCost": 43,
+      "consumedNet": -904,
+      "lastCumulativeNet": -904
+    },
+    "57": {
+      "lastCost": 41,
+      "consumedNet": 143,
+      "lastCumulativeNet": 143
+    },
+    "58": {
+      "lastCost": 43,
+      "consumedNet": -27,
+      "lastCumulativeNet": -27
+    },
+    "59": {
+      "lastCost": 38,
+      "consumedNet": -384,
+      "lastCumulativeNet": -384
+    },
+    "60": {
+      "lastCost": 38,
+      "consumedNet": 208,
+      "lastCumulativeNet": 208
+    },
+    "61": {
+      "lastCost": 91,
+      "consumedNet": 14042,
+      "lastCumulativeNet": 14042
+    },
+    "62": {
+      "lastCost": 73,
+      "consumedNet": -208,
+      "lastCumulativeNet": -208
+    },
+    "63": {
+      "lastCost": 68,
+      "consumedNet": -1113,
+      "lastCumulativeNet": -1113
+    },
+    "64": {
+      "lastCost": 63,
+      "consumedNet": -52,
+      "lastCumulativeNet": -52
+    },
+    "65": {
+      "lastCost": 55,
+      "consumedNet": 154,
+      "lastCumulativeNet": 154
+    },
+    "66": {
+      "lastCost": 59,
+      "consumedNet": 2448,
+      "lastCumulativeNet": 2448
+    },
+    "67": {
+      "lastCost": 48,
+      "consumedNet": -862,
+      "lastCumulativeNet": -862
+    },
+    "68": {
+      "lastCost": 43,
+      "consumedNet": -23,
+      "lastCumulativeNet": -23
+    },
+    "69": {
+      "lastCost": 89,
+      "consumedNet": -18152,
+      "lastCumulativeNet": -18152
+    },
+    "70": {
+      "lastCost": 63,
+      "consumedNet": -20,
+      "lastCumulativeNet": -20
+    },
+    "71": {
+      "lastCost": 63,
+      "consumedNet": -169,
+      "lastCumulativeNet": -169
+    },
+    "72": {
+      "lastCost": 52,
+      "consumedNet": -58,
+      "lastCumulativeNet": -58
+    },
+    "73": {
+      "lastCost": 50,
+      "consumedNet": -6502,
+      "lastCumulativeNet": -6502
+    },
+    "74": {
+      "lastCost": 49,
+      "consumedNet": 541,
+      "lastCumulativeNet": 541
+    },
+    "75": {
+      "lastCost": 49,
+      "consumedNet": -19,
+      "lastCumulativeNet": -19
+    },
+    "76": {
+      "lastCost": 69,
+      "consumedNet": -1512,
+      "lastCumulativeNet": -1512
+    },
+    "77": {
+      "lastCost": 50,
+      "consumedNet": -765,
+      "lastCumulativeNet": -765
+    },
+    "78": {
+      "lastCost": 53,
+      "consumedNet": -2574,
+      "lastCumulativeNet": -2574
+    },
+    "79": {
+      "lastCost": 54,
+      "consumedNet": -766,
+      "lastCumulativeNet": -766
+    },
+    "80": {
+      "lastCost": 50,
+      "consumedNet": 284,
+      "lastCumulativeNet": 284
+    },
+    "81": {
+      "lastCost": 48,
+      "consumedNet": -98,
+      "lastCumulativeNet": -98
+    },
+    "82": {
+      "lastCost": 43,
+      "consumedNet": -53,
+      "lastCumulativeNet": -53
+    },
+    "83": {
+      "lastCost": 98,
+      "consumedNet": -2649,
+      "lastCumulativeNet": -2649
+    },
+    "84": {
+      "lastCost": 73,
+      "consumedNet": -133,
+      "lastCumulativeNet": -133
+    },
+    "85": {
+      "lastCost": 69,
+      "consumedNet": -255,
+      "lastCumulativeNet": -255
+    },
+    "86": {
+      "lastCost": 67,
+      "consumedNet": -1432,
+      "lastCumulativeNet": -1432
+    },
+    "87": {
+      "lastCost": 62,
+      "consumedNet": -28,
+      "lastCumulativeNet": -28
+    },
+    "88": {
+      "lastCost": 52,
+      "consumedNet": -78,
+      "lastCumulativeNet": -78
+    },
+    "89": {
+      "lastCost": 50,
+      "consumedNet": -181,
+      "lastCumulativeNet": -181
+    },
+    "90": {
+      "lastCost": 52,
+      "consumedNet": -7114,
+      "lastCumulativeNet": -7114
+    },
+    "91": {
+      "lastCost": 52,
+      "consumedNet": -156,
+      "lastCumulativeNet": -156
+    },
+    "92": {
+      "lastCost": 48,
+      "consumedNet": -1794,
+      "lastCumulativeNet": -1794
+    },
+    "93": {
+      "lastCost": 48,
+      "consumedNet": -6,
+      "lastCumulativeNet": -6
+    },
+    "94": {
+      "lastCost": 44,
+      "consumedNet": -28,
+      "lastCumulativeNet": -28
+    },
+    "95": {
+      "lastCost": 79,
+      "consumedNet": -10645,
+      "lastCumulativeNet": -10645
+    },
+    "96": {
+      "lastCost": 62,
+      "consumedNet": -394,
+      "lastCumulativeNet": -394
+    },
+    "97": {
+      "lastCost": 63,
+      "consumedNet": -36,
+      "lastCumulativeNet": -36
+    },
+    "98": {
+      "lastCost": 44,
+      "consumedNet": -62,
+      "lastCumulativeNet": -62
+    },
+    "99": {
+      "lastCost": 53,
+      "consumedNet": 6394,
+      "lastCumulativeNet": 6394
+    },
+    "100": {
+      "lastCost": 47,
+      "consumedNet": -922,
+      "lastCumulativeNet": -922
+    },
+    "101": {
+      "lastCost": 43,
+      "consumedNet": -38,
+      "lastCumulativeNet": -38
+    },
+    "102": {
+      "lastCost": 62,
+      "consumedNet": 14937,
+      "lastCumulativeNet": 14937
+    },
+    "103": {
+      "lastCost": 53,
+      "consumedNet": -864,
+      "lastCumulativeNet": -864
+    },
+    "104": {
+      "lastCost": 54,
+      "consumedNet": -248,
+      "lastCumulativeNet": -248
+    },
+    "105": {
+      "lastCost": 49,
+      "consumedNet": 23,
+      "lastCumulativeNet": 23
+    },
+    "106": {
+      "lastCost": 44,
+      "consumedNet": -865,
+      "lastCumulativeNet": -865
+    },
+    "107": {
+      "lastCost": 48,
+      "consumedNet": -591,
+      "lastCumulativeNet": -591
+    },
+    "108": {
+      "lastCost": 48,
+      "consumedNet": -23,
+      "lastCumulativeNet": -23
+    },
+    "109": {
+      "lastCost": 49,
+      "consumedNet": -20,
+      "lastCumulativeNet": -20
+    },
+    "110": {
+      "lastCost": 47,
+      "consumedNet": -146,
+      "lastCumulativeNet": -146
+    },
+    "111": {
+      "lastCost": 79,
+      "consumedNet": -92,
+      "lastCumulativeNet": -92
+    },
+    "112": {
+      "lastCost": 68,
+      "consumedNet": -635,
+      "lastCumulativeNet": -635
+    },
+    "113": {
+      "lastCost": 69,
+      "consumedNet": 112,
+      "lastCumulativeNet": 112
+    },
+    "114": {
+      "lastCost": 64,
+      "consumedNet": -31,
+      "lastCumulativeNet": -31
+    },
+    "115": {
+      "lastCost": 62,
+      "consumedNet": 34,
+      "lastCumulativeNet": 34
+    },
+    "116": {
+      "lastCost": 58,
+      "consumedNet": -69,
+      "lastCumulativeNet": -69
+    },
+    "117": {
+      "lastCost": 53,
+      "consumedNet": -20,
+      "lastCumulativeNet": -20
+    },
+    "118": {
+      "lastCost": 52,
+      "consumedNet": 8850,
+      "lastCumulativeNet": 8850
+    },
+    "119": {
+      "lastCost": 67,
+      "consumedNet": -611,
+      "lastCumulativeNet": -611
+    },
+    "120": {
+      "lastCost": 62,
+      "consumedNet": -622,
+      "lastCumulativeNet": -622
+    },
+    "121": {
+      "lastCost": 64,
+      "consumedNet": 6947,
+      "lastCumulativeNet": 6947
+    },
+    "122": {
+      "lastCost": 52,
+      "consumedNet": -86,
+      "lastCumulativeNet": -86
+    },
+    "123": {
+      "lastCost": 48,
+      "consumedNet": -1790,
+      "lastCumulativeNet": -1790
+    },
+    "124": {
+      "lastCost": 50,
+      "consumedNet": 140,
+      "lastCumulativeNet": 140
+    },
+    "125": {
+      "lastCost": 50,
+      "consumedNet": 876,
+      "lastCumulativeNet": 876
+    },
+    "126": {
+      "lastCost": 46,
+      "consumedNet": -733,
+      "lastCumulativeNet": -733
+    },
+    "127": {
+      "lastCost": 54,
+      "consumedNet": 50,
+      "lastCumulativeNet": 50
+    },
+    "128": {
+      "lastCost": 57,
+      "consumedNet": 1965,
+      "lastCumulativeNet": 1965
+    },
+    "129": {
+      "lastCost": 52,
+      "consumedNet": 1731,
+      "lastCumulativeNet": 1731
+    },
+    "130": {
+      "lastCost": 46,
+      "consumedNet": -250,
+      "lastCumulativeNet": -250
+    },
+    "131": {
+      "lastCost": 48,
+      "consumedNet": -15,
+      "lastCumulativeNet": -15
+    },
+    "132": {
+      "lastCost": 42,
+      "consumedNet": -129,
+      "lastCumulativeNet": -129
+    },
+    "133": {
+      "lastCost": 42,
+      "consumedNet": -75,
+      "lastCumulativeNet": -75
+    },
+    "134": {
+      "lastCost": 43,
+      "consumedNet": -33,
+      "lastCumulativeNet": -33
+    },
+    "135": {
+      "lastCost": 47,
+      "consumedNet": 2227,
+      "lastCumulativeNet": 2227
+    },
+    "136": {
+      "lastCost": 39,
+      "consumedNet": -60,
+      "lastCumulativeNet": -60
+    },
+    "137": {
+      "lastCost": 85,
+      "consumedNet": 293,
+      "lastCumulativeNet": 293
+    },
+    "138": {
+      "lastCost": 82,
+      "consumedNet": -278,
+      "lastCumulativeNet": -278
+    },
+    "139": {
+      "lastCost": 79,
+      "consumedNet": -484,
+      "lastCumulativeNet": -484
+    },
+    "140": {
+      "lastCost": 87,
+      "consumedNet": 8077,
+      "lastCumulativeNet": 8077
+    },
+    "141": {
+      "lastCost": 63,
+      "consumedNet": -45,
+      "lastCumulativeNet": -45
+    },
+    "142": {
+      "lastCost": 63,
+      "consumedNet": -96,
+      "lastCumulativeNet": -96
+    },
+    "143": {
+      "lastCost": 56,
+      "consumedNet": -71,
+      "lastCumulativeNet": -71
+    },
+    "144": {
+      "lastCost": 57,
+      "consumedNet": -112,
+      "lastCumulativeNet": -112
+    },
+    "145": {
+      "lastCost": 59,
+      "consumedNet": -5310,
+      "lastCumulativeNet": -5310
+    },
+    "146": {
+      "lastCost": 54,
+      "consumedNet": -23,
+      "lastCumulativeNet": -23
+    },
+    "147": {
+      "lastCost": 57,
+      "consumedNet": 1778,
+      "lastCumulativeNet": 1778
+    },
+    "148": {
+      "lastCost": 54,
+      "consumedNet": -7,
+      "lastCumulativeNet": -7
+    },
+    "149": {
+      "lastCost": 43,
+      "consumedNet": -16,
+      "lastCumulativeNet": -16
+    },
+    "150": {
+      "lastCost": 82,
+      "consumedNet": -96,
+      "lastCumulativeNet": -96
+    },
+    "151": {
+      "lastCost": 83,
+      "consumedNet": 8161,
+      "lastCumulativeNet": 8161
+    },
+    "152": {
+      "lastCost": 58,
+      "consumedNet": -52,
+      "lastCumulativeNet": -52
+    },
+    "153": {
+      "lastCost": 61,
+      "consumedNet": 4983,
+      "lastCumulativeNet": 4983
+    },
+    "154": {
+      "lastCost": 52,
+      "consumedNet": -701,
+      "lastCumulativeNet": -701
+    },
+    "155": {
+      "lastCost": 50,
+      "consumedNet": -9,
+      "lastCumulativeNet": -9
+    },
+    "156": {
+      "lastCost": 66,
+      "consumedNet": -1610,
+      "lastCumulativeNet": -1610
+    },
+    "157": {
+      "lastCost": 64,
+      "consumedNet": -790,
+      "lastCumulativeNet": -790
+    },
+    "158": {
+      "lastCost": 52,
+      "consumedNet": -1836,
+      "lastCumulativeNet": -1836
+    },
+    "159": {
+      "lastCost": 60,
+      "consumedNet": 4504,
+      "lastCumulativeNet": 4504
+    },
+    "160": {
+      "lastCost": 59,
+      "consumedNet": 4635,
+      "lastCumulativeNet": 4635
+    },
+    "161": {
+      "lastCost": 54,
+      "consumedNet": -16,
+      "lastCumulativeNet": -16
+    },
+    "162": {
+      "lastCost": 54,
+      "consumedNet": 1174,
+      "lastCumulativeNet": 1174
+    },
+    "163": {
+      "lastCost": 84,
+      "consumedNet": -507,
+      "lastCumulativeNet": -507
+    },
+    "164": {
+      "lastCost": 72,
+      "consumedNet": -263,
+      "lastCumulativeNet": -263
+    },
+    "165": {
+      "lastCost": 74,
+      "consumedNet": 126,
+      "lastCumulativeNet": 126
+    },
+    "166": {
+      "lastCost": 75,
+      "consumedNet": -367,
+      "lastCumulativeNet": -367
+    },
+    "167": {
+      "lastCost": 84,
+      "consumedNet": 23234,
+      "lastCumulativeNet": 23234
+    },
+    "168": {
+      "lastCost": 65,
+      "consumedNet": 1222,
+      "lastCumulativeNet": 1222
+    },
+    "169": {
+      "lastCost": 51,
+      "consumedNet": -1330,
+      "lastCumulativeNet": -1330
+    },
+    "170": {
+      "lastCost": 51,
+      "consumedNet": -63,
+      "lastCumulativeNet": -63
+    },
+    "171": {
+      "lastCost": 52,
+      "consumedNet": -21,
+      "lastCumulativeNet": -21
+    },
+    "172": {
+      "lastCost": 50,
+      "consumedNet": -106,
+      "lastCumulativeNet": -106
+    },
+    "173": {
+      "lastCost": 43,
+      "consumedNet": -104,
+      "lastCumulativeNet": -104
+    },
+    "174": {
+      "lastCost": 102,
+      "consumedNet": 16070,
+      "lastCumulativeNet": 16070
+    },
+    "175": {
+      "lastCost": 57,
+      "consumedNet": -577,
+      "lastCumulativeNet": -577
+    },
+    "176": {
+      "lastCost": 58,
+      "consumedNet": -65,
+      "lastCumulativeNet": -65
+    },
+    "177": {
+      "lastCost": 45,
+      "consumedNet": 524,
+      "lastCumulativeNet": 524
+    },
+    "178": {
+      "lastCost": 45,
+      "consumedNet": 84,
+      "lastCumulativeNet": 84
+    },
+    "179": {
+      "lastCost": 46,
+      "consumedNet": -649,
+      "lastCumulativeNet": -649
+    },
+    "180": {
+      "lastCost": 43,
+      "consumedNet": -143,
+      "lastCumulativeNet": -143
+    },
+    "181": {
+      "lastCost": 41,
+      "consumedNet": -39,
+      "lastCumulativeNet": -39
+    },
+    "182": {
+      "lastCost": 42,
+      "consumedNet": -37,
+      "lastCumulativeNet": -37
+    },
+    "183": {
+      "lastCost": 52,
+      "consumedNet": 1320,
+      "lastCumulativeNet": 1320
+    },
+    "184": {
+      "lastCost": 44,
+      "consumedNet": 23,
+      "lastCumulativeNet": 23
+    },
+    "185": {
+      "lastCost": 41,
+      "consumedNet": -33,
+      "lastCumulativeNet": -33
+    },
+    "186": {
+      "lastCost": 50,
+      "consumedNet": -233,
+      "lastCumulativeNet": -233
+    },
+    "187": {
+      "lastCost": 60,
+      "consumedNet": -469,
+      "lastCumulativeNet": -469
+    },
+    "188": {
+      "lastCost": 63,
+      "consumedNet": 8748,
+      "lastCumulativeNet": 8748
+    },
+    "189": {
+      "lastCost": 55,
+      "consumedNet": -90,
+      "lastCumulativeNet": -90
+    },
+    "190": {
+      "lastCost": 48,
+      "consumedNet": -62,
+      "lastCumulativeNet": -62
+    },
+    "191": {
+      "lastCost": 47,
+      "consumedNet": -257,
+      "lastCumulativeNet": -257
+    },
+    "192": {
+      "lastCost": 48,
+      "consumedNet": -11,
+      "lastCumulativeNet": -11
+    },
+    "193": {
+      "lastCost": 48,
+      "consumedNet": -3,
+      "lastCumulativeNet": -3
+    },
+    "194": {
+      "lastCost": 45,
+      "consumedNet": 82,
+      "lastCumulativeNet": 82
+    },
+    "195": {
+      "lastCost": 38,
+      "consumedNet": -131,
+      "lastCumulativeNet": -131
+    },
+    "196": {
+      "lastCost": 53,
+      "consumedNet": -48,
+      "lastCumulativeNet": -48
+    },
+    "197": {
+      "lastCost": 52,
+      "consumedNet": -60,
+      "lastCumulativeNet": -60
+    },
+    "198": {
+      "lastCost": 49,
+      "consumedNet": -124,
+      "lastCumulativeNet": -124
+    },
+    "199": {
+      "lastCost": 51,
+      "consumedNet": 4967,
+      "lastCumulativeNet": 4967
+    },
+    "200": {
+      "lastCost": 42,
+      "consumedNet": 158,
+      "lastCumulativeNet": 158
+    },
+    "201": {
+      "lastCost": 53,
+      "consumedNet": -4595,
+      "lastCumulativeNet": -4595
+    },
+    "202": {
+      "lastCost": 49,
+      "consumedNet": -24,
+      "lastCumulativeNet": -24
+    },
+    "203": {
+      "lastCost": 59,
+      "consumedNet": -1041,
+      "lastCumulativeNet": -1041
+    },
+    "204": {
+      "lastCost": 56,
+      "consumedNet": -1485,
+      "lastCumulativeNet": -1485
+    },
+    "205": {
+      "lastCost": 53,
+      "consumedNet": 55,
+      "lastCumulativeNet": 55
+    },
+    "206": {
+      "lastCost": 52,
+      "consumedNet": -3544,
+      "lastCumulativeNet": -3544
+    },
+    "207": {
+      "lastCost": 52,
+      "consumedNet": -4946,
+      "lastCumulativeNet": -4946
+    },
+    "208": {
+      "lastCost": 53,
+      "consumedNet": 2,
+      "lastCumulativeNet": 2
+    },
+    "209": {
+      "lastCost": 45,
+      "consumedNet": -1055,
+      "lastCumulativeNet": -1055
+    },
+    "210": {
+      "lastCost": 42,
+      "consumedNet": 433,
+      "lastCumulativeNet": 433
+    },
+    "211": {
+      "lastCost": 43,
+      "consumedNet": 259,
+      "lastCumulativeNet": 259
+    },
+    "212": {
+      "lastCost": 78,
+      "consumedNet": -2781,
+      "lastCumulativeNet": -2781
+    },
+    "213": {
+      "lastCost": 73,
+      "consumedNet": 2168,
+      "lastCumulativeNet": 2168
+    },
+    "214": {
+      "lastCost": 64,
+      "consumedNet": -16618,
+      "lastCumulativeNet": -16618
+    },
+    "215": {
+      "lastCost": 60,
+      "consumedNet": 2917,
+      "lastCumulativeNet": 2917
+    },
+    "216": {
+      "lastCost": 59,
+      "consumedNet": -578,
+      "lastCumulativeNet": -578
+    },
+    "217": {
+      "lastCost": 56,
+      "consumedNet": -450,
+      "lastCumulativeNet": -450
+    },
+    "218": {
+      "lastCost": 52,
+      "consumedNet": -83,
+      "lastCumulativeNet": -83
+    },
+    "219": {
+      "lastCost": 54,
+      "consumedNet": 3,
+      "lastCumulativeNet": 3
+    },
+    "220": {
+      "lastCost": 48,
+      "consumedNet": -321,
+      "lastCumulativeNet": -321
+    },
+    "221": {
+      "lastCost": 49,
+      "consumedNet": -3,
+      "lastCumulativeNet": -3
+    },
+    "222": {
+      "lastCost": 47,
+      "consumedNet": 2,
+      "lastCumulativeNet": 2
+    },
+    "223": {
+      "lastCost": 48,
+      "consumedNet": 50,
+      "lastCumulativeNet": 50
+    },
+    "224": {
+      "lastCost": 46,
+      "consumedNet": -3,
+      "lastCumulativeNet": -3
+    },
+    "225": {
+      "lastCost": 44,
+      "consumedNet": -45,
+      "lastCumulativeNet": -45
+    },
+    "226": {
+      "lastCost": 44,
+      "consumedNet": 7,
+      "lastCumulativeNet": 7
+    },
+    "227": {
+      "lastCost": 42,
+      "consumedNet": 14,
+      "lastCumulativeNet": 14
+    },
+    "228": {
+      "lastCost": 66,
+      "consumedNet": -1576,
+      "lastCumulativeNet": -1576
+    },
+    "229": {
+      "lastCost": 62,
+      "consumedNet": -685,
+      "lastCumulativeNet": -685
+    },
+    "230": {
+      "lastCost": 57,
+      "consumedNet": -2122,
+      "lastCumulativeNet": -2122
+    },
+    "231": {
+      "lastCost": 54,
+      "consumedNet": -109,
+      "lastCumulativeNet": -109
+    },
+    "232": {
+      "lastCost": 54,
+      "consumedNet": -131,
+      "lastCumulativeNet": -131
+    },
+    "233": {
+      "lastCost": 62,
+      "consumedNet": -7285,
+      "lastCumulativeNet": -7285
+    },
+    "234": {
+      "lastCost": 58,
+      "consumedNet": -680,
+      "lastCumulativeNet": -680
+    },
+    "235": {
+      "lastCost": 56,
+      "consumedNet": -15784,
+      "lastCumulativeNet": -15784
+    },
+    "236": {
+      "lastCost": 57,
+      "consumedNet": -2703,
+      "lastCumulativeNet": -2703
+    },
+    "237": {
+      "lastCost": 61,
+      "consumedNet": 3,
+      "lastCumulativeNet": 3
+    },
+    "238": {
+      "lastCost": 54,
+      "consumedNet": -22,
+      "lastCumulativeNet": -22
+    },
+    "239": {
+      "lastCost": 53,
+      "consumedNet": -91,
+      "lastCumulativeNet": -91
+    },
+    "240": {
+      "lastCost": 52,
+      "consumedNet": 720,
+      "lastCumulativeNet": 720
+    },
+    "241": {
+      "lastCost": 53,
+      "consumedNet": -32,
+      "lastCumulativeNet": -32
+    },
+    "242": {
+      "lastCost": 107,
+      "consumedNet": -20017,
+      "lastCumulativeNet": -20017
+    },
+    "243": {
+      "lastCost": 75,
+      "consumedNet": -1029,
+      "lastCumulativeNet": -1029
+    },
+    "244": {
+      "lastCost": 74,
+      "consumedNet": -5,
+      "lastCumulativeNet": -5
+    },
+    "245": {
+      "lastCost": 60,
+      "consumedNet": -3249,
+      "lastCumulativeNet": -3249
+    },
+    "246": {
+      "lastCost": 59,
+      "consumedNet": -22,
+      "lastCumulativeNet": -22
+    },
+    "247": {
+      "lastCost": 59,
+      "consumedNet": -139,
+      "lastCumulativeNet": -139
+    },
+    "248": {
+      "lastCost": 58,
+      "consumedNet": -830,
+      "lastCumulativeNet": -830
+    },
+    "249": {
+      "lastCost": 54,
+      "consumedNet": -16,
+      "lastCumulativeNet": -16
+    },
+    "250": {
+      "lastCost": 44,
+      "consumedNet": -658,
+      "lastCumulativeNet": -658
+    },
+    "251": {
+      "lastCost": 43,
+      "consumedNet": -27,
+      "lastCumulativeNet": -27
+    },
+    "252": {
+      "lastCost": 40,
+      "consumedNet": 1169,
+      "lastCumulativeNet": 1169
+    },
+    "253": {
+      "lastCost": 73,
+      "consumedNet": -3499,
+      "lastCumulativeNet": -3499
+    },
+    "254": {
+      "lastCost": 62,
+      "consumedNet": -4510,
+      "lastCumulativeNet": -4510
+    },
+    "255": {
+      "lastCost": 45,
+      "consumedNet": 667,
+      "lastCumulativeNet": 667
+    },
+    "256": {
+      "lastCost": 45,
+      "consumedNet": -64,
+      "lastCumulativeNet": -64
+    },
+    "257": {
+      "lastCost": 54,
+      "consumedNet": -142,
+      "lastCumulativeNet": -142
+    },
+    "258": {
+      "lastCost": 52,
+      "consumedNet": -35,
+      "lastCumulativeNet": -35
+    },
+    "259": {
+      "lastCost": 47,
+      "consumedNet": -28,
+      "lastCumulativeNet": -28
+    },
+    "260": {
+      "lastCost": 43,
+      "consumedNet": -49,
+      "lastCumulativeNet": -49
+    },
+    "261": {
+      "lastCost": 40,
+      "consumedNet": -1603,
+      "lastCumulativeNet": -1603
+    },
+    "262": {
+      "lastCost": 43,
+      "consumedNet": 606,
+      "lastCumulativeNet": 606
+    },
+    "263": {
+      "lastCost": 42,
+      "consumedNet": -58,
+      "lastCumulativeNet": -58
+    },
+    "264": {
+      "lastCost": 38,
+      "consumedNet": -1205,
+      "lastCumulativeNet": -1205
+    },
+    "265": {
+      "lastCost": 39,
+      "consumedNet": 50,
+      "lastCumulativeNet": 50
+    },
+    "266": {
+      "lastCost": 58,
+      "consumedNet": -84,
+      "lastCumulativeNet": -84
+    },
+    "267": {
+      "lastCost": 54,
+      "consumedNet": 1192,
+      "lastCumulativeNet": 1192
+    },
+    "268": {
+      "lastCost": 53,
+      "consumedNet": -4,
+      "lastCumulativeNet": -4
+    },
+    "269": {
+      "lastCost": 50,
+      "consumedNet": -89,
+      "lastCumulativeNet": -89
+    },
+    "270": {
+      "lastCost": 51,
+      "consumedNet": 1026,
+      "lastCumulativeNet": 1026
+    },
+    "271": {
+      "lastCost": 48,
+      "consumedNet": -23,
+      "lastCumulativeNet": -23
+    },
+    "272": {
+      "lastCost": 47,
+      "consumedNet": -409,
+      "lastCumulativeNet": -409
+    },
+    "273": {
+      "lastCost": 43,
+      "consumedNet": -17,
+      "lastCumulativeNet": -17
+    },
+    "274": {
+      "lastCost": 45,
+      "consumedNet": -10,
+      "lastCumulativeNet": -10
+    },
+    "275": {
+      "lastCost": 43,
+      "consumedNet": -3,
+      "lastCumulativeNet": -3
+    },
+    "276": {
+      "lastCost": 45,
+      "consumedNet": 3,
+      "lastCumulativeNet": 3
+    },
+    "277": {
+      "lastCost": 61,
+      "consumedNet": -993,
+      "lastCumulativeNet": -993
+    },
+    "278": {
+      "lastCost": 52,
+      "consumedNet": -345,
+      "lastCumulativeNet": -345
+    },
+    "279": {
+      "lastCost": 47,
+      "consumedNet": -15,
+      "lastCumulativeNet": -15
+    },
+    "280": {
+      "lastCost": 44,
+      "consumedNet": -4549,
+      "lastCumulativeNet": -4549
+    },
+    "281": {
+      "lastCost": 45,
+      "consumedNet": -754,
+      "lastCumulativeNet": -754
+    },
+    "282": {
+      "lastCost": 40,
+      "consumedNet": 2035,
+      "lastCumulativeNet": 2035
+    },
+    "283": {
+      "lastCost": 40,
+      "consumedNet": -8815,
+      "lastCumulativeNet": -8815
+    },
+    "284": {
+      "lastCost": 49,
+      "consumedNet": -408,
+      "lastCumulativeNet": -408
+    },
+    "285": {
+      "lastCost": 50,
+      "consumedNet": -44,
+      "lastCumulativeNet": -44
+    },
+    "286": {
+      "lastCost": 42,
+      "consumedNet": -37,
+      "lastCumulativeNet": -37
+    },
+    "287": {
+      "lastCost": 42,
+      "consumedNet": -942,
+      "lastCumulativeNet": -942
+    },
+    "288": {
+      "lastCost": 43,
+      "consumedNet": -95,
+      "lastCumulativeNet": -95
+    },
+    "289": {
+      "lastCost": 45,
+      "consumedNet": -14,
+      "lastCumulativeNet": -14
+    },
+    "290": {
+      "lastCost": 39,
+      "consumedNet": -2563,
+      "lastCumulativeNet": -2563
+    },
+    "291": {
+      "lastCost": 38,
+      "consumedNet": -14,
+      "lastCumulativeNet": -14
+    },
+    "292": {
+      "lastCost": 45,
+      "consumedNet": 195,
+      "lastCumulativeNet": 195
+    },
+    "293": {
+      "lastCost": 58,
+      "consumedNet": -2181,
+      "lastCumulativeNet": -2181
+    },
+    "294": {
+      "lastCost": 53,
+      "consumedNet": -645,
+      "lastCumulativeNet": -645
+    },
+    "295": {
+      "lastCost": 52,
+      "consumedNet": -70,
+      "lastCumulativeNet": -70
+    },
+    "296": {
+      "lastCost": 47,
+      "consumedNet": -125,
+      "lastCumulativeNet": -125
+    },
+    "297": {
+      "lastCost": 49,
+      "consumedNet": -84,
+      "lastCumulativeNet": -84
+    },
+    "298": {
+      "lastCost": 44,
+      "consumedNet": -8,
+      "lastCumulativeNet": -8
+    },
+    "299": {
+      "lastCost": 42,
+      "consumedNet": -75,
+      "lastCumulativeNet": -75
+    },
+    "300": {
+      "lastCost": 45,
+      "consumedNet": -20,
+      "lastCumulativeNet": -20
+    },
+    "301": {
+      "lastCost": 45,
+      "consumedNet": -3,
+      "lastCumulativeNet": -3
+    },
+    "302": {
+      "lastCost": 60,
+      "consumedNet": -918,
+      "lastCumulativeNet": -918
+    },
+    "303": {
+      "lastCost": 53,
+      "consumedNet": -3,
+      "lastCumulativeNet": -3
+    },
+    "304": {
+      "lastCost": 48,
+      "consumedNet": -28,
+      "lastCumulativeNet": -28
+    },
+    "305": {
+      "lastCost": 43,
+      "consumedNet": -100,
+      "lastCumulativeNet": -100
+    },
+    "306": {
+      "lastCost": 46,
+      "consumedNet": 1122,
+      "lastCumulativeNet": 1122
+    },
+    "307": {
+      "lastCost": 59,
+      "consumedNet": -3241,
+      "lastCumulativeNet": -3241
+    },
+    "308": {
+      "lastCost": 51,
+      "consumedNet": 1258,
+      "lastCumulativeNet": 1258
+    },
+    "309": {
+      "lastCost": 46,
+      "consumedNet": 583,
+      "lastCumulativeNet": 583
+    },
+    "310": {
+      "lastCost": 43,
+      "consumedNet": 58,
+      "lastCumulativeNet": 58
+    },
+    "311": {
+      "lastCost": 44,
+      "consumedNet": -398,
+      "lastCumulativeNet": -398
+    },
+    "312": {
+      "lastCost": 43,
+      "consumedNet": -22,
+      "lastCumulativeNet": -22
+    },
+    "313": {
+      "lastCost": 44,
+      "consumedNet": 143,
+      "lastCumulativeNet": 143
+    },
+    "314": {
+      "lastCost": 44,
+      "consumedNet": -1,
+      "lastCumulativeNet": -1
+    },
+    "315": {
+      "lastCost": 38,
+      "consumedNet": -142,
+      "lastCumulativeNet": -142
+    },
+    "316": {
+      "lastCost": 39,
+      "consumedNet": 6,
+      "lastCumulativeNet": 6
+    },
+    "317": {
+      "lastCost": 71,
+      "consumedNet": -902,
+      "lastCumulativeNet": -902
+    },
+    "318": {
+      "lastCost": 74,
+      "consumedNet": 2260,
+      "lastCumulativeNet": 2260
+    },
+    "319": {
+      "lastCost": 53,
+      "consumedNet": 31,
+      "lastCumulativeNet": 31
+    },
+    "320": {
+      "lastCost": 49,
+      "consumedNet": -19,
+      "lastCumulativeNet": -19
+    },
+    "321": {
+      "lastCost": 49,
+      "consumedNet": -7,
+      "lastCumulativeNet": -7
+    },
+    "322": {
+      "lastCost": 50,
+      "consumedNet": 13,
+      "lastCumulativeNet": 13
+    },
+    "323": {
+      "lastCost": 43,
+      "consumedNet": -2065,
+      "lastCumulativeNet": -2065
+    },
+    "324": {
+      "lastCost": 41,
+      "consumedNet": -146,
+      "lastCumulativeNet": -146
+    },
+    "325": {
+      "lastCost": 43,
+      "consumedNet": -49,
+      "lastCumulativeNet": -49
+    },
+    "326": {
+      "lastCost": 43,
+      "consumedNet": -46,
+      "lastCumulativeNet": -46
+    },
+    "327": {
+      "lastCost": 45,
+      "consumedNet": 230,
+      "lastCumulativeNet": 230
+    },
+    "328": {
+      "lastCost": 52,
+      "consumedNet": 5,
+      "lastCumulativeNet": 5
+    },
+    "329": {
+      "lastCost": 47,
+      "consumedNet": -11,
+      "lastCumulativeNet": -11
+    },
+    "330": {
+      "lastCost": 42,
+      "consumedNet": -476,
+      "lastCumulativeNet": -476
+    },
+    "331": {
+      "lastCost": 50,
+      "consumedNet": 140,
+      "lastCumulativeNet": 140
+    },
+    "332": {
+      "lastCost": 42,
+      "consumedNet": -87,
+      "lastCumulativeNet": -87
+    },
+    "333": {
+      "lastCost": 40,
+      "consumedNet": -274,
+      "lastCumulativeNet": -274
+    },
+    "334": {
+      "lastCost": 40,
+      "consumedNet": 664,
+      "lastCumulativeNet": 664
+    },
+    "335": {
+      "lastCost": 45,
+      "consumedNet": 607,
+      "lastCumulativeNet": 607
+    },
+    "336": {
+      "lastCost": 47,
+      "consumedNet": -116,
+      "lastCumulativeNet": -116
+    },
+    "337": {
+      "lastCost": 42,
+      "consumedNet": 1050,
+      "lastCumulativeNet": 1050
+    },
+    "338": {
+      "lastCost": 44,
+      "consumedNet": 1468,
+      "lastCumulativeNet": 1468
+    },
+    "339": {
+      "lastCost": 42,
+      "consumedNet": 1048,
+      "lastCumulativeNet": 1048
+    },
+    "340": {
+      "lastCost": 43,
+      "consumedNet": -12,
+      "lastCumulativeNet": -12
+    },
+    "341": {
+      "lastCost": 43,
+      "consumedNet": -19,
+      "lastCumulativeNet": -19
+    },
+    "342": {
+      "lastCost": 42,
+      "consumedNet": -29,
+      "lastCumulativeNet": -29
+    },
+    "343": {
+      "lastCost": 40,
+      "consumedNet": 1102,
+      "lastCumulativeNet": 1102
+    },
+    "344": {
+      "lastCost": 39,
+      "consumedNet": 22,
+      "lastCumulativeNet": 22
+    },
+    "345": {
+      "lastCost": 62,
+      "consumedNet": 1416,
+      "lastCumulativeNet": 1416
+    },
+    "346": {
+      "lastCost": 58,
+      "consumedNet": -84,
+      "lastCumulativeNet": -84
+    },
+    "347": {
+      "lastCost": 45,
+      "consumedNet": 185,
+      "lastCumulativeNet": 185
+    },
+    "348": {
+      "lastCost": 44,
+      "consumedNet": -19,
+      "lastCumulativeNet": -19
+    },
+    "349": {
+      "lastCost": 44,
+      "consumedNet": -2,
+      "lastCumulativeNet": -2
+    },
+    "350": {
+      "lastCost": 47,
+      "consumedNet": 1357,
+      "lastCumulativeNet": 1357
+    },
+    "351": {
+      "lastCost": 44,
+      "consumedNet": 12,
+      "lastCumulativeNet": 12
+    },
+    "352": {
+      "lastCost": 42,
+      "consumedNet": 0,
+      "lastCumulativeNet": 0
+    },
+    "353": {
+      "lastCost": 38,
+      "consumedNet": -1096,
+      "lastCumulativeNet": -1096
+    },
+    "354": {
+      "lastCost": 61,
+      "consumedNet": -81,
+      "lastCumulativeNet": -81
+    },
+    "355": {
+      "lastCost": 54,
+      "consumedNet": 599,
+      "lastCumulativeNet": 599
+    },
+    "356": {
+      "lastCost": 47,
+      "consumedNet": 310,
+      "lastCumulativeNet": 310
+    },
+    "357": {
+      "lastCost": 44,
+      "consumedNet": 20,
+      "lastCumulativeNet": 20
+    },
+    "358": {
+      "lastCost": 43,
+      "consumedNet": 112,
+      "lastCumulativeNet": 112
+    },
+    "359": {
+      "lastCost": 48,
+      "consumedNet": 3730,
+      "lastCumulativeNet": 3730
+    },
+    "360": {
+      "lastCost": 40,
+      "consumedNet": 312,
+      "lastCumulativeNet": 312
+    },
+    "361": {
+      "lastCost": 54,
+      "consumedNet": 4050,
+      "lastCumulativeNet": 4050
+    },
+    "362": {
+      "lastCost": 44,
+      "consumedNet": -42,
+      "lastCumulativeNet": -42
+    },
+    "363": {
+      "lastCost": 46,
+      "consumedNet": 1433,
+      "lastCumulativeNet": 1433
+    },
+    "364": {
+      "lastCost": 43,
+      "consumedNet": 60,
+      "lastCumulativeNet": 60
+    },
+    "365": {
+      "lastCost": 44,
+      "consumedNet": 1899,
+      "lastCumulativeNet": 1899
+    },
+    "366": {
+      "lastCost": 46,
+      "consumedNet": 5479,
+      "lastCumulativeNet": 5479
+    },
+    "367": {
+      "lastCost": 39,
+      "consumedNet": 513,
+      "lastCumulativeNet": 513
+    },
+    "368": {
+      "lastCost": 40,
+      "consumedNet": -12,
+      "lastCumulativeNet": -12
+    },
+    "369": {
+      "lastCost": 39,
+      "consumedNet": 37,
+      "lastCumulativeNet": 37
+    },
+    "370": {
+      "lastCost": 39,
+      "consumedNet": -23,
+      "lastCumulativeNet": -23
+    },
+    "371": {
+      "lastCost": 61,
+      "consumedNet": 4957,
+      "lastCumulativeNet": 4957
+    },
+    "372": {
+      "lastCost": 52,
+      "consumedNet": -291,
+      "lastCumulativeNet": -291
+    },
+    "373": {
+      "lastCost": 49,
+      "consumedNet": 110,
+      "lastCumulativeNet": 110
+    },
+    "374": {
+      "lastCost": 49,
+      "consumedNet": 34,
+      "lastCumulativeNet": 34
+    },
+    "375": {
+      "lastCost": 48,
+      "consumedNet": -14,
+      "lastCumulativeNet": -14
+    },
+    "376": {
+      "lastCost": 50,
+      "consumedNet": 283,
+      "lastCumulativeNet": 283
+    },
+    "377": {
+      "lastCost": 44,
+      "consumedNet": 91,
+      "lastCumulativeNet": 91
+    },
+    "378": {
+      "lastCost": 45,
+      "consumedNet": 402,
+      "lastCumulativeNet": 402
+    },
+    "379": {
+      "lastCost": 65,
+      "consumedNet": 1154,
+      "lastCumulativeNet": 1154
+    },
+    "380": {
+      "lastCost": 42,
+      "consumedNet": -986,
+      "lastCumulativeNet": -986
+    },
+    "381": {
+      "lastCost": 57,
+      "consumedNet": -3240,
+      "lastCumulativeNet": -3240
+    },
+    "382": {
+      "lastCost": 55,
+      "consumedNet": 901,
+      "lastCumulativeNet": 901
+    },
+    "383": {
+      "lastCost": 48,
+      "consumedNet": -282,
+      "lastCumulativeNet": -282
+    },
+    "384": {
+      "lastCost": 48,
+      "consumedNet": -30,
+      "lastCumulativeNet": -30
+    },
+    "385": {
+      "lastCost": 54,
+      "consumedNet": -108,
+      "lastCumulativeNet": -108
+    },
+    "386": {
+      "lastCost": 52,
+      "consumedNet": -1011,
+      "lastCumulativeNet": -1011
+    },
+    "387": {
+      "lastCost": 55,
+      "consumedNet": -446,
+      "lastCumulativeNet": -446
+    },
+    "388": {
+      "lastCost": 51,
+      "consumedNet": -1821,
+      "lastCumulativeNet": -1821
+    },
+    "389": {
+      "lastCost": 54,
+      "consumedNet": 1000,
+      "lastCumulativeNet": 1000
+    },
+    "390": {
+      "lastCost": 46,
+      "consumedNet": 831,
+      "lastCumulativeNet": 831
+    },
+    "391": {
+      "lastCost": 47,
+      "consumedNet": -262,
+      "lastCumulativeNet": -262
+    },
+    "392": {
+      "lastCost": 97,
+      "consumedNet": -8504,
+      "lastCumulativeNet": -8504
+    },
+    "393": {
+      "lastCost": 73,
+      "consumedNet": -968,
+      "lastCumulativeNet": -968
+    },
+    "394": {
+      "lastCost": 59,
+      "consumedNet": 77,
+      "lastCumulativeNet": 77
+    },
+    "395": {
+      "lastCost": 56,
+      "consumedNet": -2942,
+      "lastCumulativeNet": -2942
+    },
+    "396": {
+      "lastCost": 52,
+      "consumedNet": -11,
+      "lastCumulativeNet": -11
+    },
+    "397": {
+      "lastCost": 52,
+      "consumedNet": -62,
+      "lastCumulativeNet": -62
+    },
+    "398": {
+      "lastCost": 55,
+      "consumedNet": 1551,
+      "lastCumulativeNet": 1551
+    },
+    "399": {
+      "lastCost": 47,
+      "consumedNet": 965,
+      "lastCumulativeNet": 965
+    },
+    "400": {
+      "lastCost": 49,
+      "consumedNet": -8,
+      "lastCumulativeNet": -8
+    },
+    "401": {
+      "lastCost": 48,
+      "consumedNet": 1627,
+      "lastCumulativeNet": 1627
+    },
+    "402": {
+      "lastCost": 42,
+      "consumedNet": -159,
+      "lastCumulativeNet": -159
+    },
+    "403": {
+      "lastCost": 73,
+      "consumedNet": -630,
+      "lastCumulativeNet": -630
+    },
+    "404": {
+      "lastCost": 57,
+      "consumedNet": -667,
+      "lastCumulativeNet": -667
+    },
+    "405": {
+      "lastCost": 46,
+      "consumedNet": -507,
+      "lastCumulativeNet": -507
+    },
+    "406": {
+      "lastCost": 44,
+      "consumedNet": -221,
+      "lastCumulativeNet": -221
+    },
+    "407": {
+      "lastCost": 45,
+      "consumedNet": 4,
+      "lastCumulativeNet": 4
+    },
+    "408": {
+      "lastCost": 75,
+      "consumedNet": -44,
+      "lastCumulativeNet": -44
+    },
+    "409": {
+      "lastCost": 58,
+      "consumedNet": -265,
+      "lastCumulativeNet": -265
+    },
+    "410": {
+      "lastCost": 68,
+      "consumedNet": -237,
+      "lastCumulativeNet": -237
+    },
+    "411": {
+      "lastCost": 44,
+      "consumedNet": -12,
+      "lastCumulativeNet": -12
+    },
+    "412": {
+      "lastCost": 40,
+      "consumedNet": 874,
+      "lastCumulativeNet": 874
+    },
+    "413": {
+      "lastCost": 40,
+      "consumedNet": 383,
+      "lastCumulativeNet": 383
+    },
+    "414": {
+      "lastCost": 42,
+      "consumedNet": -32,
+      "lastCumulativeNet": -32
+    },
+    "415": {
+      "lastCost": 58,
+      "consumedNet": -9,
+      "lastCumulativeNet": -9
+    },
+    "416": {
+      "lastCost": 72,
+      "consumedNet": -244,
+      "lastCumulativeNet": -244
+    },
+    "417": {
+      "lastCost": 63,
+      "consumedNet": 2319,
+      "lastCumulativeNet": 2319
+    },
+    "418": {
+      "lastCost": 78,
+      "consumedNet": 141,
+      "lastCumulativeNet": 141
+    },
+    "419": {
+      "lastCost": 51,
+      "consumedNet": 1103,
+      "lastCumulativeNet": 1103
+    },
+    "420": {
+      "lastCost": 47,
+      "consumedNet": 2,
+      "lastCumulativeNet": 2
+    },
+    "421": {
+      "lastCost": 55,
+      "consumedNet": 0,
+      "lastCumulativeNet": 0
+    },
+    "422": {
+      "lastCost": 45,
+      "consumedNet": 6,
+      "lastCumulativeNet": 6
+    },
+    "423": {
+      "lastCost": 45,
+      "consumedNet": 5,
+      "lastCumulativeNet": 5
+    },
+    "424": {
+      "lastCost": 45,
+      "consumedNet": 9,
+      "lastCumulativeNet": 9
+    },
+    "425": {
+      "lastCost": 50,
+      "consumedNet": 393,
+      "lastCumulativeNet": 393
+    },
+    "426": {
+      "lastCost": 48,
+      "consumedNet": 53,
+      "lastCumulativeNet": 53
+    },
+    "427": {
+      "lastCost": 45,
+      "consumedNet": 3,
+      "lastCumulativeNet": 3
+    },
+    "428": {
+      "lastCost": 59,
+      "consumedNet": 7,
+      "lastCumulativeNet": 7
+    },
+    "429": {
+      "lastCost": 45,
+      "consumedNet": 0,
+      "lastCumulativeNet": 0
+    },
+    "430": {
+      "lastCost": 45,
+      "consumedNet": 3,
+      "lastCumulativeNet": 3
+    },
+    "431": {
+      "lastCost": 76,
+      "consumedNet": 507,
+      "lastCumulativeNet": 507
+    },
+    "432": {
+      "lastCost": 73,
+      "consumedNet": 1127,
+      "lastCumulativeNet": 1127
+    },
+    "433": {
+      "lastCost": 65,
+      "consumedNet": 4,
+      "lastCumulativeNet": 4
+    },
+    "434": {
+      "lastCost": 53,
+      "consumedNet": 8,
+      "lastCumulativeNet": 8
+    },
+    "435": {
+      "lastCost": 60,
+      "consumedNet": 3,
+      "lastCumulativeNet": 3
+    },
+    "436": {
+      "lastCost": 56,
+      "consumedNet": 24,
+      "lastCumulativeNet": 24
+    },
+    "437": {
+      "lastCost": 60,
+      "consumedNet": 6,
+      "lastCumulativeNet": 6
+    },
+    "438": {
+      "lastCost": 55,
+      "consumedNet": 6,
+      "lastCumulativeNet": 6
+    },
+    "439": {
+      "lastCost": 54,
+      "consumedNet": 89,
+      "lastCumulativeNet": 89
+    },
+    "440": {
+      "lastCost": 53,
+      "consumedNet": 5,
+      "lastCumulativeNet": 5
+    },
+    "441": {
+      "lastCost": 46,
+      "consumedNet": 118,
+      "lastCumulativeNet": 118
+    },
+    "442": {
+      "lastCost": 50,
+      "consumedNet": 189,
+      "lastCumulativeNet": 189
+    },
+    "443": {
+      "lastCost": 50,
+      "consumedNet": 0,
+      "lastCumulativeNet": 0
+    },
+    "444": {
+      "lastCost": 50,
+      "consumedNet": 3,
+      "lastCumulativeNet": 3
+    },
+    "445": {
+      "lastCost": 45,
+      "consumedNet": 146,
+      "lastCumulativeNet": 146
+    },
+    "446": {
+      "lastCost": 45,
+      "consumedNet": 0,
+      "lastCumulativeNet": 0
+    },
+    "447": {
+      "lastCost": 45,
+      "consumedNet": 24,
+      "lastCumulativeNet": 24
+    },
+    "448": {
+      "lastCost": 45,
+      "consumedNet": 2,
+      "lastCumulativeNet": 2
+    },
+    "449": {
+      "lastCost": 61,
+      "consumedNet": 1469,
+      "lastCumulativeNet": 1469
+    },
+    "450": {
+      "lastCost": 45,
+      "consumedNet": 4,
+      "lastCumulativeNet": 4
+    },
+    "451": {
+      "lastCost": 44,
+      "consumedNet": 1,
+      "lastCumulativeNet": 1
+    },
+    "452": {
+      "lastCost": 53,
+      "consumedNet": 5,
+      "lastCumulativeNet": 5
+    },
+    "453": {
+      "lastCost": 45,
+      "consumedNet": 3,
+      "lastCumulativeNet": 3
+    },
+    "454": {
+      "lastCost": 61,
+      "consumedNet": 25,
+      "lastCumulativeNet": 25
+    },
+    "455": {
+      "lastCost": 57,
+      "consumedNet": 3,
+      "lastCumulativeNet": 3
+    },
+    "456": {
+      "lastCost": 52,
+      "consumedNet": 6,
+      "lastCumulativeNet": 6
+    },
+    "457": {
+      "lastCost": 45,
+      "consumedNet": 374,
+      "lastCumulativeNet": 374
+    },
+    "458": {
+      "lastCost": 48,
+      "consumedNet": 677,
+      "lastCumulativeNet": 677
+    },
+    "459": {
+      "lastCost": 50,
+      "consumedNet": 141,
+      "lastCumulativeNet": 141
+    },
+    "460": {
+      "lastCost": 86,
+      "consumedNet": 3061,
+      "lastCumulativeNet": 3061
+    },
+    "461": {
+      "lastCost": 45,
+      "consumedNet": 47,
+      "lastCumulativeNet": 47
+    },
+    "462": {
+      "lastCost": 51,
+      "consumedNet": 6,
+      "lastCumulativeNet": 6
+    },
+    "463": {
+      "lastCost": 65,
+      "consumedNet": 5,
+      "lastCumulativeNet": 5
+    },
+    "464": {
+      "lastCost": 54,
+      "consumedNet": 9,
+      "lastCumulativeNet": 9
+    },
+    "465": {
+      "lastCost": 50,
+      "consumedNet": 11,
+      "lastCumulativeNet": 11
+    },
+    "466": {
+      "lastCost": 60,
+      "consumedNet": 0,
+      "lastCumulativeNet": 0
+    },
+    "467": {
+      "lastCost": 54,
+      "consumedNet": 3,
+      "lastCumulativeNet": 3
+    },
+    "468": {
+      "lastCost": 54,
+      "consumedNet": 4,
+      "lastCumulativeNet": 4
+    },
+    "469": {
+      "lastCost": 91,
+      "consumedNet": 126,
+      "lastCumulativeNet": 126
+    },
+    "470": {
+      "lastCost": 67,
+      "consumedNet": 3583,
+      "lastCumulativeNet": 3583
+    },
+    "471": {
+      "lastCost": 55,
+      "consumedNet": 4,
+      "lastCumulativeNet": 4
+    },
+    "472": {
+      "lastCost": 52,
+      "consumedNet": 14,
+      "lastCumulativeNet": 14
+    },
+    "473": {
+      "lastCost": 55,
+      "consumedNet": 6,
+      "lastCumulativeNet": 6
+    },
+    "474": {
+      "lastCost": 68,
+      "consumedNet": 34,
+      "lastCumulativeNet": 34
+    },
+    "475": {
+      "lastCost": 45,
+      "consumedNet": 0,
+      "lastCumulativeNet": 0
+    },
+    "476": {
+      "lastCost": 65,
+      "consumedNet": 2,
+      "lastCumulativeNet": 2
+    },
+    "477": {
+      "lastCost": 50,
+      "consumedNet": 2,
+      "lastCumulativeNet": 2
+    },
+    "478": {
+      "lastCost": 55,
+      "consumedNet": 4,
+      "lastCumulativeNet": 4
+    },
+    "479": {
+      "lastCost": 58,
+      "consumedNet": 3,
+      "lastCumulativeNet": 3
+    },
+    "480": {
+      "lastCost": 45,
+      "consumedNet": 14,
+      "lastCumulativeNet": 14
+    },
+    "481": {
+      "lastCost": 50,
+      "consumedNet": 8,
+      "lastCumulativeNet": 8
+    },
+    "482": {
+      "lastCost": 44,
+      "consumedNet": 13,
+      "lastCumulativeNet": 13
+    },
+    "483": {
+      "lastCost": 45,
+      "consumedNet": 7,
+      "lastCumulativeNet": 7
+    },
+    "484": {
+      "lastCost": 48,
+      "consumedNet": 31,
+      "lastCumulativeNet": 31
+    },
+    "485": {
+      "lastCost": 57,
+      "consumedNet": 549,
+      "lastCumulativeNet": 549
+    },
+    "486": {
+      "lastCost": 45,
+      "consumedNet": 1,
+      "lastCumulativeNet": 1
+    },
+    "487": {
+      "lastCost": 69,
+      "consumedNet": 12,
+      "lastCumulativeNet": 12
+    },
+    "488": {
+      "lastCost": 49,
+      "consumedNet": 4,
+      "lastCumulativeNet": 4
+    },
+    "489": {
+      "lastCost": 65,
+      "consumedNet": 927,
+      "lastCumulativeNet": 927
+    },
+    "490": {
+      "lastCost": 45,
+      "consumedNet": 79,
+      "lastCumulativeNet": 79
+    },
+    "491": {
+      "lastCost": 39,
+      "consumedNet": 57,
+      "lastCumulativeNet": 57
+    },
+    "492": {
+      "lastCost": 40,
+      "consumedNet": 7,
+      "lastCumulativeNet": 7
+    },
+    "493": {
+      "lastCost": 73,
+      "consumedNet": 445,
+      "lastCumulativeNet": 445
+    },
+    "494": {
+      "lastCost": 55,
+      "consumedNet": 5,
+      "lastCumulativeNet": 5
+    },
+    "495": {
+      "lastCost": 42,
+      "consumedNet": 16,
+      "lastCumulativeNet": 16
+    },
+    "496": {
+      "lastCost": 50,
+      "consumedNet": 5,
+      "lastCumulativeNet": 5
+    },
+    "497": {
+      "lastCost": 45,
+      "consumedNet": 20,
+      "lastCumulativeNet": 20
+    },
+    "498": {
+      "lastCost": 64,
+      "consumedNet": 0,
+      "lastCumulativeNet": 0
+    },
+    "499": {
+      "lastCost": 46,
+      "consumedNet": 3,
+      "lastCumulativeNet": 3
+    },
+    "500": {
+      "lastCost": 49,
+      "consumedNet": 2,
+      "lastCumulativeNet": 2
+    },
+    "501": {
+      "lastCost": 45,
+      "consumedNet": 64,
+      "lastCumulativeNet": 64
+    },
+    "502": {
+      "lastCost": 44,
+      "consumedNet": 7,
+      "lastCumulativeNet": 7
+    },
+    "503": {
+      "lastCost": 49,
+      "consumedNet": 282,
+      "lastCumulativeNet": 282
+    },
+    "504": {
+      "lastCost": 40,
+      "consumedNet": 165,
+      "lastCumulativeNet": 165
+    },
+    "505": {
+      "lastCost": 55,
+      "consumedNet": 9,
+      "lastCumulativeNet": 9
+    },
+    "506": {
+      "lastCost": 59,
+      "consumedNet": 9,
+      "lastCumulativeNet": 9
+    },
+    "507": {
+      "lastCost": 63,
+      "consumedNet": 227,
+      "lastCumulativeNet": 227
+    },
+    "508": {
+      "lastCost": 65,
+      "consumedNet": 65,
+      "lastCumulativeNet": 65
+    },
+    "509": {
+      "lastCost": 45,
+      "consumedNet": 2,
+      "lastCumulativeNet": 2
+    },
+    "510": {
+      "lastCost": 45,
+      "consumedNet": 0,
+      "lastCumulativeNet": 0
+    },
+    "511": {
+      "lastCost": 45,
+      "consumedNet": 1,
+      "lastCumulativeNet": 1
+    },
+    "512": {
+      "lastCost": 45,
+      "consumedNet": 4,
+      "lastCumulativeNet": 4
+    },
+    "513": {
+      "lastCost": 45,
+      "consumedNet": 14,
+      "lastCumulativeNet": 14
+    },
+    "514": {
+      "lastCost": 50,
+      "consumedNet": 0,
+      "lastCumulativeNet": 0
+    },
+    "515": {
+      "lastCost": 45,
+      "consumedNet": 0,
+      "lastCumulativeNet": 0
+    },
+    "516": {
+      "lastCost": 50,
+      "consumedNet": 38,
+      "lastCumulativeNet": 38
+    }
+  }
+}

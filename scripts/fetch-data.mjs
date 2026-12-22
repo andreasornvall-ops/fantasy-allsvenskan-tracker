@@ -11,6 +11,7 @@ const SEASONS_DIR = path.join(DATA_DIR, 'seasons');
 const LATEST_PATH = path.join(DATA_DIR, 'latest.json');
 const FIXTURES_PATH = path.join(DATA_DIR, 'fixtures.json');
 const PRICE_HISTORY_PATH = path.join(DATA_DIR, 'price-history.json');
+const PRICE_STATE_PATH = path.join(DATA_DIR, 'price-tracker-state.json');
 const MANAGER_PATH = path.join(DATA_DIR, 'manager.json');
 const MILESTONES_PATH = path.join(DATA_DIR, 'milestones.json');
 const MOCK_FALLBACK_PATH = path.join(DATA_DIR, 'mock-fallback.json');
@@ -93,17 +94,34 @@ function toNum(value, fallback = 0) {
   return Number.isFinite(n) ? n : fallback;
 }
 
-function calculateMomentum(
+/**
+ * Reverse-engineered Fantasy Allsvenskan price change simulation:
+ * - Rise threshold: 900 (0 rises), 1800 (1 rise), 2700 (2 rises) => (rises + 1) * 900.
+ *   Status changes do NOT affect the rise threshold.
+ * - Fall threshold:
+ *   * If player has ALREADY risen at least once (costChangeStart > 0): fixed 900 transfers
+ *     (independent of status & ownership).
+ *   * Otherwise (at or below starting price): % of current owners:
+ *       - status 'a' (available): 15% of owners
+ *       - status 'd' (doubtful / yellow flag): 18% of owners
+ *       - status 'i' | 's' | 'u' | 'n' (red flag): 30% of owners
+ * - Wildcard (Frikort) & Loan Team (Lånelaget) transfers are discounted from effective net
+ *   and added to the effective fall threshold.
+ * - Consumed transfers are tracked in price-tracker-state.json and reset on official price change.
+ */
+function calculateMomentum({
+  netAfterConsumed,
   transfersInEvent,
   transfersOutEvent,
   selectedByPercent,
+  costChangeStart = 0,
   status = 'a',
   netTransfersPerHour = null,
   totalManagers = 58000,
-  highChipActivity = false,
-) {
-  const net = transfersInEvent - transfersOutEvent;
-  const estimatedOwners = Math.max(Math.round((selectedByPercent / 100) * totalManagers), 150);
+  chipActivity = null,
+}) {
+  const net = netAfterConsumed;
+  const estimatedOwners = Math.max(Math.round((selectedByPercent / 100) * totalManagers), 100);
   const netOwnerDeltaPercent = Number(((net / estimatedOwners) * 100).toFixed(1));
 
   if (net === 0) {
@@ -117,39 +135,52 @@ function calculateMomentum(
       netTransfersPerHour,
       estimatedOwners,
       netOwnerDeltaPercent: 0,
+      estimatedThreshold: (Math.max(0, costChangeStart) + 1) * 900,
+      netEffectiveTransfers: 0,
       estimatedTimeframe: null,
-      predictionReason: 'Inga aktiva övergångar denna omgång.',
+      predictionReason: 'Inga aktiva övergångar sedan senaste prisändring.',
     };
   }
 
-  // Owner-relative threshold model (Fantasy Allsvenskan):
-  // Changes scale relative to current ownership count (e.g. 40% owned requires far more
-  // net transfers than 2% owned), with a minimum transfer floor.
-  let threshold =
-    net > 0
-      ? 250 + estimatedOwners * 0.115
-      : 200 + estimatedOwners * 0.095;
+  const wildcardShare =
+    chipActivity && totalManagers > 0 ? chipActivity.wildcardCount / totalManagers : 0;
+  const loanShare =
+    chipActivity && totalManagers > 0 ? chipActivity.loanTeamCount / totalManagers : 0;
+  const combinedChipShare = Math.min(0.35, wildcardShare + loanShare);
+  const highChipActivity = Boolean(chipActivity?.highChipActivity);
 
-  // Injured / suspended / doubtful players sell off rapidly and trigger drops faster;
-  // red-flagged players have a higher rise barrier.
-  if (net < 0 && (status === 'i' || status === 's' || status === 'd')) {
-    threshold *= 0.88;
-  } else if (net > 0 && (status === 'i' || status === 's')) {
-    threshold *= 1.25;
+  // Estimate non-counting Frikort & Lånelaget transfers ("nollövergångar")
+  const estZeroTransfers = Math.round(Math.abs(net) * combinedChipShare);
+  const estWildcardTransfers = Math.round(Math.abs(net) * Math.min(0.25, wildcardShare));
+  const effectiveAbsNet = Math.max(0, Math.abs(net) - estZeroTransfers);
+  const netEffectiveTransfers = net > 0 ? effectiveAbsNet : -effectiveAbsNet;
+
+  let estimatedThreshold;
+  let thresholdExplain;
+
+  if (net > 0) {
+    // Rise threshold: 0 rises => 900, 1 rise => 1800, 2 rises => 2700, etc.
+    const risesSoFar = Math.max(0, costChangeStart);
+    estimatedThreshold = (risesSoFar + 1) * 900;
+    thresholdExplain = `tröskel ${estimatedThreshold.toLocaleString('sv-SE')} (${risesSoFar} höjn.)`;
+  } else if (costChangeStart > 0) {
+    // Player has already risen at least once this season => fixed 900 threshold
+    const baseFall = 900;
+    estimatedThreshold = baseFall + estWildcardTransfers;
+    thresholdExplain = `fast tröskel 900 (stigit tidigare)`;
+  } else {
+    // At or below starting price => % of ownership based on status flag
+    const pct =
+      status === 'a' ? 0.15 : status === 'd' ? 0.18 : 0.3;
+    const baseFall = Math.max(150, Math.round(estimatedOwners * pct));
+    estimatedThreshold = baseFall + estWildcardTransfers;
+    const pctLabel = Math.round(pct * 100);
+    thresholdExplain = `-${pctLabel}% av ${estimatedOwners.toLocaleString('sv-SE')} ägare`;
   }
 
-  // Boost slightly when 6h velocity confirms accelerating trend
-  let velocityBoost = 1.0;
-  if (typeof netTransfersPerHour === 'number' && Number.isFinite(netTransfersPerHour)) {
-    if (net > 0 && netTransfersPerHour > 20) velocityBoost = 1.1;
-    else if (net < 0 && netTransfersPerHour < -20) velocityBoost = 1.1;
-  }
-
-  // Wildcard (Frikort) & Free Hit (Lånelaget) transfers normally don't move prices
-  const chipDampening = highChipActivity ? 0.9 : 1.0;
-
-  const rawProgress = (Math.abs(net) / threshold) * 100 * velocityBoost * chipDampening;
-  const momentumProgress = Math.min(135, Math.round(rawProgress));
+  const rawProgress =
+    estimatedThreshold > 0 ? (effectiveAbsNet / estimatedThreshold) * 100 : 0;
+  const momentumProgress = Math.min(140, Math.round(rawProgress));
   const signedProgress = net > 0 ? momentumProgress : -momentumProgress;
   const momentumScore = Math.max(-100, Math.min(100, signedProgress));
   const momentumDirection =
@@ -165,7 +196,7 @@ function calculateMomentum(
       predictedAction = 'rise_tonight';
       predictedDelta = 1;
       predictionConfidence =
-        highChipActivity ? 'medium' : momentumProgress >= 110 ? 'high' : 'medium';
+        highChipActivity ? 'medium' : momentumProgress >= 105 ? 'high' : 'medium';
       estimatedTimeframe = 'Troligen inatt';
     } else if (momentumProgress >= 60) {
       predictedAction = 'rise_soon';
@@ -177,33 +208,27 @@ function calculateMomentum(
     if (momentumProgress >= 95) {
       predictedAction = 'fall_tonight';
       predictedDelta = -1;
+      // Drops are slightly harder to time than rises
       predictionConfidence =
-        highChipActivity ? 'medium' : momentumProgress >= 110 ? 'high' : 'medium';
+        highChipActivity ? 'low' : momentumProgress >= 110 ? 'medium' : 'low';
       estimatedTimeframe = 'Troligen inatt';
     } else if (momentumProgress >= 60) {
       predictedAction = 'fall_soon';
       predictedDelta = -1;
-      predictionConfidence = momentumProgress >= 80 && !highChipActivity ? 'medium' : 'low';
+      predictionConfidence = 'low';
       estimatedTimeframe = '1–2 dagar';
     }
   }
 
-  const sign = net > 0 ? '+' : '';
-  const pctSign = netOwnerDeltaPercent > 0 ? '+' : '';
-  const statusTag =
-    status === 'i'
-      ? ' • Skadad'
-      : status === 's'
-        ? ' • Avstängd'
-        : status === 'd'
-          ? ' • Tveksam'
-          : '';
+  const sign = netEffectiveTransfers > 0 ? '+' : '';
   const velTag =
     typeof netTransfersPerHour === 'number' && Math.abs(netTransfersPerHour) >= 5
       ? ` • ${netTransfersPerHour > 0 ? '+' : ''}${Math.round(netTransfersPerHour)}/tim`
       : '';
+  const evInfo =
+    transfersInEvent === 0 && transfersOutEvent === 0 ? '' : '';
 
-  const predictionReason = `${sign}${net.toLocaleString('sv-SE')} netto (${pctSign}${netOwnerDeltaPercent.toFixed(1).replace('.', ',')}% av ägare)${statusTag}${velTag}`;
+  const predictionReason = `${sign}${netEffectiveTransfers.toLocaleString('sv-SE')} / ${estimatedThreshold.toLocaleString('sv-SE')} (${thresholdExplain})${velTag}${evInfo}`;
 
   return {
     momentumScore,
@@ -215,6 +240,8 @@ function calculateMomentum(
     netTransfersPerHour,
     estimatedOwners,
     netOwnerDeltaPercent,
+    estimatedThreshold,
+    netEffectiveTransfers,
     estimatedTimeframe,
     predictionReason,
   };
@@ -231,7 +258,13 @@ function inferSeason(events) {
   return String(new Date().getUTCFullYear());
 }
 
-function transformBootstrap(bootstrap, updatedAt, seasonOverride, previousLatest = null) {
+function transformBootstrap(
+  bootstrap,
+  updatedAt,
+  seasonOverride,
+  previousLatest = null,
+  priceTrackerState = null,
+) {
   const rawEvents = Array.isArray(bootstrap?.events) ? bootstrap.events : [];
   const rawTeams = Array.isArray(bootstrap?.teams) ? bootstrap.teams : [];
   const rawElements = Array.isArray(bootstrap?.elements) ? bootstrap.elements : [];
@@ -307,44 +340,78 @@ function transformBootstrap(bootstrap, updatedAt, seasonOverride, previousLatest
     }
   }
 
+  const season = seasonOverride || inferSeason(rawEvents);
+  const seasonTracker =
+    priceTrackerState?.season === season && priceTrackerState?.byPlayerId
+      ? priceTrackerState.byPlayerId
+      : {};
+  const nextTrackerByPlayerId = {};
+
   const players = rawElements.map((p) => {
+    const id = toNum(p.id);
     const nowCost = toNum(p.now_cost, 50);
+    const costChangeStart = toNum(p.cost_change_start, 0);
     const totalPoints = toNum(p.total_points, 0);
     const selectedByPercent = toNum(p.selected_by_percent, 0);
     const transfersInEvent = toNum(p.transfers_in_event, 0);
     const transfersOutEvent = toNum(p.transfers_out_event, 0);
     const netTransfersEvent = transfersInEvent - transfersOutEvent;
+    const transfersInTotal = toNum(p.transfers_in, transfersInEvent);
+    const transfersOutTotal = toNum(p.transfers_out, transfersOutEvent);
+    const cumulativeNet = transfersInTotal - transfersOutTotal;
     const priceMkr = nowCost / 10;
     const valueSeason = priceMkr > 0 ? Number((totalPoints / priceMkr).toFixed(2)) : 0;
     const status = String(p.status || 'a');
 
+    // Track "förbrukade övergångar" (consumed transfers) per player across official price changes
+    const prevTrack = seasonTracker[id];
+    let consumedNet;
+    if (!prevTrack) {
+      consumedNet = cumulativeNet - netTransfersEvent;
+    } else if (prevTrack.lastCost !== nowCost) {
+      // Official price change occurred — reset consumed transfers so old ones aren't double-counted
+      consumedNet = cumulativeNet;
+    } else {
+      consumedNet = toNum(prevTrack.consumedNet, cumulativeNet - netTransfersEvent);
+    }
+
+    nextTrackerByPlayerId[id] = {
+      lastCost: nowCost,
+      consumedNet,
+      lastCumulativeNet: cumulativeNet,
+    };
+
+    const netAfterConsumed = cumulativeNet - consumedNet;
+
     let netTransfersPerHour = null;
-    const prevP = prevPlayersById.get(toNum(p.id));
+    const prevP = prevPlayersById.get(id);
     if (prevP && hoursSincePrev !== null) {
       netTransfersPerHour = Number(
         ((netTransfersEvent - toNum(prevP.netTransfersEvent, 0)) / hoursSincePrev).toFixed(1),
       );
     }
 
-    const momentum = calculateMomentum(
+    const momentum = calculateMomentum({
+      netAfterConsumed,
       transfersInEvent,
       transfersOutEvent,
       selectedByPercent,
+      costChangeStart,
       status,
       netTransfersPerHour,
       totalManagers,
-      highChipActivity,
-    );
+      chipActivity,
+    });
 
     return {
-      id: toNum(p.id),
+      id,
       webName: String(p.web_name || `${p.first_name || ''} ${p.second_name || ''}`.trim()),
       firstName: String(p.first_name || ''),
       secondName: String(p.second_name || ''),
       teamId: toNum(p.team),
       position: toNum(p.element_type, 3),
       nowCost,
-      costChangeStart: toNum(p.cost_change_start, 0),
+      costChangeStart,
       costChangeEvent: toNum(p.cost_change_event, 0),
       form: toNum(p.form, 0),
       pointsPerGame: toNum(p.points_per_game, 0),
@@ -374,24 +441,29 @@ function transformBootstrap(bootstrap, updatedAt, seasonOverride, previousLatest
     };
   });
 
-  const season = seasonOverride || inferSeason(rawEvents);
-
   return {
-    meta: {
-      updatedAt,
-      source: 'live',
-      status: 'ok',
-      statusMessage: `Live-data hämtad från Fantasy Allsvenskan (${players.length} spelare, säsong ${season}).`,
-      season,
-      currentEvent: currentEvObj?.id ?? null,
-      nextEvent: nextEvObj?.id ?? null,
-      totalPlayers: players.length,
-      totalManagers,
-      chipActivity,
+    latest: {
+      meta: {
+        updatedAt,
+        source: 'live',
+        status: 'ok',
+        statusMessage: `Live-data hämtad från Fantasy Allsvenskan (${players.length} spelare, säsong ${season}).`,
+        season,
+        currentEvent: currentEvObj?.id ?? null,
+        nextEvent: nextEvObj?.id ?? null,
+        totalPlayers: players.length,
+        totalManagers,
+        chipActivity,
+      },
+      events,
+      teams,
+      players,
     },
-    events,
-    teams,
-    players,
+    nextPriceState: {
+      season,
+      updatedAt,
+      byPlayerId: nextTrackerByPlayerId,
+    },
   };
 }
 
@@ -885,15 +957,17 @@ async function ensureDemoSeasonArchive(updatedAt) {
   const demoPlayers = (fallback.latest.players || []).map((p) => {
     const net = toNum(p.transfersInEvent, 0) - toNum(p.transfersOutEvent, 0);
     const estPerHour = net !== 0 ? Number((net / 36).toFixed(1)) : 0;
-    const mom = calculateMomentum(
-      toNum(p.transfersInEvent, 0),
-      toNum(p.transfersOutEvent, 0),
-      toNum(p.selectedByPercent, 0),
-      String(p.status || 'a'),
-      estPerHour,
-      demoTotalManagers,
-      demoChipActivity.highChipActivity,
-    );
+    const mom = calculateMomentum({
+      netAfterConsumed: net,
+      transfersInEvent: toNum(p.transfersInEvent, 0),
+      transfersOutEvent: toNum(p.transfersOutEvent, 0),
+      selectedByPercent: toNum(p.selectedByPercent, 0),
+      costChangeStart: toNum(p.costChangeStart, 0),
+      status: String(p.status || 'a'),
+      netTransfersPerHour: estPerHour,
+      totalManagers: demoTotalManagers,
+      chipActivity: demoChipActivity,
+    });
     return { ...p, ...mom };
   });
 
@@ -1047,14 +1121,16 @@ async function main() {
     console.log(`[fetch-data] Hämtar ${BOOTSTRAP_URL} ...`);
     const bootstrap = await fetchJson(BOOTSTRAP_URL);
     const rootPrevLatest = await readJsonSafe(LATEST_PATH);
-    const transformedLatest = transformBootstrap(
+    const prevPriceState = await readJsonSafe(PRICE_STATE_PATH);
+    const transformed = transformBootstrap(
       bootstrap,
       updatedAt,
       seasonOverride,
       rootPrevLatest,
+      prevPriceState,
     );
 
-    if (!transformedLatest) {
+    if (!transformed?.latest) {
       await applyFallback(
         'API:et svarade men returnerade tom spelar- eller lagdata (lågsäsong / inför 2027). Visar exempeldata.',
         'offseason_fallback',
@@ -1062,6 +1138,9 @@ async function main() {
       );
       return;
     }
+
+    const transformedLatest = transformed.latest;
+    const nextPriceState = transformed.nextPriceState;
 
     const seasonId = transformedLatest.meta.season;
     const seasonLatestPath = path.join(SEASONS_DIR, seasonId, 'latest.json');
@@ -1117,6 +1196,7 @@ async function main() {
     await writeFile(LATEST_PATH, JSON.stringify(transformedLatest, null, 2) + '\n', 'utf8');
     await writeFile(FIXTURES_PATH, JSON.stringify(transformedFixtures, null, 2) + '\n', 'utf8');
     await writeFile(PRICE_HISTORY_PATH, JSON.stringify(priceHistory, null, 2) + '\n', 'utf8');
+    await writeFile(PRICE_STATE_PATH, JSON.stringify(nextPriceState, null, 2) + '\n', 'utf8');
     if (managerData) {
       await writeFile(MANAGER_PATH, JSON.stringify(managerData, null, 2) + '\n', 'utf8');
       await updateMilestonesArchive(seasonId, transformedLatest, managerData, updatedAt);

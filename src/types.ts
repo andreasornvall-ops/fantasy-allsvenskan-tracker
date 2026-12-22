@@ -93,6 +93,8 @@ export interface Player {
   netTransfersPerHour?: number | null;
   estimatedOwners?: number;
   netOwnerDeltaPercent?: number;
+  estimatedThreshold?: number;
+  netEffectiveTransfers?: number;
   estimatedTimeframe?: string | null;
   predictionReason?: string;
 }

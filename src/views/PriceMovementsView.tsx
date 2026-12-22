@@ -328,39 +328,59 @@ export function PriceMovementsView({
 
       {/* Expandable Methodology & Fantasy Allsvenskan Rules Note */}
       {showMethodInfo && (
-        <div className="rounded-2xl border border-slate-700/80 bg-slate-900/90 p-3.5 sm:p-4 text-xs text-slate-300 space-y-2">
-          <h4 className="font-bold text-white">
-            Så fungerar prisändringar &amp; vår prognos i Fantasy Allsvenskan
-          </h4>
-          <p>
-            Priserna uppdateras <strong>en gång per dygn (oftast nattetid)</strong>. Mätaren (
-            <strong>Framsteg</strong>) uppskattar hur nära spelaren är nästa ±0,1 Mkr utifrån:
+        <div className="rounded-2xl border border-slate-700/80 bg-slate-900/90 p-3.5 sm:p-4 text-xs text-slate-300 space-y-2.5">
+          <h4 className="font-bold text-white">Så här räknar vi (simulering av prisalgoritmen)</h4>
+          <p className="text-slate-400">
+            Siffrorna är en simulering av Fantasy Allsvenskans hemliga prisalgoritm — priser
+            uppdateras 1×/dygn (nattetid). Prisökningsdelen är mest tillförlitlig.
           </p>
-          <ul className="list-disc pl-5 space-y-1 text-slate-400">
-            <li>
-              <strong>Ägarrelativ modell (40% vs 2%):</strong> Det krävs betydligt fler
-              nettoövergångar för att flytta en spelare som ägs av 40% än en som ägs av 2%, eftersom
-              förändringen räknas relativt nuvarande antal ägare
-              {meta?.totalManagers ? ` (baserat på ${formatNumber(meta.totalManagers)} managers)` : ''}.
-            </li>
-            <li>
-              <strong>6-timmarstakt &amp; skadeflaggor:</strong> Röd-/gulflaggade spelare säljs ofta
-              snabbt och triggar prissänkningar fortare.
-            </li>
-            <li>
-              <strong>Frikort &amp; Lånelaget:</strong> Byten gjorda med Frikort eller Lånelaget
-              påverkar normalt inte priserna på samma sätt – under omgångar med många aktiva chips
-              dämpas säkerheten automatiskt.
-            </li>
-            <li>
-              <strong>Vidareförsäljningsklausul (50%-regeln):</strong> Du behåller 50% av vinsten
-              (avrundat nedåt till närmaste 0,1 Mkr) – en spelare måste alltså stiga med{' '}
-              <strong>+0,2 Mkr</strong> för att ditt säljpris ska öka med <strong>+0,1 Mkr</strong>.
-              Spåra ditt exakta säljpris under <em>Min Trupp</em>.
-            </li>
-          </ul>
-          <p className="text-[11px] text-slate-500">
-            Den vita linjen på framstegsmätaren markerar <strong>100%-gränsen</strong>.
+
+          <div className="space-y-1">
+            <p className="font-bold text-emerald-300">Prisökning</p>
+            <ul className="list-disc pl-5 space-y-0.5 text-slate-400">
+              <li>
+                <strong>Tröskel (Estimat för ökning)</strong> beror på tidigare höjningar i år:{' '}
+                <strong className="text-slate-200">900</strong> (0 höjn.),{' '}
+                <strong className="text-slate-200">1 800</strong> (1 höjn.),{' '}
+                <strong className="text-slate-200">2 700</strong> (2 höjn.) osv.
+              </li>
+              <li>
+                <strong>Förbrukade övergångar</strong> nollställs automatiskt vid varje officiell
+                prisändring så gamla köp inte räknas dubbelt.
+              </li>
+              <li>
+                Statusändringar påverkar inte ökningströskeln.{' '}
+                <strong>Framsteg</strong> = |Netto − nollövergångar| ÷ Estimat × 100 %.
+              </li>
+            </ul>
+          </div>
+
+          <div className="space-y-1">
+            <p className="font-bold text-rose-300">Prissänkning</p>
+            <ul className="list-disc pl-5 space-y-0.5 text-slate-400">
+              <li>
+                På eller under utgångspris beräknas tröskeln som % av ägare
+                {meta?.totalManagers ? ` (${formatNumber(meta.totalManagers)} managers)` : ''}:{' '}
+                <strong className="text-slate-200">−15%</strong> tillgänglig,{' '}
+                <strong className="text-amber-300">−18%</strong> tveksam (gul),{' '}
+                <strong className="text-rose-300">−30%</strong> skadad/avstängd/borta (röd).
+              </li>
+              <li>
+                Har spelaren redan stigit minst en gång i år byter sänkningen till{' '}
+                <strong className="text-slate-200">fast tröskel 900 övergångar</strong> (oberoende
+                av status och ägarandel).
+              </li>
+              <li>
+                <strong>Frikort &amp; Lånelaget</strong> dras bort som nollövergångar (och Frikort
+                höjer effektiv sänkningströskel).
+              </li>
+            </ul>
+          </div>
+
+          <p className="text-[11px] text-slate-400 border-t border-slate-800 pt-2">
+            <strong>50%-regeln:</strong> Vid försäljning behåller du 50% av vinsten (+0,2 Mkr upp
+            ger +0,1 Mkr i säljpris). Följ exakt säljpris och skydd mot −0,1 under{' '}
+            <em>Min Trupp</em>.
           </p>
         </div>
       )}
