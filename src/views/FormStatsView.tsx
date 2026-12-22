@@ -3,12 +3,12 @@ import {
   ArrowDown,
   ArrowUp,
   ArrowUpDown,
+  ChevronLeft,
+  ChevronRight,
   FileSpreadsheet,
-  LayoutGrid,
   Search,
   SlidersHorizontal,
   Sparkles,
-  Table2,
   Trash2,
   Upload,
   X,
@@ -18,7 +18,6 @@ import {
   POSITION_BADGE_CLASS,
   POSITION_SHORT,
   formatNumber,
-  formatPrice,
   formatPriceShort,
 } from '../utils/format';
 import { buildSampleCustomCsv, importCustomStats } from '../utils/customStats';
@@ -79,13 +78,11 @@ export function FormStatsView({
   const [sortDir, setSortDir] = useState<SortDir>('desc');
 
   const [showMobileFilters, setShowMobileFilters] = useState(false);
-  const [mobileViewMode, setMobileViewMode] = useState<'cards' | 'table'>('cards');
-  const [mobileLimit, setMobileLimit] = useState(50);
-
   const [showImport, setShowImport] = useState(false);
   const [pasteText, setPasteText] = useState('');
   const [importError, setImportError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const tableScrollRef = useRef<HTMLDivElement | null>(null);
 
   const teamById = useMemo(() => new Map(teams.map((t) => [t.id, t])), [teams]);
 
@@ -100,6 +97,10 @@ export function FormStatsView({
     (minMinutes > 0 ? 1 : 0) +
     (onlyAvailable ? 1 : 0);
 
+  const scrollTableBy = (deltaX: number) => {
+    tableScrollRef.current?.scrollBy({ left: deltaX, behavior: 'smooth' });
+  };
+
   const handleCategoryChange = (cat: StatCategory) => {
     setStatCategory(cat);
     const found = STAT_CATEGORIES.find((c) => c.id === cat);
@@ -107,6 +108,7 @@ export function FormStatsView({
       setSortKey(found.defaultSort);
       setSortDir('desc');
     }
+    tableScrollRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
   };
 
   const handleSort = (key: string) => {
@@ -150,7 +152,7 @@ export function FormStatsView({
           label: 'Form',
           render: (p) => (
             <span
-              className={`inline-block rounded-md px-1.5 py-0.5 text-xs font-bold ${
+              className={`inline-block rounded-md px-1.5 py-0.5 text-[11px] sm:text-xs font-bold ${
                 p.form >= 6.5
                   ? 'bg-emerald-500/20 text-emerald-300'
                   : p.form >= 4.5
@@ -191,10 +193,10 @@ export function FormStatsView({
         },
         {
           key: 'goalContrib',
-          label: 'M / A',
+          label: 'M/A',
           render: (p) => (
             <span className="text-slate-200 whitespace-nowrap">
-              {p.goalsScored} / {p.assists}
+              {p.goalsScored}/{p.assists}
             </span>
           ),
         },
@@ -212,7 +214,8 @@ export function FormStatsView({
         },
         {
           key: 'assists',
-          label: 'Assist',
+          label: 'Ass',
+          title: 'Assist',
           render: (p) => <span className="font-bold text-emerald-300">{p.assists}</span>,
         },
         {
@@ -223,7 +226,7 @@ export function FormStatsView({
         },
         {
           key: 'keyPasses',
-          label: 'Nyckelpass',
+          label: 'NP',
           title: 'Totalt antal nyckelpassningar (Opta)',
           render: (p) => <span className="font-bold text-amber-300">{p.keyPasses ?? 0}</span>,
         },
@@ -235,13 +238,13 @@ export function FormStatsView({
         },
         {
           key: 'attackingBonus',
-          label: 'Off. bonus',
+          label: 'Off. B',
           title: 'Offensiv bonuspoäng i Fantasy Allsvenskan',
           render: (p) => <span className="font-semibold text-emerald-300">{p.attackingBonus ?? 0}</span>,
         },
         {
           key: 'winningGoals',
-          label: 'Matchv.',
+          label: 'MV-mål',
           title: 'Matchvinnande mål',
           render: (p) => <span className="text-slate-300">{p.winningGoals ?? 0}</span>,
         },
@@ -278,7 +281,7 @@ export function FormStatsView({
         },
         {
           key: 'defendingBonus',
-          label: 'Def. bonus',
+          label: 'Def. B',
           title: 'Defensiv bonuspoäng i Fantasy Allsvenskan',
           render: (p) => <span className="font-bold text-emerald-300">{p.defendingBonus ?? 0}</span>,
         },
@@ -290,11 +293,11 @@ export function FormStatsView({
         },
         {
           key: 'cards',
-          label: 'G / R',
+          label: 'G/R',
           title: 'Gula / Röda kort',
           render: (p) => (
             <span className="text-slate-300 whitespace-nowrap">
-              {p.yellowCards} / {p.redCards}
+              {p.yellowCards}/{p.redCards}
             </span>
           ),
         },
@@ -312,7 +315,8 @@ export function FormStatsView({
         },
         {
           key: 'pointsPerGame',
-          label: 'P/match',
+          label: 'P/m',
+          title: 'Poäng per match',
           render: (p) => <span className="font-semibold text-slate-200">{formatNumber(p.pointsPerGame, 1)}</span>,
         },
         {
@@ -339,7 +343,7 @@ export function FormStatsView({
         },
         {
           key: 'dreamteamCount',
-          label: 'Veck. lag',
+          label: 'V. lag',
           title: 'Antal gånger i Veckans lag',
           render: (p) => <span className="font-semibold text-amber-300">{p.dreamteamCount ?? 0}</span>,
         },
@@ -454,95 +458,16 @@ export function FormStatsView({
   ]);
 
   const SortIcon = ({ col }: { col: string }) => {
-    if (sortKey !== col) return <ArrowUpDown className="h-3 w-3 opacity-40" />;
+    if (sortKey !== col) return <ArrowUpDown className="h-3 w-3 opacity-35 shrink-0" />;
     return sortDir === 'desc' ? (
-      <ArrowDown className="h-3 w-3 text-emerald-400" />
+      <ArrowDown className="h-3 w-3 text-emerald-400 shrink-0" />
     ) : (
-      <ArrowUp className="h-3 w-3 text-emerald-400" />
+      <ArrowUp className="h-3 w-3 text-emerald-400 shrink-0" />
     );
   };
 
-  const renderMobilePrimaryStats = (p: Player) => {
-    if (statCategory === 'attack') {
-      return [
-        { label: 'Mål', val: String(p.goalsScored), cls: 'text-white font-extrabold' },
-        { label: 'Assist', val: String(p.assists), cls: 'text-emerald-300 font-extrabold' },
-        { label: 'Nyckelpass', val: String(p.keyPasses ?? 0), cls: 'text-amber-300 font-extrabold' },
-        { label: 'Off. B', val: String(p.attackingBonus ?? 0), cls: 'text-sky-300 font-bold' },
-      ];
-    }
-    if (statCategory === 'defense') {
-      return [
-        { label: 'Nollor', val: String(p.cleanSheets), cls: 'text-emerald-300 font-extrabold' },
-        { label: 'CBI', val: String(p.cbi ?? 0), cls: 'text-sky-300 font-extrabold' },
-        { label: 'Def. B', val: String(p.defendingBonus ?? 0), cls: 'text-emerald-300 font-bold' },
-        { label: 'Räddn.', val: String(p.saves), cls: 'text-amber-300 font-bold' },
-      ];
-    }
-    if (statCategory === 'value') {
-      return [
-        { label: 'Poäng', val: String(p.totalPoints), cls: 'text-white font-extrabold' },
-        { label: 'P/90', val: formatNumber(p.pointsPer90 ?? 0, 2), cls: 'text-sky-300 font-extrabold' },
-        { label: 'P/Mkr', val: formatNumber(p.valueSeason, 1), cls: 'text-emerald-300 font-bold' },
-        {
-          label: 'Bonus',
-          val: String((p.attackingBonus ?? 0) + (p.defendingBonus ?? 0)),
-          cls: 'text-amber-300 font-bold',
-        },
-      ];
-    }
-    return [
-      { label: 'Pris', val: formatPrice(p.nowCost).replace(' Mkr', ''), cls: 'text-white font-bold' },
-      {
-        label: 'Form',
-        val: formatNumber(p.form, 1),
-        cls:
-          p.form >= 6.5
-            ? 'text-emerald-300 font-extrabold'
-            : p.form >= 4.5
-              ? 'text-slate-100 font-bold'
-              : 'text-rose-300 font-bold',
-      },
-      { label: 'Poäng', val: String(p.totalPoints), cls: 'text-white font-extrabold' },
-      { label: 'P/Mkr', val: formatNumber(p.valueSeason, 1), cls: 'text-emerald-300 font-bold' },
-    ];
-  };
-
-  const renderMobileSecondaryStats = (p: Player) => {
-    if (statCategory === 'attack') {
-      return [
-        `Pris: ${formatPriceShort(p.nowCost)}`,
-        `M+A/90: ${formatNumber(p.giPer90 ?? 0, 2)}`,
-        `NP/90: ${formatNumber(p.keyPassesPer90 ?? 0, 2)}`,
-        `Matchv: ${p.winningGoals ?? 0}`,
-      ];
-    }
-    if (statCategory === 'defense') {
-      return [
-        `Pris: ${formatPriceShort(p.nowCost)}`,
-        `CBI/90: ${formatNumber(p.cbiPer90 ?? 0, 1)}`,
-        `Insl: ${p.goalsConceded}`,
-        `Kort: ${p.yellowCards}/${p.redCards}`,
-      ];
-    }
-    if (statCategory === 'value') {
-      return [
-        `Pris: ${formatPriceShort(p.nowCost)}`,
-        `P/match: ${formatNumber(p.pointsPerGame, 1)}`,
-        `Off/Def: ${p.attackingBonus ?? 0}/${p.defendingBonus ?? 0}`,
-        `Veck. lag: ${p.dreamteamCount ?? 0}`,
-      ];
-    }
-    return [
-      `P/90: ${formatNumber(p.pointsPer90 ?? 0, 2)}`,
-      `Äg: ${formatNumber(p.selectedByPercent, 1)}%`,
-      `Min: ${p.minutes}`,
-      `M/A: ${p.goalsScored}/${p.assists}`,
-    ];
-  };
-
   return (
-    <div className="space-y-3.5 sm:space-y-4">
+    <div className="space-y-3 sm:space-y-4">
       {/* Stat Category Tabs */}
       <div className="grid grid-cols-4 gap-1 rounded-2xl border border-slate-800 bg-[#111a2e] p-1">
         {STAT_CATEGORIES.map(({ id, label, mobileLabel }) => (
@@ -616,13 +541,12 @@ export function FormStatsView({
           </div>
         </div>
 
-        {/* Extra Filters (Always visible on md+, collapsible on mobile) */}
+        {/* Extra Filters */}
         <div
           className={`${
             showMobileFilters ? 'flex' : 'hidden md:flex'
           } flex-wrap items-center gap-2.5 pt-1 border-t border-slate-800/70 md:border-t-0`}
         >
-          {/* Team Select */}
           <select
             aria-label="Filtrera på lag"
             value={teamFilter === 'all' ? 'all' : String(teamFilter)}
@@ -639,7 +563,6 @@ export function FormStatsView({
             ))}
           </select>
 
-          {/* Min Minutes Filter */}
           <select
             aria-label="Minsta antal minuter"
             value={minMinutes}
@@ -653,7 +576,6 @@ export function FormStatsView({
             <option value={1350}>≥ 1 350 min</option>
           </select>
 
-          {/* Max Price */}
           <label className="w-full sm:w-auto inline-flex items-center justify-between sm:justify-start gap-2 rounded-xl border border-slate-700/80 bg-slate-900/90 px-3 py-1.5 text-xs text-slate-300">
             <span>Maxpris:</span>
             <input
@@ -672,7 +594,6 @@ export function FormStatsView({
             </span>
           </label>
 
-          {/* Available only */}
           <label className="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none py-1">
             <input
               type="checkbox"
@@ -683,7 +604,6 @@ export function FormStatsView({
             <span>Endast spelklara</span>
           </label>
 
-          {/* Import CSV/JSON button */}
           <button
             type="button"
             onClick={() => setShowImport((v) => !v)}
@@ -708,7 +628,7 @@ export function FormStatsView({
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h3 className="text-sm font-bold text-white">
-                  Importera egen statistik (t.ex. FotMob xG, xA, xT, TiB)
+                  Importera egen statistik (t.ex. xG, xA, xT, TiB)
                 </h3>
                 <p className="text-xs text-slate-400 mt-0.5">
                   Ladda upp eller klistra in CSV eller JSON. Sparas lokalt i webbläsaren och matchas
@@ -810,173 +730,48 @@ export function FormStatsView({
         )}
       </div>
 
-      {/* Results count + Mobile Sort & View Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 px-0.5">
+      {/* Results count + Easy Horizontal Scroll Controls for Mobile */}
+      <div className="flex items-center justify-between gap-2 text-xs text-slate-400 px-0.5">
         <span>
           Visar <strong className="text-slate-200">{filteredPlayers.length}</strong> av{' '}
           {players.length} spelare
         </span>
 
-        {/* Mobile Sort Dropdown + Cards/Table Toggle */}
-        <div className="flex md:hidden items-center gap-1.5">
-          <select
-            aria-label="Sortera spelare"
-            value={sortKey}
-            onChange={(e) => {
-              const next = e.target.value;
-              setSortKey(next);
-              setSortDir(
-                next === 'webName' || next === 'nowCost' || next === 'goalsConceded'
-                  ? 'asc'
-                  : 'desc',
-              );
-            }}
-            className="h-8 rounded-lg border border-slate-700/80 bg-slate-900 px-2 text-xs font-semibold text-slate-200 focus:border-emerald-500 focus:outline-none"
-          >
-            {activeColumns.map((col) => (
-              <option key={col.key} value={col.key}>
-                Sortera: {col.label}
-              </option>
-            ))}
-            {customMetrics?.columns.map((col) => (
-              <option key={col} value={`custom:${col}`}>
-                Sortera: {col}
-              </option>
-            ))}
-          </select>
-
-          <button
-            type="button"
-            onClick={() => setSortDir((d) => (d === 'desc' ? 'asc' : 'desc'))}
-            aria-label="Ändra sorteringsriktning"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700/80 bg-slate-900 text-emerald-400"
-          >
-            {sortDir === 'desc' ? (
-              <ArrowDown className="h-3.5 w-3.5" />
-            ) : (
-              <ArrowUp className="h-3.5 w-3.5" />
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMobileViewMode((m) => (m === 'cards' ? 'table' : 'cards'))}
-            aria-label={mobileViewMode === 'cards' ? 'Byt till tabellvy' : 'Byt till kortvy'}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700/80 bg-slate-900 text-slate-300"
-          >
-            {mobileViewMode === 'cards' ? (
-              <Table2 className="h-3.5 w-3.5" />
-            ) : (
-              <LayoutGrid className="h-3.5 w-3.5" />
-            )}
-          </button>
+        <div className="flex items-center gap-1.5">
+          <span className="hidden md:inline">Klicka på kolumn för att sortera</span>
+          <div className="flex md:hidden items-center gap-1">
+            <span className="text-[11px] text-slate-400 mr-0.5">Scrolla:</span>
+            <button
+              type="button"
+              onClick={() => scrollTableBy(-160)}
+              aria-label="Scrolla tabell vänster"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-slate-200 active:scale-95"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollTableBy(160)}
+              aria-label="Scrolla tabell höger"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-slate-200 active:scale-95"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
         </div>
-
-        <span className="hidden md:inline">
-          Opta-statistik från Fantasy Allsvenskan • Klicka på kolumn för att sortera
-        </span>
       </div>
 
-      {/* Mobile Native Card List (Default on < md) */}
-      {mobileViewMode === 'cards' && (
-        <div className="md:hidden space-y-2.5">
-          {filteredPlayers.length === 0 ? (
-            <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-8 text-center text-sm text-slate-400">
-              Inga spelare matchade dina filter.
-            </div>
-          ) : (
-            <>
-              {filteredPlayers.slice(0, mobileLimit).map((p) => {
-                const team = teamById.get(p.teamId);
-                const customRow = customMetrics?.byPlayerId[p.id];
-                const primaryStats = renderMobilePrimaryStats(p);
-                const secondaryStats = renderMobileSecondaryStats(p);
-
-                return (
-                  <div
-                    key={p.id}
-                    className="rounded-2xl border border-slate-800 bg-[#111a2e] p-3 space-y-2.5"
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-1.5 flex-wrap">
-                          <span
-                            className={`rounded border px-1.5 py-0.5 text-[10px] font-bold ${POSITION_BADGE_CLASS[p.position]}`}
-                          >
-                            {POSITION_SHORT[p.position]}
-                          </span>
-                          <span className="font-bold text-sm text-white truncate">
-                            {p.webName}
-                          </span>
-                          <span className="text-xs text-slate-400">{team?.shortName}</span>
-                          <PlayerStatusBadge player={p} compact />
-                        </div>
-                      </div>
-                      <TrackActions
-                        inSquad={squadIds.has(p.id)}
-                        inWatchlist={watchlistIds.has(p.id)}
-                        onToggleSquad={() => onToggleSquad(p.id)}
-                        onToggleWatchlist={() => onToggleWatchlist(p.id)}
-                      />
-                    </div>
-
-                    {/* Primary 4-stat grid */}
-                    <div className="grid grid-cols-4 gap-1.5 rounded-xl bg-slate-950/60 border border-slate-800/80 p-2 text-center tabular-nums">
-                      {primaryStats.map((st) => (
-                        <div key={st.label}>
-                          <div className="text-[10px] text-slate-400">{st.label}</div>
-                          <div className={`text-xs ${st.cls}`}>{st.val}</div>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Secondary compact stats + Custom imported metrics */}
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-400 tabular-nums">
-                      {secondaryStats.map((item) => (
-                        <span key={item}>{item}</span>
-                      ))}
-                      {customMetrics?.columns.map((col) => {
-                        const val = customRow?.[col];
-                        if (val === undefined || val === '') return null;
-                        return (
-                          <span key={col} className="font-semibold text-amber-300">
-                            {col}:{' '}
-                            {typeof val === 'number'
-                              ? formatNumber(val, Number.isInteger(val) ? 0 : 2)
-                              : val}
-                          </span>
-                        );
-                      })}
-                    </div>
-                  </div>
-                );
-              })}
-
-              {filteredPlayers.length > mobileLimit && (
-                <button
-                  type="button"
-                  onClick={() => setMobileLimit((n) => n + 80)}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-900 py-2.5 text-xs font-bold text-emerald-300 hover:bg-slate-800"
-                >
-                  Visa fler ({filteredPlayers.length - mobileLimit} kvar)
-                </button>
-              )}
-            </>
-          )}
-        </div>
-      )}
-
-      {/* Desktop Table (and Optional Mobile Table Mode) */}
-      <div
-        className={`${
-          mobileViewMode === 'table' ? 'block' : 'hidden md:block'
-        } rounded-2xl border border-slate-800 bg-[#111a2e] overflow-hidden`}
-      >
-        <div className="overflow-x-auto">
+      {/* Responsive Table (Smooth Horizontal Touch Scroll on Mobile + Full Desktop Table) */}
+      <div className="rounded-2xl border border-slate-800 bg-[#111a2e] overflow-hidden">
+        <div
+          ref={tableScrollRef}
+          className="overflow-x-auto overscroll-x-contain touch-pan-x"
+          style={{ WebkitOverflowScrolling: 'touch' }}
+        >
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-800 bg-slate-900/80 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                <th className="sticky left-0 z-10 bg-slate-900 px-3.5 py-3 min-w-[165px]">
+              <tr className="border-b border-slate-800 bg-slate-900/90 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <th className="sticky left-0 z-20 bg-slate-900 px-2.5 sm:px-3.5 py-2.5 sm:py-3 min-w-[116px] max-w-[128px] sm:min-w-[168px] sm:max-w-none shadow-[3px_0_8px_rgba(0,0,0,0.35)]">
                   <button
                     type="button"
                     onClick={() => handleSort('webName')}
@@ -987,11 +782,15 @@ export function FormStatsView({
                   </button>
                 </th>
                 {activeColumns.map((col) => (
-                  <th key={col.key} title={col.title} className="px-2.5 py-3 text-right whitespace-nowrap">
+                  <th
+                    key={col.key}
+                    title={col.title}
+                    className="px-2 sm:px-2.5 py-2.5 sm:py-3 text-right whitespace-nowrap"
+                  >
                     <button
                       type="button"
                       onClick={() => handleSort(col.key)}
-                      className="inline-flex items-center gap-1 hover:text-white"
+                      className="inline-flex items-center gap-0.5 sm:gap-1 hover:text-white"
                     >
                       <span>{col.label}</span>
                       <SortIcon col={col.key} />
@@ -999,21 +798,26 @@ export function FormStatsView({
                   </th>
                 ))}
                 {customMetrics?.columns.map((col) => (
-                  <th key={col} className="px-2.5 py-3 text-right text-amber-300">
+                  <th
+                    key={col}
+                    className="px-2 sm:px-2.5 py-2.5 sm:py-3 text-right text-amber-300 whitespace-nowrap"
+                  >
                     <button
                       type="button"
                       onClick={() => handleSort(`custom:${col}`)}
-                      className="inline-flex items-center gap-1 hover:text-amber-200"
+                      className="inline-flex items-center gap-0.5 sm:gap-1 hover:text-amber-200"
                     >
                       <span>{col}</span>
                       <SortIcon col={`custom:${col}`} />
                     </button>
                   </th>
                 ))}
-                <th className="px-3 py-3 text-right">Bevaka</th>
+                <th className="px-2.5 sm:px-3 py-2.5 sm:py-3 text-right whitespace-nowrap">
+                  Bevaka
+                </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/70 text-sm">
+            <tbody className="divide-y divide-slate-800/70 text-xs sm:text-sm">
               {filteredPlayers.length === 0 ? (
                 <tr>
                   <td
@@ -1030,28 +834,30 @@ export function FormStatsView({
                   const customRow = customMetrics?.byPlayerId[p.id];
                   return (
                     <tr key={p.id} className="hover:bg-slate-800/40 transition-colors">
-                      <td className="sticky left-0 z-10 bg-[#111a2e] px-3.5 py-2.5">
-                        <div className="flex items-center gap-2">
+                      <td className="sticky left-0 z-10 bg-[#111a2e] px-2.5 sm:px-3.5 py-2 sm:py-2.5 min-w-[116px] max-w-[128px] sm:min-w-[168px] sm:max-w-none shadow-[3px_0_8px_rgba(0,0,0,0.3)]">
+                        <div className="flex items-center gap-1.5 sm:gap-2">
                           <span
-                            className={`rounded border px-1.5 py-0.5 text-[10px] font-bold shrink-0 ${POSITION_BADGE_CLASS[p.position]}`}
+                            className={`rounded border px-1 sm:px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold shrink-0 ${POSITION_BADGE_CLASS[p.position]}`}
                           >
                             {POSITION_SHORT[p.position]}
                           </span>
                           <div className="min-w-0">
-                            <div className="flex items-center gap-1.5">
-                              <span className="font-semibold text-white truncate max-w-[130px] sm:max-w-none">
+                            <div className="flex items-center gap-1">
+                              <span className="font-semibold text-white truncate">
                                 {p.webName}
                               </span>
                               <PlayerStatusBadge player={p} compact />
                             </div>
-                            <div className="text-[11px] text-slate-400">{team?.shortName}</div>
+                            <div className="text-[10px] sm:text-[11px] text-slate-400">
+                              {team?.shortName}
+                            </div>
                           </div>
                         </div>
                       </td>
                       {activeColumns.map((col) => (
                         <td
                           key={col.key}
-                          className="px-2.5 py-2.5 text-right tabular-nums whitespace-nowrap"
+                          className="px-2 sm:px-2.5 py-2 sm:py-2.5 text-right tabular-nums whitespace-nowrap"
                         >
                           {col.render(p)}
                         </td>
@@ -1061,7 +867,7 @@ export function FormStatsView({
                         return (
                           <td
                             key={col}
-                            className="px-2.5 py-2.5 text-right font-medium text-amber-200 tabular-nums"
+                            className="px-2 sm:px-2.5 py-2 sm:py-2.5 text-right font-medium text-amber-200 tabular-nums whitespace-nowrap"
                           >
                             {val === undefined || val === ''
                               ? '–'
@@ -1071,7 +877,7 @@ export function FormStatsView({
                           </td>
                         );
                       })}
-                      <td className="px-3 py-2.5 text-right">
+                      <td className="px-2 sm:px-3 py-2 sm:py-2.5 text-right">
                         <TrackActions
                           inSquad={squadIds.has(p.id)}
                           inWatchlist={watchlistIds.has(p.id)}

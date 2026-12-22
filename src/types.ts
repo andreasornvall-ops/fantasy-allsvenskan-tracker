@@ -51,6 +51,9 @@ export interface Team {
   strength: number;
   strengthOverallHome: number;
   strengthOverallAway: number;
+  formScore?: number;
+  recentForm?: string[];
+  seasonPpg?: number;
 }
 
 export interface Player {
@@ -128,6 +131,10 @@ export interface Fixture {
   teamA: number;
   teamHDifficulty: number;
   teamADifficulty: number;
+  teamHDifficultyForm?: number;
+  teamADifficultyForm?: number;
+  teamHDifficultySeason?: number;
+  teamADifficultySeason?: number;
   finished: boolean;
   teamHScore: number | null;
   teamAScore: number | null;
@@ -360,6 +367,8 @@ export interface TeamFixtureCell {
   opponentName: string;
   isHome: boolean;
   difficulty: number;
+  difficultyForm: number;
+  difficultySeason: number;
   kickoffTime: string | null;
   finished: boolean;
   goalsFor: number | null;

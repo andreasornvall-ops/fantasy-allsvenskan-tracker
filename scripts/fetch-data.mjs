@@ -500,14 +500,23 @@ function transformBootstrap(
   };
 }
 
-function computeDerivedDifficulties(fixtures, teams) {
-  const uniqueDiffs = new Set(
-    fixtures.flatMap((f) => [f.teamHDifficulty, f.teamADifficulty]).filter((d) => d >= 1 && d <= 5),
-  );
-  if (uniqueDiffs.size > 1) return fixtures;
+async function loadHistoricalTeamRatings(currentSeason) {
+  // Look for the most recent archived season BEFORE currentSeason to provide
+  // a historical baseline (vital in early rounds of a new season like 2027 GW1-8).
+  const index = await readJsonSafe(SEASONS_INDEX_PATH);
+  if (!index || !Array.isArray(index.seasons)) return new Map();
 
-  const stats = new Map(teams.map((t) => [t.id, { pts: 0, played: 0, gd: 0 }]));
-  for (const f of fixtures) {
+  const prevLive = index.seasons.find(
+    (s) => s.source === 'live' && s.id && s.id !== currentSeason,
+  );
+  if (!prevLive) return new Map();
+
+  const prevLatest = await readJsonSafe(path.join(SEASONS_DIR, prevLive.id, 'latest.json'));
+  const prevFixtures = await readJsonSafe(path.join(SEASONS_DIR, prevLive.id, 'fixtures.json'));
+  if (!prevLatest?.teams || !prevFixtures?.fixtures) return new Map();
+
+  const stats = new Map(prevLatest.teams.map((t) => [t.id, { pts: 0, played: 0, gd: 0 }]));
+  for (const f of prevFixtures.fixtures) {
     if (!f.finished || f.teamHScore === null || f.teamAScore === null) continue;
     const h = stats.get(f.teamH);
     const a = stats.get(f.teamA);
@@ -524,44 +533,191 @@ function computeDerivedDifficulties(fixtures, teams) {
     }
   }
 
-  const ranked = [...teams]
-    .map((t) => {
-      const s = stats.get(t.id) || { pts: 0, played: 0, gd: 0 };
-      const ppg = s.played > 0 ? s.pts / s.played : 1.3;
-      return { id: t.id, score: ppg * 100 + s.gd * 0.5 + t.strength * 10 };
-    })
-    .sort((a, b) => b.score - a.score);
-
-  const strengthByTeam = new Map();
-  const n = Math.max(ranked.length, 1);
-  ranked.forEach((item, idx) => {
-    const pct = idx / n;
-    const tier = pct < 0.15 ? 5 : pct < 0.4 ? 4 : pct < 0.72 ? 3 : 2;
-    strengthByTeam.set(item.id, tier);
-  });
-
-  const calcFdr = (oppId, isHome) => {
-    const tier = strengthByTeam.get(oppId) ?? 3;
-    if (isHome) {
-      if (tier >= 5) return 4;
-      if (tier === 4) return 3;
-      if (tier === 3) return 2;
-      return 1;
-    }
-    if (tier >= 5) return 5;
-    if (tier === 4) return 4;
-    if (tier === 3) return 3;
-    return 2;
-  };
-
-  return fixtures.map((f) => ({
-    ...f,
-    teamHDifficulty: calcFdr(f.teamA, true),
-    teamADifficulty: calcFdr(f.teamH, false),
-  }));
+  const byShortName = new Map();
+  for (const t of prevLatest.teams) {
+    const s = stats.get(t.id);
+    if (!s || s.played === 0) continue;
+    const ppg = s.pts / s.played;
+    const gdPerGame = s.gd / s.played;
+    byShortName.set(String(t.shortName).toUpperCase(), ppg + gdPerGame * 0.25);
+  }
+  return byShortName;
 }
 
-function transformFixtures(rawFixtures, teams, updatedAt) {
+function rankToTier(valuesByTeamId) {
+  const ranked = Array.from(valuesByTeamId.entries()).sort((a, b) => b[1] - a[1]);
+  const n = Math.max(ranked.length, 1);
+  const tierMap = new Map();
+  ranked.forEach(([teamId], idx) => {
+    const pct = idx / n;
+    // Top ~15% => 5, next ~25% => 4, middle ~32% => 3, bottom ~28% => 2
+    const tier = pct < 0.15 ? 5 : pct < 0.4 ? 4 : pct < 0.72 ? 3 : 2;
+    tierMap.set(teamId, tier);
+  });
+  return tierMap;
+}
+
+function tierToFixtureDifficulty(oppTier, isHome) {
+  if (isHome) {
+    if (oppTier >= 5) return 4;
+    if (oppTier === 4) return 3;
+    if (oppTier === 3) return 2;
+    return 1;
+  }
+  if (oppTier >= 5) return 5;
+  if (oppTier === 4) return 4;
+  if (oppTier === 3) return 3;
+  return 2;
+}
+
+function computeDerivedDifficulties(fixtures, teams, historicalRatings = new Map()) {
+  const activeIds = new Set();
+  for (const f of fixtures) {
+    activeIds.add(f.teamH);
+    activeIds.add(f.teamA);
+  }
+  const activeTeams = teams.filter((t) => activeIds.size === 0 || activeIds.has(t.id));
+
+  // Track overall, home/away splits, and per-match chronological log for last-5 form
+  const teamStats = new Map(
+    activeTeams.map((t) => [
+      t.id,
+      {
+        pts: 0,
+        played: 0,
+        gd: 0,
+        homePts: 0,
+        homePlayed: 0,
+        homeGd: 0,
+        awayPts: 0,
+        awayPlayed: 0,
+        awayGd: 0,
+        matches: [],
+      },
+    ]),
+  );
+
+  const sortedFinished = fixtures
+    .filter((f) => f.finished && f.teamHScore !== null && f.teamAScore !== null)
+    .sort((a, b) => (a.event ?? 0) - (b.event ?? 0) || a.id - b.id);
+
+  for (const f of sortedFinished) {
+    const h = teamStats.get(f.teamH);
+    const a = teamStats.get(f.teamA);
+    if (!h || !a) continue;
+
+    const hGd = f.teamHScore - f.teamAScore;
+    const aGd = -hGd;
+    const hPts = hGd > 0 ? 3 : hGd === 0 ? 1 : 0;
+    const aPts = aGd > 0 ? 3 : aGd === 0 ? 1 : 0;
+    const hRes = hGd > 0 ? 'V' : hGd === 0 ? 'O' : 'F';
+    const aRes = aGd > 0 ? 'V' : aGd === 0 ? 'O' : 'F';
+
+    h.played++;
+    h.pts += hPts;
+    h.gd += hGd;
+    h.homePlayed++;
+    h.homePts += hPts;
+    h.homeGd += hGd;
+    h.matches.push({ pts: hPts, gd: hGd, res: hRes });
+
+    a.played++;
+    a.pts += aPts;
+    a.gd += aGd;
+    a.awayPlayed++;
+    a.awayPts += aPts;
+    a.awayGd += aGd;
+    a.matches.push({ pts: aPts, gd: aGd, res: aRes });
+  }
+
+  const combinedHomeStrength = new Map();
+  const combinedAwayStrength = new Map();
+  const seasonHomeStrength = new Map();
+  const seasonAwayStrength = new Map();
+  const formStrength = new Map();
+
+  for (const t of activeTeams) {
+    const s = teamStats.get(t.id);
+    const histRating =
+      historicalRatings.get(String(t.shortName).toUpperCase()) ??
+      (t.strength > 0 ? 0.65 + t.strength * 0.28 : 1.05); // Promoted teams start slightly below league average
+
+    const seasonPpg = s && s.played > 0 ? s.pts / s.played : histRating;
+    const seasonGdPg = s && s.played > 0 ? s.gd / s.played : 0;
+    const seasonOverall = seasonPpg + seasonGdPg * 0.25;
+
+    // Home/Away venue splits blended with overall rating
+    const homeSplit =
+      s && s.homePlayed >= 2 ? s.homePts / s.homePlayed + (s.homeGd / s.homePlayed) * 0.25 : seasonOverall;
+    const awaySplit =
+      s && s.awayPlayed >= 2 ? s.awayPts / s.awayPlayed + (s.awayGd / s.awayPlayed) * 0.25 : seasonOverall;
+
+    const last5 = s ? s.matches.slice(-5) : [];
+    const formPpg =
+      last5.length > 0 ? last5.reduce((sum, m) => sum + m.pts, 0) / last5.length : seasonOverall;
+    const formGdPg =
+      last5.length > 0 ? last5.reduce((sum, m) => sum + m.gd, 0) / last5.length : 0;
+    const formVal = formPpg + formGdPg * 0.25;
+
+    // Adaptive weights by matches played:
+    // GW 0: 100% historical | GW 5: ~50% hist / 30% season / 20% form | GW 10+: 15% hist / 45% season / 40% form
+    const played = s ? s.played : 0;
+    const histWeight = Math.max(0.15, 1 - played / 10);
+    const remaining = 1 - histWeight;
+    const seasonWeight = remaining * 0.55;
+    const formWeight = remaining * 0.45;
+
+    const seasonHome = seasonOverall * 0.65 + homeSplit * 0.35;
+    const seasonAway = seasonOverall * 0.65 + awaySplit * 0.35;
+
+    const combinedHome =
+      histRating * histWeight + seasonHome * seasonWeight + formVal * formWeight;
+    const combinedAway =
+      histRating * histWeight + seasonAway * seasonWeight + formVal * formWeight;
+
+    combinedHomeStrength.set(t.id, combinedHome);
+    combinedAwayStrength.set(t.id, combinedAway);
+    seasonHomeStrength.set(t.id, played > 0 ? seasonHome : histRating);
+    seasonAwayStrength.set(t.id, played > 0 ? seasonAway : histRating);
+    formStrength.set(t.id, last5.length > 0 ? formVal : histRating);
+
+    // Enrich team object with recent form & season PPG for UI display
+    t.recentForm = last5.map((m) => m.res);
+    t.formScore = Number(formPpg.toFixed(2));
+    t.seasonPpg = Number((s && s.played > 0 ? s.pts / s.played : 0).toFixed(2));
+  }
+
+  const combinedHomeTier = rankToTier(combinedHomeStrength);
+  const combinedAwayTier = rankToTier(combinedAwayStrength);
+  const seasonHomeTier = rankToTier(seasonHomeStrength);
+  const seasonAwayTier = rankToTier(seasonAwayStrength);
+  const formTier = rankToTier(formStrength);
+
+  return fixtures.map((f) => {
+    // When teamH plays at home, difficulty depends on teamA's AWAY tier;
+    // when teamA plays away, difficulty depends on teamH's HOME tier.
+    const teamHDifficulty = tierToFixtureDifficulty(combinedAwayTier.get(f.teamA) ?? 3, true);
+    const teamADifficulty = tierToFixtureDifficulty(combinedHomeTier.get(f.teamH) ?? 3, false);
+
+    const teamHDifficultySeason = tierToFixtureDifficulty(seasonAwayTier.get(f.teamA) ?? 3, true);
+    const teamADifficultySeason = tierToFixtureDifficulty(seasonHomeTier.get(f.teamH) ?? 3, false);
+
+    const teamHDifficultyForm = tierToFixtureDifficulty(formTier.get(f.teamA) ?? 3, true);
+    const teamADifficultyForm = tierToFixtureDifficulty(formTier.get(f.teamH) ?? 3, false);
+
+    return {
+      ...f,
+      teamHDifficulty,
+      teamADifficulty,
+      teamHDifficultySeason,
+      teamADifficultySeason,
+      teamHDifficultyForm,
+      teamADifficultyForm,
+    };
+  });
+}
+
+function transformFixtures(rawFixtures, teams, updatedAt, historicalRatings = new Map()) {
   const list = Array.isArray(rawFixtures) ? rawFixtures : [];
   const baseFixtures = list
     .filter((f) => f && f.team_h && f.team_a)
@@ -584,7 +740,7 @@ function transformFixtures(rawFixtures, teams, updatedAt) {
           : toNum(f.team_a_score),
     }));
 
-  const fixtures = computeDerivedDifficulties(baseFixtures, teams);
+  const fixtures = computeDerivedDifficulties(baseFixtures, teams, historicalRatings);
 
   return {
     updatedAt,
@@ -1253,6 +1409,7 @@ async function main() {
       (await readJsonSafe(seasonHistoryPath)) || (await readJsonSafe(PRICE_HISTORY_PATH));
 
     console.log(`[fetch-data] Hämtar ${FIXTURES_URL} ...`);
+    const historicalRatings = await loadHistoricalTeamRatings(seasonId);
     let transformedFixtures = {
       updatedAt,
       source: 'live',
@@ -1260,7 +1417,12 @@ async function main() {
     };
     try {
       const rawFixtures = await fetchJson(FIXTURES_URL);
-      transformedFixtures = transformFixtures(rawFixtures, transformedLatest.teams, updatedAt);
+      transformedFixtures = transformFixtures(
+        rawFixtures,
+        transformedLatest.teams,
+        updatedAt,
+        historicalRatings,
+      );
     } catch (fixtureErr) {
       console.warn(`[fetch-data] Kunde inte hämta fixtures: ${fixtureErr.message}`);
     }

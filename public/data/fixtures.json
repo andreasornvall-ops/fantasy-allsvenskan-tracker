@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T17:10:43.958Z",
+  "updatedAt": "2026-12-22T17:17:37.481Z",
   "source": "live",
   "fixtures": [
     {
@@ -12,7 +12,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 3
+      "teamAScore": 3,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 2
     },
     {
       "id": 2,
@@ -20,11 +24,15 @@
       "kickoffTime": "2026-04-04T13:00:00Z",
       "teamH": 2,
       "teamA": 14,
-      "teamHDifficulty": 1,
+      "teamHDifficulty": 2,
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 3,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 5
     },
     {
       "id": 3,
@@ -32,11 +40,15 @@
       "kickoffTime": "2026-04-05T12:00:00Z",
       "teamH": 12,
       "teamA": 15,
-      "teamHDifficulty": 1,
-      "teamADifficulty": 4,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 2
     },
     {
       "id": 4,
@@ -45,10 +57,14 @@
       "teamH": 10,
       "teamA": 29,
       "teamHDifficulty": 3,
-      "teamADifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 4
     },
     {
       "id": 5,
@@ -57,10 +73,14 @@
       "teamH": 25,
       "teamA": 1,
       "teamHDifficulty": 3,
-      "teamADifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 4
     },
     {
       "id": 8,
@@ -69,10 +89,14 @@
       "teamH": 6,
       "teamA": 21,
       "teamHDifficulty": 1,
-      "teamADifficulty": 5,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 3
     },
     {
       "id": 6,
@@ -81,10 +105,14 @@
       "teamH": 5,
       "teamA": 4,
       "teamHDifficulty": 1,
-      "teamADifficulty": 5,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 3
     },
     {
       "id": 7,
@@ -92,11 +120,15 @@
       "kickoffTime": "2026-04-06T14:30:00Z",
       "teamH": 30,
       "teamA": 7,
-      "teamHDifficulty": 4,
-      "teamADifficulty": 4,
+      "teamHDifficulty": 3,
+      "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 5
     },
     {
       "id": 9,
@@ -104,11 +136,15 @@
       "kickoffTime": "2026-04-11T13:00:00Z",
       "teamH": 4,
       "teamA": 6,
-      "teamHDifficulty": 4,
+      "teamHDifficulty": 3,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 2
     },
     {
       "id": 10,
@@ -120,7 +156,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 3
     },
     {
       "id": 11,
@@ -128,11 +168,15 @@
       "kickoffTime": "2026-04-11T13:00:00Z",
       "teamH": 29,
       "teamA": 5,
-      "teamHDifficulty": 4,
+      "teamHDifficulty": 2,
       "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 5
     },
     {
       "id": 12,
@@ -140,11 +184,15 @@
       "kickoffTime": "2026-04-12T12:00:00Z",
       "teamH": 7,
       "teamA": 10,
-      "teamHDifficulty": 1,
-      "teamADifficulty": 5,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 3,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 3
     },
     {
       "id": 13,
@@ -153,10 +201,14 @@
       "teamH": 15,
       "teamA": 16,
       "teamHDifficulty": 1,
-      "teamADifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 3
+      "teamAScore": 3,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 4
     },
     {
       "id": 14,
@@ -164,11 +216,15 @@
       "kickoffTime": "2026-04-12T14:30:00Z",
       "teamH": 1,
       "teamA": 30,
-      "teamHDifficulty": 3,
-      "teamADifficulty": 4,
+      "teamHDifficulty": 4,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 3,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 3
     },
     {
       "id": 15,
@@ -176,11 +232,15 @@
       "kickoffTime": "2026-04-13T17:00:00Z",
       "teamH": 21,
       "teamA": 12,
-      "teamHDifficulty": 3,
+      "teamHDifficulty": 2,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 2
     },
     {
       "id": 16,
@@ -192,7 +252,11 @@
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 4
     },
     {
       "id": 17,
@@ -200,11 +264,15 @@
       "kickoffTime": "2026-04-17T17:00:00Z",
       "teamH": 16,
       "teamA": 5,
-      "teamHDifficulty": 4,
+      "teamHDifficulty": 2,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 2
     },
     {
       "id": 18,
@@ -213,10 +281,14 @@
       "teamH": 7,
       "teamA": 1,
       "teamHDifficulty": 3,
-      "teamADifficulty": 5,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 3
     },
     {
       "id": 19,
@@ -225,10 +297,14 @@
       "teamH": 15,
       "teamA": 4,
       "teamHDifficulty": 1,
-      "teamADifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 4
     },
     {
       "id": 20,
@@ -240,7 +316,11 @@
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 8,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 5
     },
     {
       "id": 22,
@@ -252,7 +332,11 @@
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 4,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 4
     },
     {
       "id": 21,
@@ -264,7 +348,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 3,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 3
     },
     {
       "id": 23,
@@ -272,11 +360,15 @@
       "kickoffTime": "2026-04-19T12:00:00Z",
       "teamH": 12,
       "teamA": 10,
-      "teamHDifficulty": 1,
-      "teamADifficulty": 4,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 2
     },
     {
       "id": 24,
@@ -284,11 +376,15 @@
       "kickoffTime": "2026-04-19T14:30:00Z",
       "teamH": 6,
       "teamA": 30,
-      "teamHDifficulty": 3,
-      "teamADifficulty": 5,
+      "teamHDifficulty": 4,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 3
     },
     {
       "id": 26,
@@ -296,11 +392,15 @@
       "kickoffTime": "2026-04-22T17:00:00Z",
       "teamH": 2,
       "teamA": 15,
-      "teamHDifficulty": 1,
+      "teamHDifficulty": 2,
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 5
     },
     {
       "id": 25,
@@ -308,11 +408,15 @@
       "kickoffTime": "2026-04-22T17:00:00Z",
       "teamH": 5,
       "teamA": 7,
-      "teamHDifficulty": 4,
-      "teamADifficulty": 5,
+      "teamHDifficulty": 3,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 3
     },
     {
       "id": 28,
@@ -321,10 +425,14 @@
       "teamH": 25,
       "teamA": 21,
       "teamHDifficulty": 1,
-      "teamADifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 4
     },
     {
       "id": 27,
@@ -332,11 +440,15 @@
       "kickoffTime": "2026-04-22T17:00:00Z",
       "teamH": 29,
       "teamA": 6,
-      "teamHDifficulty": 4,
+      "teamHDifficulty": 3,
       "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 3,
-      "teamAScore": 3
+      "teamAScore": 3,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 5
     },
     {
       "id": 29,
@@ -344,11 +456,15 @@
       "kickoffTime": "2026-04-23T17:00:00Z",
       "teamH": 16,
       "teamA": 12,
-      "teamHDifficulty": 3,
+      "teamHDifficulty": 2,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 2
     },
     {
       "id": 30,
@@ -356,11 +472,15 @@
       "kickoffTime": "2026-04-23T17:00:00Z",
       "teamH": 30,
       "teamA": 14,
-      "teamHDifficulty": 1,
-      "teamADifficulty": 4,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 5
     },
     {
       "id": 31,
@@ -369,10 +489,14 @@
       "teamH": 10,
       "teamA": 4,
       "teamHDifficulty": 1,
-      "teamADifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 4
     },
     {
       "id": 32,
@@ -381,10 +505,14 @@
       "teamH": 1,
       "teamA": 3,
       "teamHDifficulty": 4,
-      "teamADifficulty": 4,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 3
+      "teamAScore": 3,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 3
     },
     {
       "id": 34,
@@ -393,10 +521,14 @@
       "teamH": 7,
       "teamA": 2,
       "teamHDifficulty": 4,
-      "teamADifficulty": 5,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 3
     },
     {
       "id": 33,
@@ -408,7 +540,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 2
     },
     {
       "id": 35,
@@ -416,11 +552,15 @@
       "kickoffTime": "2026-04-26T14:30:00Z",
       "teamH": 4,
       "teamA": 30,
-      "teamHDifficulty": 3,
+      "teamHDifficulty": 4,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 2
     },
     {
       "id": 36,
@@ -429,10 +569,14 @@
       "teamH": 12,
       "teamA": 1,
       "teamHDifficulty": 3,
-      "teamADifficulty": 4,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 2
     },
     {
       "id": 37,
@@ -441,10 +585,14 @@
       "teamH": 6,
       "teamA": 3,
       "teamHDifficulty": 4,
-      "teamADifficulty": 5,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 3
     },
     {
       "id": 38,
@@ -452,11 +600,15 @@
       "kickoffTime": "2026-04-27T17:00:00Z",
       "teamH": 10,
       "teamA": 5,
-      "teamHDifficulty": 4,
-      "teamADifficulty": 2,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 4
     },
     {
       "id": 39,
@@ -464,11 +616,15 @@
       "kickoffTime": "2026-04-27T17:00:00Z",
       "teamH": 14,
       "teamA": 15,
-      "teamHDifficulty": 1,
+      "teamHDifficulty": 2,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 3
     },
     {
       "id": 40,
@@ -477,10 +633,14 @@
       "teamH": 25,
       "teamA": 16,
       "teamHDifficulty": 1,
-      "teamADifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 4
     },
     {
       "id": 41,
@@ -488,11 +648,15 @@
       "kickoffTime": "2026-05-02T13:00:00Z",
       "teamH": 16,
       "teamA": 6,
-      "teamHDifficulty": 4,
+      "teamHDifficulty": 3,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 2
     },
     {
       "id": 42,
@@ -500,11 +664,15 @@
       "kickoffTime": "2026-05-02T13:00:00Z",
       "teamH": 3,
       "teamA": 10,
-      "teamHDifficulty": 1,
+      "teamHDifficulty": 2,
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 3,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 4
     },
     {
       "id": 45,
@@ -516,7 +684,11 @@
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 3,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 5
     },
     {
       "id": 46,
@@ -524,11 +696,15 @@
       "kickoffTime": "2026-05-03T12:00:00Z",
       "teamH": 1,
       "teamA": 14,
-      "teamHDifficulty": 1,
-      "teamADifficulty": 4,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 3
+      "teamAScore": 3,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 3
     },
     {
       "id": 44,
@@ -537,10 +713,14 @@
       "teamH": 30,
       "teamA": 25,
       "teamHDifficulty": 1,
-      "teamADifficulty": 4,
+      "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 4,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 5
     },
     {
       "id": 43,
@@ -548,11 +728,15 @@
       "kickoffTime": "2026-05-03T14:30:00Z",
       "teamH": 5,
       "teamA": 12,
-      "teamHDifficulty": 3,
-      "teamADifficulty": 5,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 3
     },
     {
       "id": 47,
@@ -561,10 +745,14 @@
       "teamH": 7,
       "teamA": 4,
       "teamHDifficulty": 1,
-      "teamADifficulty": 5,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 6,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 3
     },
     {
       "id": 48,
@@ -573,10 +761,14 @@
       "teamH": 15,
       "teamA": 21,
       "teamHDifficulty": 1,
-      "teamADifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 3
+      "teamAScore": 3,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 4
     },
     {
       "id": 49,
@@ -585,10 +777,14 @@
       "teamH": 5,
       "teamA": 21,
       "teamHDifficulty": 1,
-      "teamADifficulty": 5,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 3
     },
     {
       "id": 50,
@@ -596,11 +792,15 @@
       "kickoffTime": "2026-05-09T13:00:00Z",
       "teamH": 16,
       "teamA": 14,
-      "teamHDifficulty": 1,
+      "teamHDifficulty": 2,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 4
+      "teamAScore": 4,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 2
     },
     {
       "id": 55,
@@ -612,7 +812,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 2
     },
     {
       "id": 51,
@@ -620,11 +824,15 @@
       "kickoffTime": "2026-05-09T13:00:00Z",
       "teamH": 29,
       "teamA": 30,
-      "teamHDifficulty": 3,
+      "teamHDifficulty": 4,
       "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 5
     },
     {
       "id": 52,
@@ -632,11 +840,15 @@
       "kickoffTime": "2026-05-10T12:00:00Z",
       "teamH": 12,
       "teamA": 7,
-      "teamHDifficulty": 4,
-      "teamADifficulty": 4,
+      "teamHDifficulty": 3,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 4
+      "teamAScore": 4,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 2
     },
     {
       "id": 54,
@@ -644,11 +856,15 @@
       "kickoffTime": "2026-05-10T12:00:00Z",
       "teamH": 10,
       "teamA": 15,
-      "teamHDifficulty": 1,
-      "teamADifficulty": 2,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 4
     },
     {
       "id": 53,
@@ -657,10 +873,14 @@
       "teamH": 6,
       "teamA": 1,
       "teamHDifficulty": 3,
-      "teamADifficulty": 5,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 3,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 3
     },
     {
       "id": 56,
@@ -672,7 +892,11 @@
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 4
     },
     {
       "id": 57,
@@ -681,10 +905,14 @@
       "teamH": 30,
       "teamA": 16,
       "teamHDifficulty": 1,
-      "teamADifficulty": 4,
+      "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 5
     },
     {
       "id": 58,
@@ -692,11 +920,15 @@
       "kickoffTime": "2026-05-16T13:00:00Z",
       "teamH": 15,
       "teamA": 5,
-      "teamHDifficulty": 4,
-      "teamADifficulty": 2,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 4
     },
     {
       "id": 59,
@@ -704,11 +936,15 @@
       "kickoffTime": "2026-05-17T12:00:00Z",
       "teamH": 21,
       "teamA": 10,
-      "teamHDifficulty": 1,
+      "teamHDifficulty": 2,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 2
     },
     {
       "id": 60,
@@ -720,7 +956,11 @@
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 4,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 5
     },
     {
       "id": 61,
@@ -728,11 +968,15 @@
       "kickoffTime": "2026-05-17T14:30:00Z",
       "teamH": 14,
       "teamA": 6,
-      "teamHDifficulty": 4,
+      "teamHDifficulty": 3,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 3
     },
     {
       "id": 63,
@@ -740,11 +984,15 @@
       "kickoffTime": "2026-05-17T14:30:00Z",
       "teamH": 29,
       "teamA": 12,
-      "teamHDifficulty": 3,
+      "teamHDifficulty": 2,
       "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 5
     },
     {
       "id": 62,
@@ -753,10 +1001,14 @@
       "teamH": 7,
       "teamA": 3,
       "teamHDifficulty": 4,
-      "teamADifficulty": 5,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 3
+      "teamAScore": 3,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 3
     },
     {
       "id": 64,
@@ -765,10 +1017,14 @@
       "teamH": 25,
       "teamA": 4,
       "teamHDifficulty": 1,
-      "teamADifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 3
+      "teamAScore": 3,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 4
     },
     {
       "id": 117,
@@ -777,10 +1033,14 @@
       "teamH": 30,
       "teamA": 2,
       "teamHDifficulty": 4,
-      "teamADifficulty": 4,
+      "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 5
     },
     {
       "id": 116,
@@ -788,11 +1048,15 @@
       "kickoffTime": "2026-05-21T17:00:00Z",
       "teamH": 5,
       "teamA": 14,
-      "teamHDifficulty": 1,
-      "teamADifficulty": 5,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 3
     },
     {
       "id": 65,
@@ -801,10 +1065,14 @@
       "teamH": 7,
       "teamA": 21,
       "teamHDifficulty": 1,
-      "teamADifficulty": 5,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 3
     },
     {
       "id": 66,
@@ -813,10 +1081,14 @@
       "teamH": 15,
       "teamA": 25,
       "teamHDifficulty": 1,
-      "teamADifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 4
     },
     {
       "id": 67,
@@ -825,10 +1097,14 @@
       "teamH": 10,
       "teamA": 16,
       "teamHDifficulty": 1,
-      "teamADifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 4
     },
     {
       "id": 68,
@@ -836,11 +1112,15 @@
       "kickoffTime": "2026-05-24T12:00:00Z",
       "teamH": 2,
       "teamA": 12,
-      "teamHDifficulty": 3,
+      "teamHDifficulty": 2,
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 5
     },
     {
       "id": 70,
@@ -848,11 +1128,15 @@
       "kickoffTime": "2026-05-24T12:00:00Z",
       "teamH": 3,
       "teamA": 30,
-      "teamHDifficulty": 3,
+      "teamHDifficulty": 4,
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 4
     },
     {
       "id": 69,
@@ -861,10 +1145,14 @@
       "teamH": 1,
       "teamA": 29,
       "teamHDifficulty": 3,
-      "teamADifficulty": 4,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 3
+      "teamAScore": 3,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 3
     },
     {
       "id": 71,
@@ -872,11 +1160,15 @@
       "kickoffTime": "2026-05-25T17:00:00Z",
       "teamH": 5,
       "teamA": 6,
-      "teamHDifficulty": 4,
-      "teamADifficulty": 5,
+      "teamHDifficulty": 3,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 3
     },
     {
       "id": 72,
@@ -884,11 +1176,15 @@
       "kickoffTime": "2026-05-25T17:00:00Z",
       "teamH": 4,
       "teamA": 14,
-      "teamHDifficulty": 1,
+      "teamHDifficulty": 2,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 2
     },
     {
       "id": 73,
@@ -896,11 +1192,15 @@
       "kickoffTime": "2026-05-29T17:00:00Z",
       "teamH": 25,
       "teamA": 5,
-      "teamHDifficulty": 4,
-      "teamADifficulty": 2,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 4
     },
     {
       "id": 74,
@@ -909,10 +1209,14 @@
       "teamH": 12,
       "teamA": 3,
       "teamHDifficulty": 4,
-      "teamADifficulty": 4,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 3
+      "teamAScore": 3,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 2
     },
     {
       "id": 75,
@@ -920,11 +1224,15 @@
       "kickoffTime": "2026-05-30T13:00:00Z",
       "teamH": 30,
       "teamA": 10,
-      "teamHDifficulty": 1,
-      "teamADifficulty": 4,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 3,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 5
     },
     {
       "id": 76,
@@ -932,11 +1240,15 @@
       "kickoffTime": "2026-05-30T13:00:00Z",
       "teamH": 1,
       "teamA": 15,
-      "teamHDifficulty": 1,
-      "teamADifficulty": 4,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 5,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 3
     },
     {
       "id": 78,
@@ -945,10 +1257,14 @@
       "teamH": 6,
       "teamA": 2,
       "teamHDifficulty": 4,
-      "teamADifficulty": 5,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 3,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 3
     },
     {
       "id": 77,
@@ -960,7 +1276,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 2
     },
     {
       "id": 80,
@@ -972,7 +1292,11 @@
       "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 4,
-      "teamAScore": 5
+      "teamAScore": 5,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 5
     },
     {
       "id": 88,
@@ -980,11 +1304,15 @@
       "kickoffTime": "2026-07-03T17:00:00Z",
       "teamH": 3,
       "teamA": 14,
-      "teamHDifficulty": 1,
+      "teamHDifficulty": 2,
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 4,
-      "teamAScore": 4
+      "teamAScore": 4,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 4
     },
     {
       "id": 82,
@@ -996,7 +1324,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 2
     },
     {
       "id": 84,
@@ -1005,10 +1337,14 @@
       "teamH": 15,
       "teamA": 29,
       "teamHDifficulty": 3,
-      "teamADifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 3
+      "teamAScore": 3,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 4
     },
     {
       "id": 86,
@@ -1016,11 +1352,15 @@
       "kickoffTime": "2026-07-05T12:00:00Z",
       "teamH": 4,
       "teamA": 12,
-      "teamHDifficulty": 3,
+      "teamHDifficulty": 2,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 2
     },
     {
       "id": 87,
@@ -1029,10 +1369,14 @@
       "teamH": 10,
       "teamA": 25,
       "teamHDifficulty": 1,
-      "teamADifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 3,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 4
     },
     {
       "id": 83,
@@ -1041,10 +1385,14 @@
       "teamH": 5,
       "teamA": 2,
       "teamHDifficulty": 4,
-      "teamADifficulty": 5,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 3
     },
     {
       "id": 85,
@@ -1052,11 +1400,15 @@
       "kickoffTime": "2026-07-06T17:00:00Z",
       "teamH": 6,
       "teamA": 7,
-      "teamHDifficulty": 4,
-      "teamADifficulty": 5,
+      "teamHDifficulty": 3,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 4
+      "teamAScore": 4,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 3
     },
     {
       "id": 81,
@@ -1064,11 +1416,15 @@
       "kickoffTime": "2026-07-06T17:00:00Z",
       "teamH": 21,
       "teamA": 30,
-      "teamHDifficulty": 3,
+      "teamHDifficulty": 4,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 2
     },
     {
       "id": 94,
@@ -1076,11 +1432,15 @@
       "kickoffTime": "2026-07-11T13:00:00Z",
       "teamH": 14,
       "teamA": 12,
-      "teamHDifficulty": 3,
+      "teamHDifficulty": 2,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 3
     },
     {
       "id": 96,
@@ -1088,11 +1448,15 @@
       "kickoffTime": "2026-07-11T15:30:00Z",
       "teamH": 25,
       "teamA": 6,
-      "teamHDifficulty": 4,
-      "teamADifficulty": 2,
+      "teamHDifficulty": 3,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 4,
-      "teamAScore": 3
+      "teamAScore": 3,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 4
     },
     {
       "id": 92,
@@ -1100,11 +1464,15 @@
       "kickoffTime": "2026-07-12T12:00:00Z",
       "teamH": 2,
       "teamA": 10,
-      "teamHDifficulty": 1,
+      "teamHDifficulty": 2,
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 5
     },
     {
       "id": 93,
@@ -1113,10 +1481,14 @@
       "teamH": 1,
       "teamA": 4,
       "teamHDifficulty": 1,
-      "teamADifficulty": 4,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 4,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 3
     },
     {
       "id": 95,
@@ -1128,7 +1500,11 @@
       "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 5
     },
     {
       "id": 89,
@@ -1140,7 +1516,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 2
     },
     {
       "id": 91,
@@ -1148,11 +1528,15 @@
       "kickoffTime": "2026-07-12T14:30:00Z",
       "teamH": 30,
       "teamA": 5,
-      "teamHDifficulty": 4,
-      "teamADifficulty": 4,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 5
     },
     {
       "id": 90,
@@ -1160,11 +1544,15 @@
       "kickoffTime": "2026-07-13T17:00:00Z",
       "teamH": 7,
       "teamA": 15,
-      "teamHDifficulty": 1,
-      "teamADifficulty": 5,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 3,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 3
     },
     {
       "id": 101,
@@ -1176,7 +1564,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 2
     },
     {
       "id": 103,
@@ -1188,7 +1580,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 3
     },
     {
       "id": 97,
@@ -1196,11 +1592,15 @@
       "kickoffTime": "2026-07-18T13:00:00Z",
       "teamH": 12,
       "teamA": 30,
-      "teamHDifficulty": 3,
-      "teamADifficulty": 4,
+      "teamHDifficulty": 4,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 2
     },
     {
       "id": 99,
@@ -1208,11 +1608,15 @@
       "kickoffTime": "2026-07-19T14:30:00Z",
       "teamH": 15,
       "teamA": 6,
-      "teamHDifficulty": 4,
-      "teamADifficulty": 2,
+      "teamHDifficulty": 3,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 4
     },
     {
       "id": 100,
@@ -1224,7 +1628,11 @@
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 4,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 5
     },
     {
       "id": 98,
@@ -1233,10 +1641,14 @@
       "teamH": 5,
       "teamA": 3,
       "teamHDifficulty": 4,
-      "teamADifficulty": 5,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 3
+      "teamAScore": 3,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 3
     },
     {
       "id": 102,
@@ -1245,10 +1657,14 @@
       "teamH": 10,
       "teamA": 1,
       "teamHDifficulty": 3,
-      "teamADifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 4
     },
     {
       "id": 104,
@@ -1256,11 +1672,15 @@
       "kickoffTime": "2026-07-20T17:00:00Z",
       "teamH": 25,
       "teamA": 7,
-      "teamHDifficulty": 4,
-      "teamADifficulty": 2,
+      "teamHDifficulty": 3,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 4
     },
     {
       "id": 112,
@@ -1272,7 +1692,11 @@
       "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 5
     },
     {
       "id": 106,
@@ -1280,11 +1704,15 @@
       "kickoffTime": "2026-07-25T13:00:00Z",
       "teamH": 16,
       "teamA": 7,
-      "teamHDifficulty": 4,
+      "teamHDifficulty": 3,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 2
     },
     {
       "id": 109,
@@ -1292,11 +1720,15 @@
       "kickoffTime": "2026-07-25T15:30:00Z",
       "teamH": 10,
       "teamA": 14,
-      "teamHDifficulty": 1,
-      "teamADifficulty": 2,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 4
     },
     {
       "id": 105,
@@ -1308,7 +1740,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 2
     },
     {
       "id": 111,
@@ -1320,7 +1756,11 @@
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 4,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 4
     },
     {
       "id": 107,
@@ -1328,11 +1768,15 @@
       "kickoffTime": "2026-07-26T14:30:00Z",
       "teamH": 30,
       "teamA": 15,
-      "teamHDifficulty": 1,
-      "teamADifficulty": 4,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 5
     },
     {
       "id": 110,
@@ -1340,11 +1784,15 @@
       "kickoffTime": "2026-07-26T14:30:00Z",
       "teamH": 1,
       "teamA": 5,
-      "teamHDifficulty": 4,
-      "teamADifficulty": 4,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 3
     },
     {
       "id": 108,
@@ -1352,11 +1800,15 @@
       "kickoffTime": "2026-07-27T17:00:00Z",
       "teamH": 6,
       "teamA": 12,
-      "teamHDifficulty": 3,
-      "teamADifficulty": 5,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 3
     },
     {
       "id": 119,
@@ -1364,11 +1816,15 @@
       "kickoffTime": "2026-08-01T13:00:00Z",
       "teamH": 6,
       "teamA": 10,
-      "teamHDifficulty": 1,
-      "teamADifficulty": 5,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 3
     },
     {
       "id": 114,
@@ -1380,7 +1836,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 2
     },
     {
       "id": 120,
@@ -1392,7 +1852,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 2
     },
     {
       "id": 113,
@@ -1401,10 +1865,14 @@
       "teamH": 12,
       "teamA": 25,
       "teamHDifficulty": 1,
-      "teamADifficulty": 4,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 3
+      "teamAScore": 3,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 2
     },
     {
       "id": 115,
@@ -1413,10 +1881,14 @@
       "teamH": 7,
       "teamA": 29,
       "teamHDifficulty": 3,
-      "teamADifficulty": 5,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 6,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 3
     },
     {
       "id": 118,
@@ -1425,10 +1897,14 @@
       "teamH": 15,
       "teamA": 3,
       "teamHDifficulty": 4,
-      "teamADifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 4
     },
     {
       "id": 128,
@@ -1436,11 +1912,15 @@
       "kickoffTime": "2026-08-08T13:00:00Z",
       "teamH": 25,
       "teamA": 12,
-      "teamHDifficulty": 3,
-      "teamADifficulty": 2,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 3,
-      "teamAScore": 4
+      "teamAScore": 4,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 4
     },
     {
       "id": 125,
@@ -1448,11 +1928,15 @@
       "kickoffTime": "2026-08-08T15:30:00Z",
       "teamH": 14,
       "teamA": 5,
-      "teamHDifficulty": 4,
+      "teamHDifficulty": 2,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 3
     },
     {
       "id": 122,
@@ -1460,11 +1944,15 @@
       "kickoffTime": "2026-08-09T12:00:00Z",
       "teamH": 2,
       "teamA": 6,
-      "teamHDifficulty": 4,
+      "teamHDifficulty": 3,
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 3,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 5
     },
     {
       "id": 124,
@@ -1473,10 +1961,14 @@
       "teamH": 1,
       "teamA": 16,
       "teamHDifficulty": 1,
-      "teamADifficulty": 4,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 3
     },
     {
       "id": 121,
@@ -1484,11 +1976,15 @@
       "kickoffTime": "2026-08-09T14:30:00Z",
       "teamH": 15,
       "teamA": 30,
-      "teamHDifficulty": 3,
-      "teamADifficulty": 2,
+      "teamHDifficulty": 4,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 4
     },
     {
       "id": 123,
@@ -1496,11 +1992,15 @@
       "kickoffTime": "2026-08-09T14:30:00Z",
       "teamH": 4,
       "teamA": 10,
-      "teamHDifficulty": 1,
+      "teamHDifficulty": 2,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 3,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 2
     },
     {
       "id": 126,
@@ -1512,7 +2012,11 @@
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 4
     },
     {
       "id": 127,
@@ -1520,11 +2024,15 @@
       "kickoffTime": "2026-08-10T17:00:00Z",
       "teamH": 29,
       "teamA": 7,
-      "teamHDifficulty": 4,
+      "teamHDifficulty": 3,
       "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 5
     },
     {
       "id": 132,
@@ -1533,10 +2041,14 @@
       "teamH": 5,
       "teamA": 29,
       "teamHDifficulty": 3,
-      "teamADifficulty": 5,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 3,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 3
     },
     {
       "id": 136,
@@ -1548,7 +2060,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 4,
-      "teamAScore": 3
+      "teamAScore": 3,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 3
     },
     {
       "id": 129,
@@ -1560,7 +2076,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 3,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 2
     },
     {
       "id": 130,
@@ -1572,7 +2092,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 3,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 2
     },
     {
       "id": 131,
@@ -1580,11 +2104,15 @@
       "kickoffTime": "2026-08-16T12:00:00Z",
       "teamH": 7,
       "teamA": 12,
-      "teamHDifficulty": 3,
-      "teamADifficulty": 5,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 3
+      "teamAScore": 3,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 3
     },
     {
       "id": 133,
@@ -1593,10 +2121,14 @@
       "teamH": 30,
       "teamA": 1,
       "teamHDifficulty": 3,
-      "teamADifficulty": 4,
+      "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 5
     },
     {
       "id": 135,
@@ -1605,10 +2137,14 @@
       "teamH": 10,
       "teamA": 2,
       "teamHDifficulty": 4,
-      "teamADifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 4
+      "teamAScore": 4,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 4
     },
     {
       "id": 134,
@@ -1616,11 +2152,15 @@
       "kickoffTime": "2026-08-17T17:00:00Z",
       "teamH": 6,
       "teamA": 15,
-      "teamHDifficulty": 1,
-      "teamADifficulty": 5,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 3
     },
     {
       "id": 142,
@@ -1628,11 +2168,15 @@
       "kickoffTime": "2026-08-21T17:00:00Z",
       "teamH": 3,
       "teamA": 6,
-      "teamHDifficulty": 4,
+      "teamHDifficulty": 3,
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 3
+      "teamAScore": 3,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 4
     },
     {
       "id": 144,
@@ -1640,11 +2184,15 @@
       "kickoffTime": "2026-08-22T13:00:00Z",
       "teamH": 25,
       "teamA": 15,
-      "teamHDifficulty": 1,
-      "teamADifficulty": 2,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 4
     },
     {
       "id": 140,
@@ -1652,11 +2200,15 @@
       "kickoffTime": "2026-08-23T12:00:00Z",
       "teamH": 4,
       "teamA": 5,
-      "teamHDifficulty": 4,
+      "teamHDifficulty": 2,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 2
     },
     {
       "id": 143,
@@ -1664,11 +2216,15 @@
       "kickoffTime": "2026-08-23T12:00:00Z",
       "teamH": 29,
       "teamA": 10,
-      "teamHDifficulty": 1,
+      "teamHDifficulty": 2,
       "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 5
     },
     {
       "id": 138,
@@ -1680,7 +2236,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 2
     },
     {
       "id": 139,
@@ -1688,11 +2248,15 @@
       "kickoffTime": "2026-08-23T14:30:00Z",
       "teamH": 2,
       "teamA": 30,
-      "teamHDifficulty": 3,
+      "teamHDifficulty": 4,
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 5
     },
     {
       "id": 141,
@@ -1700,11 +2264,15 @@
       "kickoffTime": "2026-08-24T17:00:00Z",
       "teamH": 1,
       "teamA": 7,
-      "teamHDifficulty": 4,
-      "teamADifficulty": 4,
+      "teamHDifficulty": 3,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 3
+      "teamAScore": 3,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 3
     },
     {
       "id": 150,
@@ -1713,10 +2281,14 @@
       "teamH": 6,
       "teamA": 29,
       "teamHDifficulty": 3,
-      "teamADifficulty": 5,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 3
+      "teamAScore": 3,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 3
     },
     {
       "id": 147,
@@ -1725,10 +2297,14 @@
       "teamH": 5,
       "teamA": 16,
       "teamHDifficulty": 1,
-      "teamADifficulty": 5,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 3
     },
     {
       "id": 149,
@@ -1736,11 +2312,15 @@
       "kickoffTime": "2026-08-29T15:30:00Z",
       "teamH": 15,
       "teamA": 10,
-      "teamHDifficulty": 1,
-      "teamADifficulty": 2,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 4
     },
     {
       "id": 145,
@@ -1749,10 +2329,14 @@
       "teamH": 12,
       "teamA": 2,
       "teamHDifficulty": 4,
-      "teamADifficulty": 4,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 3,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 2
     },
     {
       "id": 151,
@@ -1764,7 +2348,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 2
     },
     {
       "id": 146,
@@ -1772,11 +2360,15 @@
       "kickoffTime": "2026-08-31T17:00:00Z",
       "teamH": 7,
       "teamA": 14,
-      "teamHDifficulty": 1,
-      "teamADifficulty": 5,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 4,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 3
     },
     {
       "id": 148,
@@ -1785,10 +2377,14 @@
       "teamH": 30,
       "teamA": 21,
       "teamHDifficulty": 1,
-      "teamADifficulty": 4,
+      "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 4,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 5
     },
     {
       "id": 152,
@@ -1800,7 +2396,11 @@
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 4
     },
     {
       "id": 79,
@@ -1808,11 +2408,15 @@
       "kickoffTime": "2026-09-03T17:00:00Z",
       "teamH": 14,
       "teamA": 7,
-      "teamHDifficulty": 4,
+      "teamHDifficulty": 3,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 3
     },
     {
       "id": 154,
@@ -1820,11 +2424,15 @@
       "kickoffTime": "2026-09-05T13:00:00Z",
       "teamH": 16,
       "teamA": 15,
-      "teamHDifficulty": 1,
+      "teamHDifficulty": 2,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 2
     },
     {
       "id": 155,
@@ -1832,11 +2440,15 @@
       "kickoffTime": "2026-09-05T13:00:00Z",
       "teamH": 30,
       "teamA": 6,
-      "teamHDifficulty": 4,
-      "teamADifficulty": 4,
+      "teamHDifficulty": 3,
+      "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 5
     },
     {
       "id": 159,
@@ -1848,7 +2460,11 @@
       "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 5
     },
     {
       "id": 160,
@@ -1857,10 +2473,14 @@
       "teamH": 25,
       "teamA": 2,
       "teamHDifficulty": 4,
-      "teamADifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 4
     },
     {
       "id": 153,
@@ -1868,11 +2488,15 @@
       "kickoffTime": "2026-09-06T14:30:00Z",
       "teamH": 21,
       "teamA": 5,
-      "teamHDifficulty": 4,
+      "teamHDifficulty": 2,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 2
     },
     {
       "id": 156,
@@ -1880,11 +2504,15 @@
       "kickoffTime": "2026-09-07T17:00:00Z",
       "teamH": 10,
       "teamA": 7,
-      "teamHDifficulty": 4,
-      "teamADifficulty": 2,
+      "teamHDifficulty": 3,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 4
     },
     {
       "id": 157,
@@ -1892,11 +2520,15 @@
       "kickoffTime": "2026-09-07T17:00:00Z",
       "teamH": 1,
       "teamA": 12,
-      "teamHDifficulty": 3,
-      "teamADifficulty": 4,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 3
     },
     {
       "id": 158,
@@ -1908,7 +2540,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 4
+      "teamAScore": 4,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 3
     },
     {
       "id": 165,
@@ -1916,11 +2552,15 @@
       "kickoffTime": "2026-09-11T17:00:00Z",
       "teamH": 6,
       "teamA": 14,
-      "teamHDifficulty": 1,
-      "teamADifficulty": 5,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 3
     },
     {
       "id": 161,
@@ -1929,10 +2569,14 @@
       "teamH": 12,
       "teamA": 29,
       "teamHDifficulty": 3,
-      "teamADifficulty": 4,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 4
+      "teamAScore": 4,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 2
     },
     {
       "id": 166,
@@ -1940,11 +2584,15 @@
       "kickoffTime": "2026-09-12T15:30:00Z",
       "teamH": 4,
       "teamA": 15,
-      "teamHDifficulty": 1,
+      "teamHDifficulty": 2,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 2
     },
     {
       "id": 164,
@@ -1956,7 +2604,11 @@
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 3,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 5
     },
     {
       "id": 163,
@@ -1964,11 +2616,15 @@
       "kickoffTime": "2026-09-13T12:00:00Z",
       "teamH": 5,
       "teamA": 10,
-      "teamHDifficulty": 1,
-      "teamADifficulty": 5,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 3
     },
     {
       "id": 167,
@@ -1977,10 +2633,14 @@
       "teamH": 1,
       "teamA": 25,
       "teamHDifficulty": 1,
-      "teamADifficulty": 4,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 4,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 3
     },
     {
       "id": 162,
@@ -1988,11 +2648,15 @@
       "kickoffTime": "2026-09-14T17:00:00Z",
       "teamH": 7,
       "teamA": 30,
-      "teamHDifficulty": 3,
-      "teamADifficulty": 5,
+      "teamHDifficulty": 4,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 3
     },
     {
       "id": 168,
@@ -2004,7 +2668,11 @@
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 4
     },
     {
       "id": 137,
@@ -2012,11 +2680,15 @@
       "kickoffTime": "2026-09-16T17:00:00Z",
       "teamH": 12,
       "teamA": 14,
-      "teamHDifficulty": 1,
-      "teamADifficulty": 4,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 2
     },
     {
       "id": 169,
@@ -2028,7 +2700,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 2
     },
     {
       "id": 175,
@@ -2040,7 +2716,11 @@
       "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 5
     },
     {
       "id": 176,
@@ -2049,10 +2729,14 @@
       "teamH": 25,
       "teamA": 3,
       "teamHDifficulty": 4,
-      "teamADifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 4
     },
     {
       "id": 171,
@@ -2060,11 +2744,15 @@
       "kickoffTime": "2026-09-20T12:00:00Z",
       "teamH": 7,
       "teamA": 5,
-      "teamHDifficulty": 4,
-      "teamADifficulty": 5,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 3
     },
     {
       "id": 172,
@@ -2072,11 +2760,15 @@
       "kickoffTime": "2026-09-20T12:00:00Z",
       "teamH": 15,
       "teamA": 12,
-      "teamHDifficulty": 3,
-      "teamADifficulty": 2,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 4
     },
     {
       "id": 173,
@@ -2084,11 +2776,15 @@
       "kickoffTime": "2026-09-20T12:00:00Z",
       "teamH": 10,
       "teamA": 6,
-      "teamHDifficulty": 4,
-      "teamADifficulty": 2,
+      "teamHDifficulty": 3,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 5
+      "teamAScore": 5,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 4
     },
     {
       "id": 170,
@@ -2100,7 +2796,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 2
     },
     {
       "id": 174,
@@ -2108,11 +2808,15 @@
       "kickoffTime": "2026-09-20T14:30:00Z",
       "teamH": 14,
       "teamA": 30,
-      "teamHDifficulty": 3,
+      "teamHDifficulty": 4,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 3
+      "teamAScore": 3,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 3
     },
     {
       "id": 182,
@@ -2124,7 +2828,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 2
     },
     {
       "id": 177,
@@ -2133,10 +2841,14 @@
       "teamH": 12,
       "teamA": 21,
       "teamHDifficulty": 1,
-      "teamADifficulty": 4,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 5,
-      "teamAScore": 6
+      "teamAScore": 6,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 2
     },
     {
       "id": 179,
@@ -2145,10 +2857,14 @@
       "teamH": 30,
       "teamA": 3,
       "teamHDifficulty": 4,
-      "teamADifficulty": 4,
+      "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 5
     },
     {
       "id": 184,
@@ -2160,7 +2876,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 3
     },
     {
       "id": 180,
@@ -2168,11 +2888,15 @@
       "kickoffTime": "2026-10-11T12:00:00Z",
       "teamH": 2,
       "teamA": 7,
-      "teamHDifficulty": 4,
+      "teamHDifficulty": 3,
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 5
     },
     {
       "id": 181,
@@ -2181,10 +2905,14 @@
       "teamH": 6,
       "teamA": 25,
       "teamHDifficulty": 1,
-      "teamADifficulty": 5,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 3,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 3
     },
     {
       "id": 178,
@@ -2192,11 +2920,15 @@
       "kickoffTime": "2026-10-12T17:00:00Z",
       "teamH": 5,
       "teamA": 15,
-      "teamHDifficulty": 1,
-      "teamADifficulty": 5,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 4,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 3
     },
     {
       "id": 183,
@@ -2204,11 +2936,15 @@
       "kickoffTime": "2026-10-12T17:00:00Z",
       "teamH": 1,
       "teamA": 10,
-      "teamHDifficulty": 1,
-      "teamADifficulty": 4,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 3
     },
     {
       "id": 186,
@@ -2216,11 +2952,15 @@
       "kickoffTime": "2026-10-16T17:00:00Z",
       "teamH": 21,
       "teamA": 7,
-      "teamHDifficulty": 4,
+      "teamHDifficulty": 3,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 2
     },
     {
       "id": 185,
@@ -2229,10 +2969,14 @@
       "teamH": 12,
       "teamA": 4,
       "teamHDifficulty": 1,
-      "teamADifficulty": 4,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 2
     },
     {
       "id": 190,
@@ -2240,11 +2984,15 @@
       "kickoffTime": "2026-10-18T12:00:00Z",
       "teamH": 3,
       "teamA": 5,
-      "teamHDifficulty": 4,
+      "teamHDifficulty": 2,
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 4
     },
     {
       "id": 191,
@@ -2252,11 +3000,15 @@
       "kickoffTime": "2026-10-18T12:00:00Z",
       "teamH": 29,
       "teamA": 14,
-      "teamHDifficulty": 1,
+      "teamHDifficulty": 2,
       "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 5
     },
     {
       "id": 188,
@@ -2265,10 +3017,14 @@
       "teamH": 15,
       "teamA": 2,
       "teamHDifficulty": 4,
-      "teamADifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 4
     },
     {
       "id": 189,
@@ -2276,11 +3032,15 @@
       "kickoffTime": "2026-10-18T14:30:00Z",
       "teamH": 1,
       "teamA": 6,
-      "teamHDifficulty": 4,
-      "teamADifficulty": 4,
+      "teamHDifficulty": 3,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 3
     },
     {
       "id": 192,
@@ -2288,11 +3048,15 @@
       "kickoffTime": "2026-10-18T14:30:00Z",
       "teamH": 25,
       "teamA": 30,
-      "teamHDifficulty": 3,
-      "teamADifficulty": 2,
+      "teamHDifficulty": 4,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 4,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 4
     },
     {
       "id": 187,
@@ -2300,11 +3064,15 @@
       "kickoffTime": "2026-10-19T17:00:00Z",
       "teamH": 16,
       "teamA": 10,
-      "teamHDifficulty": 1,
+      "teamHDifficulty": 2,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 2
     },
     {
       "id": 194,
@@ -2313,10 +3081,14 @@
       "teamH": 5,
       "teamA": 1,
       "teamHDifficulty": 3,
-      "teamADifficulty": 5,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 3
     },
     {
       "id": 200,
@@ -2324,11 +3096,15 @@
       "kickoffTime": "2026-10-23T17:00:00Z",
       "teamH": 29,
       "teamA": 15,
-      "teamHDifficulty": 1,
+      "teamHDifficulty": 2,
       "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 5
     },
     {
       "id": 196,
@@ -2337,10 +3113,14 @@
       "teamH": 6,
       "teamA": 16,
       "teamHDifficulty": 1,
-      "teamADifficulty": 5,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 4,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 3
     },
     {
       "id": 199,
@@ -2348,11 +3128,15 @@
       "kickoffTime": "2026-10-24T13:00:00Z",
       "teamH": 3,
       "teamA": 12,
-      "teamHDifficulty": 3,
+      "teamHDifficulty": 2,
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 4
     },
     {
       "id": 193,
@@ -2361,10 +3145,14 @@
       "teamH": 7,
       "teamA": 25,
       "teamHDifficulty": 1,
-      "teamADifficulty": 5,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 3
     },
     {
       "id": 197,
@@ -2373,10 +3161,14 @@
       "teamH": 10,
       "teamA": 21,
       "teamHDifficulty": 1,
-      "teamADifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 3
+      "teamAScore": 3,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 4
     },
     {
       "id": 195,
@@ -2385,10 +3177,14 @@
       "teamH": 30,
       "teamA": 4,
       "teamHDifficulty": 1,
-      "teamADifficulty": 4,
+      "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 5
     },
     {
       "id": 198,
@@ -2400,7 +3196,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 3
     },
     {
       "id": 201,
@@ -2408,11 +3208,15 @@
       "kickoffTime": "2026-10-27T18:00:00Z",
       "teamH": 12,
       "teamA": 5,
-      "teamHDifficulty": 4,
-      "teamADifficulty": 4,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 2
     },
     {
       "id": 202,
@@ -2420,11 +3224,15 @@
       "kickoffTime": "2026-10-28T18:00:00Z",
       "teamH": 21,
       "teamA": 6,
-      "teamHDifficulty": 4,
+      "teamHDifficulty": 3,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 2
     },
     {
       "id": 203,
@@ -2436,7 +3244,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 3
+      "teamAScore": 3,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 2
     },
     {
       "id": 204,
@@ -2445,10 +3257,14 @@
       "teamH": 15,
       "teamA": 1,
       "teamHDifficulty": 3,
-      "teamADifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 3
+      "teamAScore": 3,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 4
     },
     {
       "id": 206,
@@ -2456,11 +3272,15 @@
       "kickoffTime": "2026-10-28T18:00:00Z",
       "teamH": 4,
       "teamA": 7,
-      "teamHDifficulty": 4,
+      "teamHDifficulty": 3,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 2
     },
     {
       "id": 205,
@@ -2472,7 +3292,11 @@
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 5
     },
     {
       "id": 207,
@@ -2480,11 +3304,15 @@
       "kickoffTime": "2026-10-29T18:00:00Z",
       "teamH": 10,
       "teamA": 30,
-      "teamHDifficulty": 3,
-      "teamADifficulty": 2,
+      "teamHDifficulty": 4,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 4
     },
     {
       "id": 208,
@@ -2492,11 +3320,15 @@
       "kickoffTime": "2026-10-29T18:00:00Z",
       "teamH": 25,
       "teamA": 14,
-      "teamHDifficulty": 1,
-      "teamADifficulty": 2,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 4
     },
     {
       "id": 209,
@@ -2505,10 +3337,14 @@
       "teamH": 7,
       "teamA": 16,
       "teamHDifficulty": 1,
-      "teamADifficulty": 5,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 3
     },
     {
       "id": 213,
@@ -2517,10 +3353,14 @@
       "teamH": 1,
       "teamA": 2,
       "teamHDifficulty": 4,
-      "teamADifficulty": 4,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 3
     },
     {
       "id": 212,
@@ -2529,10 +3369,14 @@
       "teamH": 6,
       "teamA": 4,
       "teamHDifficulty": 1,
-      "teamADifficulty": 5,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 3
     },
     {
       "id": 210,
@@ -2541,10 +3385,14 @@
       "teamH": 5,
       "teamA": 25,
       "teamHDifficulty": 1,
-      "teamADifficulty": 5,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 3
     },
     {
       "id": 216,
@@ -2556,7 +3404,11 @@
       "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 5
     },
     {
       "id": 211,
@@ -2564,11 +3416,15 @@
       "kickoffTime": "2026-11-02T18:00:00Z",
       "teamH": 30,
       "teamA": 12,
-      "teamHDifficulty": 3,
-      "teamADifficulty": 4,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 5
     },
     {
       "id": 214,
@@ -2576,11 +3432,15 @@
       "kickoffTime": "2026-11-02T18:00:00Z",
       "teamH": 14,
       "teamA": 10,
-      "teamHDifficulty": 1,
+      "teamHDifficulty": 2,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 3
     },
     {
       "id": 215,
@@ -2588,11 +3448,15 @@
       "kickoffTime": "2026-11-03T18:00:00Z",
       "teamH": 3,
       "teamA": 15,
-      "teamHDifficulty": 1,
+      "teamHDifficulty": 2,
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 4
     },
     {
       "id": 221,
@@ -2600,11 +3464,15 @@
       "kickoffTime": "2026-11-06T18:15:00Z",
       "teamH": 2,
       "teamA": 5,
-      "teamHDifficulty": 4,
+      "teamHDifficulty": 2,
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 4,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 5
     },
     {
       "id": 219,
@@ -2612,11 +3480,15 @@
       "kickoffTime": "2026-11-07T16:30:00Z",
       "teamH": 16,
       "teamA": 30,
-      "teamHDifficulty": 3,
+      "teamHDifficulty": 4,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 2
     },
     {
       "id": 224,
@@ -2625,10 +3497,14 @@
       "teamH": 25,
       "teamA": 29,
       "teamHDifficulty": 3,
-      "teamADifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 4
     },
     {
       "id": 220,
@@ -2636,11 +3512,15 @@
       "kickoffTime": "2026-11-08T13:00:00Z",
       "teamH": 15,
       "teamA": 7,
-      "teamHDifficulty": 4,
-      "teamADifficulty": 2,
+      "teamHDifficulty": 3,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 4
     },
     {
       "id": 222,
@@ -2652,7 +3532,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 2
     },
     {
       "id": 217,
@@ -2660,11 +3544,15 @@
       "kickoffTime": "2026-11-08T15:30:00Z",
       "teamH": 12,
       "teamA": 6,
-      "teamHDifficulty": 4,
-      "teamADifficulty": 4,
+      "teamHDifficulty": 3,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 3,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 2
     },
     {
       "id": 218,
@@ -2672,11 +3560,15 @@
       "kickoffTime": "2026-11-08T15:30:00Z",
       "teamH": 21,
       "teamA": 14,
-      "teamHDifficulty": 1,
+      "teamHDifficulty": 2,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 2
     },
     {
       "id": 223,
@@ -2685,10 +3577,14 @@
       "teamH": 10,
       "teamA": 3,
       "teamHDifficulty": 4,
-      "teamADifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 4
     },
     {
       "id": 225,
@@ -2697,10 +3593,14 @@
       "teamH": 12,
       "teamA": 16,
       "teamHDifficulty": 1,
-      "teamADifficulty": 4,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 2
     },
     {
       "id": 230,
@@ -2712,7 +3612,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 3
     },
     {
       "id": 227,
@@ -2721,10 +3625,14 @@
       "teamH": 30,
       "teamA": 29,
       "teamHDifficulty": 3,
-      "teamADifficulty": 4,
+      "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 3,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 5
     },
     {
       "id": 229,
@@ -2732,11 +3640,15 @@
       "kickoffTime": "2026-11-22T13:00:00Z",
       "teamH": 6,
       "teamA": 5,
-      "teamHDifficulty": 4,
-      "teamADifficulty": 5,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 3
     },
     {
       "id": 231,
@@ -2744,11 +3656,15 @@
       "kickoffTime": "2026-11-22T13:00:00Z",
       "teamH": 3,
       "teamA": 7,
-      "teamHDifficulty": 4,
+      "teamHDifficulty": 3,
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 4
     },
     {
       "id": 226,
@@ -2756,11 +3672,15 @@
       "kickoffTime": "2026-11-22T15:30:00Z",
       "teamH": 21,
       "teamA": 15,
-      "teamHDifficulty": 1,
+      "teamHDifficulty": 2,
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 3
+      "teamAScore": 3,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 2
     },
     {
       "id": 228,
@@ -2772,7 +3692,11 @@
       "teamADifficulty": 5,
       "finished": true,
       "teamHScore": 3,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 5
     },
     {
       "id": 232,
@@ -2780,11 +3704,15 @@
       "kickoffTime": "2026-11-23T18:00:00Z",
       "teamH": 25,
       "teamA": 10,
-      "teamHDifficulty": 1,
-      "teamADifficulty": 2,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 3,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 4
     },
     {
       "id": 233,
@@ -2796,7 +3724,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 2
+      "teamAScore": 2,
+      "teamHDifficultySeason": 1,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 2
     },
     {
       "id": 234,
@@ -2804,11 +3736,15 @@
       "kickoffTime": "2026-11-29T14:00:00Z",
       "teamH": 7,
       "teamA": 6,
-      "teamHDifficulty": 4,
-      "teamADifficulty": 5,
+      "teamHDifficulty": 3,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 3,
+      "teamADifficultySeason": 5,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 3
     },
     {
       "id": 236,
@@ -2816,11 +3752,15 @@
       "kickoffTime": "2026-11-29T14:00:00Z",
       "teamH": 15,
       "teamA": 14,
-      "teamHDifficulty": 1,
-      "teamADifficulty": 2,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 2,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 2,
+      "teamHDifficultyForm": 2,
+      "teamADifficultyForm": 4
     },
     {
       "id": 235,
@@ -2828,11 +3768,15 @@
       "kickoffTime": "2026-11-29T14:00:00Z",
       "teamH": 5,
       "teamA": 30,
-      "teamHDifficulty": 3,
-      "teamADifficulty": 5,
+      "teamHDifficulty": 4,
+      "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 3
     },
     {
       "id": 237,
@@ -2844,7 +3788,11 @@
       "teamADifficulty": 2,
       "finished": true,
       "teamHScore": 0,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 3,
+      "teamADifficultyForm": 2
     },
     {
       "id": 238,
@@ -2852,11 +3800,15 @@
       "kickoffTime": "2026-11-29T14:00:00Z",
       "teamH": 10,
       "teamA": 12,
-      "teamHDifficulty": 3,
-      "teamADifficulty": 2,
+      "teamHDifficulty": 2,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 5,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 4
     },
     {
       "id": 239,
@@ -2865,10 +3817,14 @@
       "teamH": 1,
       "teamA": 21,
       "teamHDifficulty": 1,
-      "teamADifficulty": 4,
+      "teamADifficulty": 3,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 1
+      "teamAScore": 1,
+      "teamHDifficultySeason": 2,
+      "teamADifficultySeason": 3,
+      "teamHDifficultyForm": 1,
+      "teamADifficultyForm": 3
     },
     {
       "id": 240,
@@ -2880,7 +3836,11 @@
       "teamADifficulty": 4,
       "finished": true,
       "teamHScore": 1,
-      "teamAScore": 0
+      "teamAScore": 0,
+      "teamHDifficultySeason": 4,
+      "teamADifficultySeason": 4,
+      "teamHDifficultyForm": 4,
+      "teamADifficultyForm": 5
     }
   ]
 }
