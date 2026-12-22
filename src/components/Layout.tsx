@@ -29,12 +29,18 @@ interface LayoutProps {
   children: ReactNode;
 }
 
-const NAV_ITEMS: { id: TabId; label: string; shortLabel: string; Icon: typeof TrendingUp }[] = [
-  { id: 'prices', label: 'Prisrörelser', shortLabel: 'Priser', Icon: TrendingUp },
-  { id: 'stats', label: 'Form & Stats', shortLabel: 'Form', Icon: BarChart3 },
-  { id: 'fixtures', label: 'Spelschema', shortLabel: 'Schema', Icon: CalendarDays },
-  { id: 'squad', label: 'Min Trupp & Ligor', shortLabel: 'Trupp', Icon: Shield },
-  { id: 'milestones', label: 'Milstolpar', shortLabel: 'Milstolpar', Icon: Award },
+const NAV_ITEMS: {
+  id: TabId;
+  label: string;
+  mobileTitle: string;
+  shortLabel: string;
+  Icon: typeof TrendingUp;
+}[] = [
+  { id: 'prices', label: 'Prisrörelser', mobileTitle: 'Prisrörelser', shortLabel: 'Priser', Icon: TrendingUp },
+  { id: 'stats', label: 'Form & Stats', mobileTitle: 'Form & Stats', shortLabel: 'Form', Icon: BarChart3 },
+  { id: 'fixtures', label: 'Spelschema', mobileTitle: 'Spelschema', shortLabel: 'Schema', Icon: CalendarDays },
+  { id: 'squad', label: 'Min Trupp & Ligor', mobileTitle: 'Min Trupp', shortLabel: 'Trupp', Icon: Shield },
+  { id: 'milestones', label: 'Milstolpar', mobileTitle: 'Milstolpar', shortLabel: 'Milstolpar', Icon: Award },
 ];
 
 export function Layout({
@@ -182,34 +188,39 @@ export function Layout({
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 md:pl-64">
         {/* Top Mobile Header + Desktop Compact Bar */}
-        <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#0b1120]/90 backdrop-blur-md">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#0b1120]/95 backdrop-blur-md">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3.5 py-2.5 sm:px-6 sm:py-3">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="flex md:hidden h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-700 text-slate-950 font-black text-xs shrink-0">
                 FA
               </div>
               <div className="min-w-0">
                 <h2 className="text-base sm:text-lg font-bold text-white truncate">
-                  {NAV_ITEMS.find((n) => n.id === activeTab)?.label}
+                  <span className="md:hidden">
+                    {NAV_ITEMS.find((n) => n.id === activeTab)?.mobileTitle}
+                  </span>
+                  <span className="hidden md:inline">
+                    {NAV_ITEMS.find((n) => n.id === activeTab)?.label}
+                  </span>
                 </h2>
                 <p className="text-[11px] text-slate-400 md:hidden truncate">
-                  {meta?.currentEvent ? `Omgång ${meta.currentEvent}` : 'Fantasy Allsvenskan'} •{' '}
+                  {meta?.currentEvent ? `Omg ${meta.currentEvent}` : 'Fantasy Allsvenskan'} •{' '}
                   {formatDateTime(meta?.updatedAt)}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               {seasons.length > 0 && (
                 <select
                   aria-label="Välj säsong"
                   value={selectedSeasonId}
                   onChange={(e) => onSelectSeason(e.target.value)}
-                  className="md:hidden max-w-[130px] rounded-lg border border-slate-700/80 bg-slate-900 px-2 py-1.5 text-xs font-semibold text-slate-100 focus:border-emerald-500 focus:outline-none"
+                  className="md:hidden max-w-[118px] h-9 rounded-lg border border-slate-700/80 bg-slate-900 px-2 text-xs font-semibold text-slate-100 focus:border-emerald-500 focus:outline-none"
                 >
                   {seasons.map((s) => (
                     <option key={s.id} value={s.id}>
-                      {s.id === 'demo-2027' ? '2027 (Demo)' : s.label}
+                      {s.id === 'demo-2027' ? '2027 Demo' : s.label}
                     </option>
                   ))}
                 </select>
@@ -225,7 +236,7 @@ export function Layout({
                 onClick={onReload}
                 disabled={loading}
                 aria-label="Ladda om data"
-                className="md:hidden inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700/80 bg-slate-800/80 text-slate-300 hover:text-white"
+                className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700/80 bg-slate-800/80 text-slate-300 hover:text-white active:scale-95 transition-transform"
               >
                 <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
               </button>

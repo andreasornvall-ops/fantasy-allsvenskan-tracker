@@ -4,8 +4,11 @@ import {
   ArrowUp,
   ArrowUpDown,
   FileSpreadsheet,
+  LayoutGrid,
   Search,
+  SlidersHorizontal,
   Sparkles,
+  Table2,
   Trash2,
   Upload,
   X,
@@ -15,6 +18,7 @@ import {
   POSITION_BADGE_CLASS,
   POSITION_SHORT,
   formatNumber,
+  formatPrice,
   formatPriceShort,
 } from '../utils/format';
 import { buildSampleCustomCsv, importCustomStats } from '../utils/customStats';
@@ -52,6 +56,10 @@ export function FormStatsView({
   const [sortKey, setSortKey] = useState<string>('form');
   const [sortDir, setSortDir] = useState<SortDir>('desc');
 
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
+  const [mobileViewMode, setMobileViewMode] = useState<'cards' | 'table'>('cards');
+  const [mobileLimit, setMobileLimit] = useState(50);
+
   const [showImport, setShowImport] = useState(false);
   const [pasteText, setPasteText] = useState('');
   const [importError, setImportError] = useState<string | null>(null);
@@ -63,6 +71,11 @@ export function FormStatsView({
     const highest = players.reduce((max, p) => Math.max(max, p.nowCost), 120);
     return Math.ceil(highest / 5) * 0.5;
   }, [players]);
+
+  const activeExtraFiltersCount =
+    (teamFilter !== 'all' ? 1 : 0) +
+    (maxPriceMkr < Math.max(12, maxPossiblePrice) ? 1 : 0) +
+    (onlyAvailable ? 1 : 0);
 
   const handleSort = (key: string) => {
     if (sortKey === key) {
@@ -169,30 +182,50 @@ export function FormStatsView({
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3.5 sm:space-y-4">
       {/* Filters Bar */}
-      <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-3.5 sm:p-4 space-y-3">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-          {/* Search */}
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-            <input
-              type="search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Sök spelare eller lag..."
-              className="w-full rounded-xl border border-slate-700/80 bg-slate-900/90 pl-9 pr-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
-            />
+      <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-3 sm:p-4 space-y-2.5 sm:space-y-3">
+        <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
+          {/* Search + Mobile Filter Toggle */}
+          <div className="flex items-center gap-2 flex-1">
+            <div className="relative flex-1">
+              <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <input
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Sök spelare eller lag..."
+                className="w-full h-10 rounded-xl border border-slate-700/80 bg-slate-900/90 pl-9 pr-3 text-sm text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowMobileFilters((v) => !v)}
+              className={`md:hidden inline-flex h-10 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold shrink-0 transition-colors ${
+                showMobileFilters || activeExtraFiltersCount > 0
+                  ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+                  : 'border-slate-700/80 bg-slate-900 text-slate-300'
+              }`}
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5" />
+              <span>Filter</span>
+              {activeExtraFiltersCount > 0 && (
+                <span className="rounded-full bg-emerald-500 px-1.5 text-[10px] font-bold text-slate-950">
+                  {activeExtraFiltersCount}
+                </span>
+              )}
+            </button>
           </div>
 
-          {/* Position Pills */}
-          <div className="flex items-center gap-1 overflow-x-auto pb-0.5">
+          {/* Position Pills (Full-width grid on mobile) */}
+          <div className="grid grid-cols-5 sm:flex items-center gap-1">
             {(['all', 1, 2, 3, 4] as const).map((pos) => (
               <button
                 key={pos}
                 type="button"
                 onClick={() => setPosition(pos)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors shrink-0 ${
+                className={`rounded-lg py-2 sm:px-3 sm:py-1.5 text-xs font-semibold transition-colors text-center ${
                   position === pos
                     ? 'bg-emerald-500 text-slate-950'
                     : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white'
@@ -204,7 +237,12 @@ export function FormStatsView({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 pt-1">
+        {/* Extra Filters (Always visible on md+, collapsible on mobile) */}
+        <div
+          className={`${
+            showMobileFilters ? 'flex' : 'hidden md:flex'
+          } flex-wrap items-center gap-2.5 pt-1 border-t border-slate-800/70 md:border-t-0`}
+        >
           {/* Team Select */}
           <select
             aria-label="Filtrera på lag"
@@ -212,7 +250,7 @@ export function FormStatsView({
             onChange={(e) =>
               setTeamFilter(e.target.value === 'all' ? 'all' : Number(e.target.value))
             }
-            className="rounded-xl border border-slate-700/80 bg-slate-900/90 px-3 py-1.5 text-xs font-medium text-slate-200 focus:border-emerald-500 focus:outline-none"
+            className="flex-1 sm:flex-none h-9 rounded-xl border border-slate-700/80 bg-slate-900/90 px-3 text-xs font-medium text-slate-200 focus:border-emerald-500 focus:outline-none"
           >
             <option value="all">Alla lag ({teams.length})</option>
             {teams.map((t) => (
@@ -223,7 +261,7 @@ export function FormStatsView({
           </select>
 
           {/* Max Price */}
-          <label className="inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/90 px-3 py-1.5 text-xs text-slate-300">
+          <label className="w-full sm:w-auto inline-flex items-center justify-between sm:justify-start gap-2 rounded-xl border border-slate-700/80 bg-slate-900/90 px-3 py-1.5 text-xs text-slate-300">
             <span>Maxpris:</span>
             <input
               type="range"
@@ -232,7 +270,7 @@ export function FormStatsView({
               step={0.5}
               value={maxPriceMkr}
               onChange={(e) => setMaxPriceMkr(Number(e.target.value))}
-              className="w-24 accent-emerald-500"
+              className="flex-1 sm:w-24 accent-emerald-500"
             />
             <span className="font-bold text-white tabular-nums w-16 text-right">
               {maxPriceMkr >= Math.max(12, maxPossiblePrice)
@@ -242,12 +280,12 @@ export function FormStatsView({
           </label>
 
           {/* Available only */}
-          <label className="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
+          <label className="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none py-1">
             <input
               type="checkbox"
               checked={onlyAvailable}
               onChange={(e) => setOnlyAvailable(e.target.checked)}
-              className="rounded border-slate-600 bg-slate-900 accent-emerald-500"
+              className="h-4 w-4 rounded border-slate-600 bg-slate-900 accent-emerald-500"
             />
             <span>Endast spelklara</span>
           </label>
@@ -256,7 +294,7 @@ export function FormStatsView({
           <button
             type="button"
             onClick={() => setShowImport((v) => !v)}
-            className={`ml-auto inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
+            className={`ml-auto inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
               customMetrics
                 ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
                 : 'border-slate-700 bg-slate-800/80 text-slate-200 hover:border-emerald-500/40'
@@ -265,7 +303,7 @@ export function FormStatsView({
             <FileSpreadsheet className="h-3.5 w-3.5" />
             <span>
               {customMetrics
-                ? `Egen data (${customMetrics.columns.length} kol.)`
+                ? `Egen data (${customMetrics.columns.length})`
                 : 'Importera CSV / JSON'}
             </span>
           </button>
@@ -273,15 +311,15 @@ export function FormStatsView({
 
         {/* Collapsible CSV/JSON Import Panel */}
         {showImport && (
-          <div className="mt-2 rounded-xl border border-slate-700/80 bg-slate-950/70 p-4 space-y-3">
+          <div className="mt-2 rounded-xl border border-slate-700/80 bg-slate-950/70 p-3.5 sm:p-4 space-y-3">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h3 className="text-sm font-bold text-white">
                   Importera egen statistik (xG, xGA, xT, TiB m.m.)
                 </h3>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  Ladda upp eller klistra in CSV (komma eller semikolon) eller JSON. Data sparas
-                  enbart lokalt i din webbläsare och matchas automatiskt mot spelarnamn.
+                  Ladda upp eller klistra in CSV eller JSON. Sparas lokalt i webbläsaren och matchas
+                  mot spelarnamn.
                 </p>
               </div>
               <button
@@ -308,7 +346,7 @@ export function FormStatsView({
                 className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400 transition-colors"
               >
                 <Upload className="h-3.5 w-3.5" />
-                <span>Välj CSV/JSON-fil</span>
+                <span>Välj fil</span>
               </button>
 
               <button
@@ -329,7 +367,7 @@ export function FormStatsView({
                   className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 transition-colors"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
-                  <span>Rensa egen data</span>
+                  <span>Rensa</span>
                 </button>
               )}
             </div>
@@ -339,7 +377,7 @@ export function FormStatsView({
                 rows={3}
                 value={pasteText}
                 onChange={(e) => setPasteText(e.target.value)}
-                placeholder={'Eller klistra in CSV/JSON direkt, t.ex:\nSpelare;Lag;xG;xT;TiB\nBesara;HAM;6.8;4.92;42'}
+                placeholder={'Eller klistra in CSV/JSON direkt, t.ex:\nSpelare;Lag;xG;xT;TiB\nHegland;DIF;6.8;4.92;42'}
                 className="w-full rounded-xl border border-slate-800 bg-slate-900 p-2.5 text-xs font-mono text-slate-200 placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
               />
               {pasteText.trim().length > 0 && (
@@ -379,22 +417,192 @@ export function FormStatsView({
         )}
       </div>
 
-      {/* Results count */}
-      <div className="flex items-center justify-between text-xs text-slate-400 px-1">
+      {/* Results count + Mobile Sort & View Switcher */}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 px-0.5">
         <span>
           Visar <strong className="text-slate-200">{filteredPlayers.length}</strong> av{' '}
           {players.length} spelare
         </span>
-        <span className="hidden sm:inline">Klicka på kolumnrubrik för att sortera</span>
+
+        {/* Mobile Sort Dropdown + Cards/Table Toggle */}
+        <div className="flex md:hidden items-center gap-1.5">
+          <select
+            aria-label="Sortera spelare"
+            value={sortKey}
+            onChange={(e) => {
+              const next = e.target.value;
+              setSortKey(next);
+              setSortDir(next === 'webName' || next === 'nowCost' ? 'asc' : 'desc');
+            }}
+            className="h-8 rounded-lg border border-slate-700/80 bg-slate-900 px-2 text-xs font-semibold text-slate-200 focus:border-emerald-500 focus:outline-none"
+          >
+            <option value="form">Sortera: Form</option>
+            <option value="totalPoints">Sortera: Poäng</option>
+            <option value="valueSeason">Sortera: P/Mkr</option>
+            <option value="nowCost">Sortera: Pris</option>
+            <option value="selectedByPercent">Sortera: Äg %</option>
+            <option value="minutes">Sortera: Minuter</option>
+            <option value="goalContrib">Sortera: Mål/Assist</option>
+            {customMetrics?.columns.map((col) => (
+              <option key={col} value={`custom:${col}`}>
+                Sortera: {col}
+              </option>
+            ))}
+          </select>
+
+          <button
+            type="button"
+            onClick={() => setSortDir((d) => (d === 'desc' ? 'asc' : 'desc'))}
+            aria-label="Ändra sorteringsriktning"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700/80 bg-slate-900 text-emerald-400"
+          >
+            {sortDir === 'desc' ? (
+              <ArrowDown className="h-3.5 w-3.5" />
+            ) : (
+              <ArrowUp className="h-3.5 w-3.5" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileViewMode((m) => (m === 'cards' ? 'table' : 'cards'))}
+            aria-label={mobileViewMode === 'cards' ? 'Byt till tabellvy' : 'Byt till kortvy'}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700/80 bg-slate-900 text-slate-300"
+          >
+            {mobileViewMode === 'cards' ? (
+              <Table2 className="h-3.5 w-3.5" />
+            ) : (
+              <LayoutGrid className="h-3.5 w-3.5" />
+            )}
+          </button>
+        </div>
+
+        <span className="hidden md:inline">Klicka på kolumnrubrik för att sortera</span>
       </div>
 
-      {/* Responsive Sortable Table */}
-      <div className="rounded-2xl border border-slate-800 bg-[#111a2e] overflow-hidden">
+      {/* Mobile Native Card List (Default on < md) */}
+      {mobileViewMode === 'cards' && (
+        <div className="md:hidden space-y-2.5">
+          {filteredPlayers.length === 0 ? (
+            <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-8 text-center text-sm text-slate-400">
+              Inga spelare matchade dina filter.
+            </div>
+          ) : (
+            <>
+              {filteredPlayers.slice(0, mobileLimit).map((p) => {
+                const team = teamById.get(p.teamId);
+                const customRow = customMetrics?.byPlayerId[p.id];
+                return (
+                  <div
+                    key={p.id}
+                    className="rounded-2xl border border-slate-800 bg-[#111a2e] p-3 space-y-2.5"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span
+                            className={`rounded border px-1.5 py-0.5 text-[10px] font-bold ${POSITION_BADGE_CLASS[p.position]}`}
+                          >
+                            {POSITION_SHORT[p.position]}
+                          </span>
+                          <span className="font-bold text-sm text-white truncate">
+                            {p.webName}
+                          </span>
+                          <span className="text-xs text-slate-400">{team?.shortName}</span>
+                          <PlayerStatusBadge player={p} compact />
+                        </div>
+                      </div>
+                      <TrackActions
+                        inSquad={squadIds.has(p.id)}
+                        inWatchlist={watchlistIds.has(p.id)}
+                        onToggleSquad={() => onToggleSquad(p.id)}
+                        onToggleWatchlist={() => onToggleWatchlist(p.id)}
+                      />
+                    </div>
+
+                    {/* Primary 4-stat grid */}
+                    <div className="grid grid-cols-4 gap-1.5 rounded-xl bg-slate-950/60 border border-slate-800/80 p-2 text-center tabular-nums">
+                      <div>
+                        <div className="text-[10px] text-slate-400">Pris</div>
+                        <div className="text-xs font-bold text-white">
+                          {formatPrice(p.nowCost).replace(' Mkr', '')}
+                        </div>
+                      </div>
+                      <div>
+                        <div className="text-[10px] text-slate-400">Form</div>
+                        <div
+                          className={`text-xs font-extrabold ${
+                            p.form >= 6.5
+                              ? 'text-emerald-300'
+                              : p.form >= 4.5
+                                ? 'text-slate-100'
+                                : 'text-rose-300'
+                          }`}
+                        >
+                          {formatNumber(p.form, 1)}
+                        </div>
+                      </div>
+                      <div>
+                        <div className="text-[10px] text-slate-400">Poäng</div>
+                        <div className="text-xs font-extrabold text-white">{p.totalPoints}</div>
+                      </div>
+                      <div>
+                        <div className="text-[10px] text-slate-400">P/Mkr</div>
+                        <div className="text-xs font-bold text-emerald-300">
+                          {formatNumber(p.valueSeason, 1)}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Secondary compact stats + Custom imported metrics */}
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-400 tabular-nums">
+                      <span>Äg: {formatNumber(p.selectedByPercent, 1)}%</span>
+                      <span>Min: {p.minutes}</span>
+                      <span>
+                        M/A: {p.goalsScored}/{p.assists}
+                      </span>
+                      {customMetrics?.columns.map((col) => {
+                        const val = customRow?.[col];
+                        if (val === undefined || val === '') return null;
+                        return (
+                          <span key={col} className="font-semibold text-amber-300">
+                            {col}:{' '}
+                            {typeof val === 'number'
+                              ? formatNumber(val, Number.isInteger(val) ? 0 : 2)
+                              : val}
+                          </span>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+
+              {filteredPlayers.length > mobileLimit && (
+                <button
+                  type="button"
+                  onClick={() => setMobileLimit((n) => n + 80)}
+                  className="w-full rounded-xl border border-slate-700 bg-slate-900 py-2.5 text-xs font-bold text-emerald-300 hover:bg-slate-800"
+                >
+                  Visa fler ({filteredPlayers.length - mobileLimit} kvar)
+                </button>
+              )}
+            </>
+          )}
+        </div>
+      )}
+
+      {/* Desktop Table (and Optional Mobile Table Mode) */}
+      <div
+        className={`${
+          mobileViewMode === 'table' ? 'block' : 'hidden md:block'
+        } rounded-2xl border border-slate-800 bg-[#111a2e] overflow-hidden`}
+      >
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-slate-800 bg-slate-900/80 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                <th className="sticky left-0 z-10 bg-slate-900 px-3.5 py-3 min-w-[180px]">
+                <th className="sticky left-0 z-10 bg-slate-900 px-3.5 py-3 min-w-[165px]">
                   <button
                     type="button"
                     onClick={() => handleSort('webName')}
@@ -496,7 +704,8 @@ export function FormStatsView({
                     colSpan={9 + (customMetrics?.columns.length ?? 0)}
                     className="px-4 py-10 text-center text-slate-400"
                   >
-                    Inga spelare matchade dina filter. Prova att höja maxpriset eller rensa sökningen.
+                    Inga spelare matchade dina filter. Prova att höja maxpriset eller rensa
+                    sökningen.
                   </td>
                 </tr>
               ) : (
@@ -514,7 +723,7 @@ export function FormStatsView({
                           </span>
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
-                              <span className="font-semibold text-white truncate max-w-[140px] sm:max-w-none">
+                              <span className="font-semibold text-white truncate max-w-[130px] sm:max-w-none">
                                 {p.webName}
                               </span>
                               <PlayerStatusBadge player={p} compact />

@@ -294,7 +294,7 @@ export function MySquadView({
                 type="button"
                 onClick={() => onUpdatePurchaseCost(p.id, purchaseCost - 1)}
                 aria-label={`Minska inköpspris för ${p.webName}`}
-                className="h-5 w-5 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold leading-none"
+                className="h-7 w-7 rounded-md bg-slate-800 text-slate-200 hover:bg-slate-700 active:scale-95 font-bold leading-none"
               >
                 −
               </button>
@@ -305,7 +305,7 @@ export function MySquadView({
                 type="button"
                 onClick={() => onUpdatePurchaseCost(p.id, purchaseCost + 1)}
                 aria-label={`Öka inköpspris för ${p.webName}`}
-                className="h-5 w-5 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold leading-none"
+                className="h-7 w-7 rounded-md bg-slate-800 text-slate-200 hover:bg-slate-700 active:scale-95 font-bold leading-none"
               >
                 +
               </button>
@@ -438,31 +438,33 @@ export function MySquadView({
             </div>
           </div>
 
-          {/* Sub-tab Switcher */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pt-1">
+          {/* Sub-tab Switcher (Clean 3-col grid on mobile, inline on sm+) */}
+          <div className="grid grid-cols-3 sm:flex items-center gap-1.5 pt-1">
             {(
               [
-                { id: 'squad', label: 'Trupp & Bevakning', Icon: ShieldCheck },
+                { id: 'squad', label: 'Trupp & Bevakning', shortLabel: 'Trupp', Icon: ShieldCheck },
                 {
                   id: 'leagues',
                   label: `Mina Ligor (${manager.leagues.length})`,
+                  shortLabel: `Ligor (${manager.leagues.length})`,
                   Icon: Trophy,
                 },
-                { id: 'history', label: 'Säsongshistorik', Icon: History },
+                { id: 'history', label: 'Säsongshistorik', shortLabel: 'Historik', Icon: History },
               ] as const
-            ).map(({ id, label, Icon }) => (
+            ).map(({ id, label, shortLabel, Icon }) => (
               <button
                 key={id}
                 type="button"
                 onClick={() => setSubTab(id)}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors shrink-0 ${
+                className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-2 sm:px-3.5 py-2 text-xs font-bold transition-colors ${
                   subTab === id
                     ? 'bg-emerald-500 text-slate-950'
                     : 'bg-slate-900/90 text-slate-300 border border-slate-800 hover:text-white'
                 }`}
               >
-                <Icon className="h-3.5 w-3.5" />
-                <span>{label}</span>
+                <Icon className="h-3.5 w-3.5 shrink-0" />
+                <span className="sm:hidden truncate">{shortLabel}</span>
+                <span className="hidden sm:inline">{label}</span>
               </button>
             ))}
           </div>

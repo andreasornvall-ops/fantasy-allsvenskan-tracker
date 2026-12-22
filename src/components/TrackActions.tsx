@@ -17,8 +17,8 @@ export function TrackActions({
 }: Props) {
   const btnBase =
     size === 'sm'
-      ? 'h-7 w-7 rounded-lg'
-      : 'h-8 px-2.5 rounded-lg text-xs font-medium gap-1.5';
+      ? 'h-8 w-8 rounded-lg active:scale-95'
+      : 'h-9 px-3 rounded-lg text-xs font-medium gap-1.5 active:scale-95';
 
   return (
     <div className="inline-flex items-center gap-1">

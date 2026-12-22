@@ -7,7 +7,6 @@ import {
   Flame,
   Info,
   Snowflake,
-  Sparkles,
   TrendingDown,
   TrendingUp,
   Zap,
@@ -33,8 +32,6 @@ interface Props {
   squadIds: Set<number>;
   watchlistIds: Set<number>;
   trackedIds: Set<number>;
-  hasDemoSeason?: boolean;
-  onSwitchToDemo?: () => void;
   onToggleSquad: (id: number) => void;
   onToggleWatchlist: (id: number) => void;
 }
@@ -53,14 +50,13 @@ export function PriceMovementsView({
   squadIds,
   watchlistIds,
   trackedIds,
-  hasDemoSeason = false,
-  onSwitchToDemo,
   onToggleSquad,
   onToggleWatchlist,
 }: Props) {
   const [onlyTracked, setOnlyTracked] = useState(false);
   const [onlyTonight, setOnlyTonight] = useState(false);
   const [showMethodInfo, setShowMethodInfo] = useState(false);
+  const [mobilePredTab, setMobilePredTab] = useState<'rise' | 'fall'>('rise');
   const [historyFilter, setHistoryFilter] = useState<'all' | 'rise' | 'fall'>('all');
 
   const teamById = useMemo(() => new Map(teams.map((t) => [t.id, t])), [teams]);
@@ -170,7 +166,6 @@ export function PriceMovementsView({
     const team = teamById.get(p.teamId);
     const isRise = direction === 'rise';
     const progress = p.momentumProgress;
-    // Scale 0..125% across bar so 100% sits cleanly at 80% width with a visible threshold marker!
     const barPercent = Math.min(100, Math.round((progress / 125) * 100));
     const isTonight = progress >= 95;
     const isSoon = progress >= 60 && progress < 95;
@@ -180,9 +175,9 @@ export function PriceMovementsView({
     return (
       <div
         key={p.id}
-        className="px-4 py-3 hover:bg-slate-800/40 transition-colors space-y-2"
+        className="px-3.5 sm:px-4 py-3 hover:bg-slate-800/40 transition-colors space-y-2"
       >
-        <div className="flex items-start justify-between gap-3">
+        <div className="flex items-start justify-between gap-2.5">
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5 flex-wrap">
               <span className="font-semibold text-sm text-white truncate">{p.webName}</span>
@@ -206,7 +201,7 @@ export function PriceMovementsView({
               )}
               {isSoon && (
                 <span className="rounded-full border border-amber-500/40 bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-300">
-                  1–2 dagar
+                  1–2 d
                 </span>
               )}
               <PlayerStatusBadge player={p} compact />
@@ -218,7 +213,7 @@ export function PriceMovementsView({
             </p>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <div className="text-right tabular-nums">
               <div className="text-sm font-bold text-white">{formatPrice(p.nowCost)}</div>
               {(isTonight || isSoon) && (
@@ -241,7 +236,7 @@ export function PriceMovementsView({
         </div>
 
         {/* Target Progress Bar with 100% threshold marker */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <div className="relative h-2 flex-1 rounded-full bg-slate-800 overflow-hidden">
             <div
               className={`h-full rounded-full transition-all ${
@@ -255,14 +250,13 @@ export function PriceMovementsView({
               }`}
               style={{ width: `${barPercent}%` }}
             />
-            {/* 100% threshold tick sits at 80% (100 / 125) */}
             <span
               title="100% gräns för prisändring"
               className="absolute top-0 bottom-0 left-[80%] w-0.5 bg-white/70"
             />
           </div>
           <span
-            className={`text-xs font-extrabold tabular-nums w-12 text-right ${
+            className={`text-xs font-extrabold tabular-nums w-11 text-right ${
               isRise ? 'text-emerald-400' : 'text-rose-400'
             }`}
           >
@@ -282,50 +276,50 @@ export function PriceMovementsView({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Top Filter & Info Bar */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-2">
-          <p className="text-sm text-slate-400">
-            Prisprognoser baserade på nettoövergångar, ägarandel %, skadeflaggor och köptakt.
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center justify-between sm:justify-start gap-2">
+          <p className="text-xs sm:text-sm text-slate-400">
+            Ägarrelativ prisprognos (uppdateras nattetid)
           </p>
           <button
             type="button"
             onClick={() => setShowMethodInfo((v) => !v)}
             title="Hur fungerar prisprognosen?"
             aria-label="Hur fungerar prisprognosen?"
-            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-slate-700 bg-slate-900 text-slate-400 hover:text-white"
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-700 bg-slate-900 text-slate-400 hover:text-white"
           >
             <Info className="h-3.5 w-3.5" />
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setOnlyTonight((v) => !v)}
-            className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
               onlyTonight
                 ? 'border-amber-400/60 bg-amber-500/20 text-amber-200'
                 : 'border-slate-700/80 bg-slate-900 text-slate-300 hover:border-slate-600'
             }`}
           >
-            <Zap className="h-3.5 w-3.5" />
-            <span>Endast inatt (≥95%)</span>
+            <Zap className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">Inatt (≥95%)</span>
           </button>
 
           <button
             type="button"
             onClick={() => setOnlyTracked((v) => !v)}
-            className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
               onlyTracked
                 ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-200'
                 : 'border-slate-700/80 bg-slate-900 text-slate-300 hover:border-slate-600'
             }`}
           >
-            <Filter className="h-3.5 w-3.5" />
-            <span>Min trupp &amp; bevakning</span>
-            <span className="rounded-full bg-slate-800 px-2 py-0.5 text-[11px] text-slate-200">
+            <Filter className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">Min trupp</span>
+            <span className="rounded-full bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-200">
               {trackedIds.size}
             </span>
           </button>
@@ -334,7 +328,7 @@ export function PriceMovementsView({
 
       {/* Expandable Methodology & Fantasy Allsvenskan Rules Note */}
       {showMethodInfo && (
-        <div className="rounded-2xl border border-slate-700/80 bg-slate-900/90 p-4 text-xs text-slate-300 space-y-2">
+        <div className="rounded-2xl border border-slate-700/80 bg-slate-900/90 p-3.5 sm:p-4 text-xs text-slate-300 space-y-2">
           <h4 className="font-bold text-white">
             Så fungerar prisändringar &amp; vår prognos i Fantasy Allsvenskan
           </h4>
@@ -354,123 +348,129 @@ export function PriceMovementsView({
               snabbt och triggar prissänkningar fortare.
             </li>
             <li>
-              <strong>Frikort &amp; Lånelaget:</strong> Byten gjorda med Frikort (Wildcard) eller
-              Lånelaget påverkar normalt inte priserna på samma sätt – under omgångar med många
-              aktiva chips dämpas säkerheten automatiskt.
+              <strong>Frikort &amp; Lånelaget:</strong> Byten gjorda med Frikort eller Lånelaget
+              påverkar normalt inte priserna på samma sätt – under omgångar med många aktiva chips
+              dämpas säkerheten automatiskt.
             </li>
             <li>
               <strong>Vidareförsäljningsklausul (50%-regeln):</strong> Du behåller 50% av vinsten
               (avrundat nedåt till närmaste 0,1 Mkr) – en spelare måste alltså stiga med{' '}
               <strong>+0,2 Mkr</strong> för att ditt säljpris ska öka med <strong>+0,1 Mkr</strong>.
-              Du kan spåra ditt exakta säljpris under <em>Min Trupp</em>!
+              Spåra ditt exakta säljpris under <em>Min Trupp</em>.
             </li>
           </ul>
           <p className="text-[11px] text-slate-500">
-            Den vita linjen på framstegsmätaren markerar <strong>100%-gränsen</strong>. Eftersom den
-            exakta algoritmen är hemlig är prognosen en kvalificerad uppskattning.
+            Den vita linjen på framstegsmätaren markerar <strong>100%-gränsen</strong>.
           </p>
         </div>
       )}
 
       {/* High Frikort / Lånelaget Chip Noise Warning */}
       {meta?.chipActivity?.highChipActivity && hasActiveTransfers && (
-        <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200 flex items-start gap-2.5">
+        <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-3 text-xs text-amber-200 flex items-start gap-2.5">
           <Info className="h-4 w-4 shrink-0 text-amber-400 mt-0.5" />
           <p>
             <strong className="text-amber-300">Chip-varning (Frikort &amp; Lånelaget):</strong>{' '}
             {formatNumber(meta.chipActivity.chipNoisePercent, 1)}% av alla managers (
             {formatNumber(meta.chipActivity.wildcardCount)} Frikort +{' '}
             {formatNumber(meta.chipActivity.loanTeamCount)} Lånelaget) spelar byteschips denna
-            omgång. Chip-byten påverkar normalt inte priserna, så prognosen är något mer osäker.
+            omgång. Prognosen är därför något mer osäker.
           </p>
-        </div>
-      )}
-
-      {/* Off-season notice with 1-click Demo preview */}
-      {!hasActiveTransfers && (
-        <div className="rounded-2xl border border-sky-500/25 bg-sky-500/10 p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="text-xs text-sky-100 space-y-0.5">
-            <p className="font-bold text-sky-300">
-              Transfermarknaden är stängd mellan säsonger (0 aktiva byten i Säsong 2026)
-            </p>
-            <p className="text-sky-200/80">
-              Så fort 2027-säsongen öppnar fylls prognoserna automatiskt med live-övergångar var 6:e
-              timme. Vill du se hur prisprognosen ser ut under pågående säsong?
-            </p>
-          </div>
-          {hasDemoSeason && onSwitchToDemo && (
-            <button
-              type="button"
-              onClick={onSwitchToDemo}
-              className="inline-flex items-center gap-1.5 self-start sm:self-auto shrink-0 rounded-xl bg-sky-500 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-sky-400 transition-colors"
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>Testa i 2027 (Demo)</span>
-            </button>
-          )}
         </div>
       )}
 
       {/* Summary KPI Cards */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="rounded-2xl border border-emerald-500/25 bg-[#111a2e] p-3.5">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+        <div className="rounded-2xl border border-emerald-500/25 bg-[#111a2e] p-3 sm:p-3.5">
+          <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-400">
             <span>Troliga +0,1 inatt</span>
-            <Flame className="h-4 w-4 text-emerald-400" />
+            <Flame className="h-4 w-4 text-emerald-400 shrink-0" />
           </div>
-          <p className="mt-1.5 text-2xl font-extrabold text-emerald-400 tabular-nums">
+          <p className="mt-1 text-xl sm:text-2xl font-extrabold text-emerald-400 tabular-nums">
             {riseTonightCount}
           </p>
-          <p className="text-[11px] text-slate-400">≥ 95% av höjningsgräns</p>
+          <p className="text-[11px] text-slate-400">≥ 95% framsteg</p>
         </div>
 
-        <div className="rounded-2xl border border-rose-500/25 bg-[#111a2e] p-3.5">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="rounded-2xl border border-rose-500/25 bg-[#111a2e] p-3 sm:p-3.5">
+          <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-400">
             <span>Troliga -0,1 inatt</span>
-            <Snowflake className="h-4 w-4 text-rose-400" />
+            <Snowflake className="h-4 w-4 text-rose-400 shrink-0" />
           </div>
-          <p className="mt-1.5 text-2xl font-extrabold text-rose-400 tabular-nums">
+          <p className="mt-1 text-xl sm:text-2xl font-extrabold text-rose-400 tabular-nums">
             {fallTonightCount}
           </p>
-          <p className="text-[11px] text-slate-400">≥ 95% av sänkningsgräns</p>
+          <p className="text-[11px] text-slate-400">≥ 95% framsteg</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-3.5">
-          <div className="flex items-center justify-between text-xs text-slate-400">
-            <span>Bekräftade höjningar</span>
-            <ArrowUpRight className="h-4 w-4 text-emerald-400" />
+        <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-3 sm:p-3.5">
+          <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-400">
+            <span>Höjningar</span>
+            <ArrowUpRight className="h-4 w-4 text-emerald-400 shrink-0" />
           </div>
-          <p className="mt-1.5 text-2xl font-bold text-white tabular-nums">{risesCount}</p>
+          <p className="mt-1 text-xl sm:text-2xl font-bold text-white tabular-nums">{risesCount}</p>
           <p className="text-[11px] text-slate-400">
-            {priceHistory.length > 0 ? 'Loggade i historiken' : 'Under säsongen'}
+            {priceHistory.length > 0 ? 'Loggade' : 'Under säsongen'}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-3.5">
-          <div className="flex items-center justify-between text-xs text-slate-400">
-            <span>Bekräftade sänkningar</span>
-            <ArrowDownRight className="h-4 w-4 text-rose-400" />
+        <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-3 sm:p-3.5">
+          <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-400">
+            <span>Sänkningar</span>
+            <ArrowDownRight className="h-4 w-4 text-rose-400 shrink-0" />
           </div>
-          <p className="mt-1.5 text-2xl font-bold text-white tabular-nums">{fallsCount}</p>
+          <p className="mt-1 text-xl sm:text-2xl font-bold text-white tabular-nums">{fallsCount}</p>
           <p className="text-[11px] text-slate-400">
-            {priceHistory.length > 0 ? 'Loggade i historiken' : 'Under säsongen'}
+            {priceHistory.length > 0 ? 'Loggade' : 'Under säsongen'}
           </p>
         </div>
+      </div>
+
+      {/* Mobile Segmented Switcher for Rise vs Fall Predictions */}
+      <div className="grid grid-cols-2 gap-1 rounded-xl border border-slate-800 bg-slate-900/90 p-1 lg:hidden">
+        <button
+          type="button"
+          onClick={() => setMobilePredTab('rise')}
+          className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-bold transition-colors ${
+            mobilePredTab === 'rise'
+              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+              : 'text-slate-400'
+          }`}
+        >
+          <TrendingUp className="h-3.5 w-3.5" />
+          <span>Höjning ({nearRise.length})</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobilePredTab('fall')}
+          className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-bold transition-colors ${
+            mobilePredTab === 'fall'
+              ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+              : 'text-slate-400'
+          }`}
+        >
+          <TrendingDown className="h-3.5 w-3.5" />
+          <span>Sänkning ({nearFall.length})</span>
+        </button>
       </div>
 
       {/* Price Prediction Top Lists */}
       <div className="grid gap-4 lg:grid-cols-2">
         {/* Predicted Rises */}
-        <section className="rounded-2xl border border-emerald-500/20 bg-[#111a2e] overflow-hidden">
-          <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3.5">
-            <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+        <section
+          className={`rounded-2xl border border-emerald-500/20 bg-[#111a2e] overflow-hidden ${
+            mobilePredTab === 'rise' ? 'block' : 'hidden lg:block'
+          }`}
+        >
+          <div className="flex items-center justify-between gap-2 border-b border-slate-800 px-3.5 sm:px-4 py-3">
+            <div className="flex items-center gap-2 min-w-0">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
                 <TrendingUp className="h-4 w-4" />
               </div>
-              <div>
-                <h3 className="text-sm font-bold text-white">Prognos: Prishöjning (+0,1)</h3>
-                <p className="text-[11px] text-slate-400">
-                  Mätare mot 100%-gräns (vit linje) • högst köptryck först
+              <div className="min-w-0">
+                <h3 className="text-sm font-bold text-white truncate">Prognos: Prishöjning (+0,1)</h3>
+                <p className="text-[11px] text-slate-400 truncate">
+                  Framsteg mot 100% (vit linje)
                 </p>
               </div>
             </div>
@@ -495,16 +495,20 @@ export function PriceMovementsView({
         </section>
 
         {/* Predicted Falls */}
-        <section className="rounded-2xl border border-rose-500/20 bg-[#111a2e] overflow-hidden">
-          <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3.5">
-            <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-500/15 text-rose-400">
+        <section
+          className={`rounded-2xl border border-rose-500/20 bg-[#111a2e] overflow-hidden ${
+            mobilePredTab === 'fall' ? 'block' : 'hidden lg:block'
+          }`}
+        >
+          <div className="flex items-center justify-between gap-2 border-b border-slate-800 px-3.5 sm:px-4 py-3">
+            <div className="flex items-center gap-2 min-w-0">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-rose-500/15 text-rose-400">
                 <TrendingDown className="h-4 w-4" />
               </div>
-              <div>
-                <h3 className="text-sm font-bold text-white">Prognos: Prissänkning (-0,1)</h3>
-                <p className="text-[11px] text-slate-400">
-                  Mätare mot 100%-gräns (vit linje) • störst säljtryck först
+              <div className="min-w-0">
+                <h3 className="text-sm font-bold text-white truncate">Prognos: Prissänkning (-0,1)</h3>
+                <p className="text-[11px] text-slate-400 truncate">
+                  Framsteg mot 100% (vit linje)
                 </p>
               </div>
             </div>
@@ -531,18 +535,18 @@ export function PriceMovementsView({
 
       {/* Confirmed Price Changes History */}
       <section className="rounded-2xl border border-slate-800 bg-[#111a2e] overflow-hidden">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-slate-800 px-4 py-3.5">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between border-b border-slate-800 px-3.5 sm:px-4 py-3.5">
           <div className="flex items-center gap-2">
-            <Clock className="h-4 w-4 text-slate-400" />
+            <Clock className="h-4 w-4 text-slate-400 shrink-0" />
             <div>
-              <h3 className="text-sm font-bold text-white">Senaste bekräftade prisändringar</h3>
+              <h3 className="text-sm font-bold text-white">Bekräftade prisändringar</h3>
               <p className="text-[11px] text-slate-400">
-                Loggade automatiskt via prisjämförelse i price-history.json
+                Loggade i price-history.json
               </p>
             </div>
           </div>
 
-          <div className="inline-flex rounded-xl border border-slate-800 bg-slate-900/90 p-0.5 text-xs">
+          <div className="grid grid-cols-3 sm:inline-flex rounded-xl border border-slate-800 bg-slate-900/90 p-0.5 text-xs">
             {(
               [
                 ['all', 'Alla'],
@@ -574,9 +578,9 @@ export function PriceMovementsView({
               return (
                 <div
                   key={entry.id}
-                  className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-slate-800/40 transition-colors"
+                  className="flex items-center justify-between gap-2.5 px-3.5 sm:px-4 py-3 hover:bg-slate-800/40 transition-colors"
                 >
-                  <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex items-center gap-2.5 min-w-0">
                     <span
                       className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${
                         isRise
@@ -592,7 +596,7 @@ export function PriceMovementsView({
                     </span>
 
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2 flex-wrap">
+                      <div className="flex items-center gap-1.5 flex-wrap">
                         <span className="text-sm font-semibold text-white truncate">
                           {entry.webName}
                         </span>
@@ -606,15 +610,15 @@ export function PriceMovementsView({
                       </div>
                       <p className="text-[11px] text-slate-400">
                         {formatDateShort(entry.date)}
-                        {entry.event ? ` • Omgång ${entry.event}` : ''}
+                        {entry.event ? ` • Omg ${entry.event}` : ''}
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 shrink-0">
+                  <div className="flex items-center gap-2 shrink-0">
                     <div className="text-right">
-                      <div className="flex items-center justify-end gap-1.5 text-sm tabular-nums">
-                        <span className="text-slate-400 line-through text-xs">
+                      <div className="flex items-center justify-end gap-1 text-sm tabular-nums">
+                        <span className="text-slate-400 line-through text-xs hidden sm:inline">
                           {formatPrice(entry.oldCost)}
                         </span>
                         <span className="font-bold text-white">{formatPrice(entry.newCost)}</span>
@@ -626,7 +630,7 @@ export function PriceMovementsView({
                             : 'bg-rose-500/15 text-rose-300'
                         }`}
                       >
-                        {formatCostChange(entry.change)} Mkr
+                        {formatCostChange(entry.change)}
                       </span>
                     </div>
 
@@ -642,9 +646,9 @@ export function PriceMovementsView({
             })
           ) : seasonChangesFallback.length > 0 ? (
             <>
-              <div className="bg-slate-900/60 px-4 py-2 text-[11px] text-slate-400">
-                Visar säsongens största prisändringar tills nästa automatiska diff-körning loggar
-                dagliga förändringar i <code className="text-slate-300">price-history.json</code>.
+              <div className="bg-slate-900/60 px-3.5 sm:px-4 py-2 text-[11px] text-slate-400">
+                Säsongens största prisrörelser (dagliga ändringar loggas automatiskt under pågående
+                säsong).
               </div>
               {seasonChangesFallback.map((p) => {
                 const delta = p.costChangeEvent !== 0 ? p.costChangeEvent : p.costChangeStart;
@@ -654,9 +658,9 @@ export function PriceMovementsView({
                 return (
                   <div
                     key={p.id}
-                    className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-slate-800/40 transition-colors"
+                    className="flex items-center justify-between gap-2.5 px-3.5 sm:px-4 py-3 hover:bg-slate-800/40 transition-colors"
                   >
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex items-center gap-2.5 min-w-0">
                       <span
                         className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${
                           isRise
@@ -671,7 +675,7 @@ export function PriceMovementsView({
                         )}
                       </span>
                       <div className="min-w-0">
-                        <div className="flex items-center gap-2 flex-wrap">
+                        <div className="flex items-center gap-1.5 flex-wrap">
                           <span className="font-semibold text-sm text-white truncate">
                             {p.webName}
                           </span>
@@ -684,15 +688,14 @@ export function PriceMovementsView({
                           <PlayerStatusBadge player={p} compact />
                         </div>
                         <p className="text-[11px] text-slate-400">
-                          {p.costChangeEvent !== 0 ? 'Denna omgång' : 'Totalt under säsongen'} •{' '}
                           {formatNumber(p.selectedByPercent, 1)}% äg
                         </p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3 shrink-0">
+                    <div className="flex items-center gap-2 shrink-0">
                       <div className="text-right">
-                        <div className="flex items-center justify-end gap-1.5 text-sm tabular-nums">
-                          <span className="text-slate-400 line-through text-xs">
+                        <div className="flex items-center justify-end gap-1 text-sm tabular-nums">
+                          <span className="text-slate-400 line-through text-xs hidden sm:inline">
                             {formatPrice(startCost)}
                           </span>
                           <span className="font-bold text-white">{formatPrice(p.nowCost)}</span>
@@ -704,7 +707,7 @@ export function PriceMovementsView({
                               : 'bg-rose-500/15 text-rose-300'
                           }`}
                         >
-                          {formatCostChange(delta)} Mkr
+                          {formatCostChange(delta)}
                         </span>
                       </div>
                       <TrackActions

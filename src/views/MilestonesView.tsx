@@ -543,10 +543,10 @@ export function MilestonesView({ milestones, availableSeasonIds, onOpenSeason }:
             </div>
           </div>
 
-          <div className="w-full overflow-x-auto rounded-xl bg-slate-950/70 border border-slate-800/80 p-2">
+          <div className="w-full overflow-x-auto rounded-xl bg-slate-950/70 border border-slate-800/80 p-1.5 sm:p-2">
             <svg
               viewBox={`0 0 ${chartData.width} ${chartData.height}`}
-              className="w-full min-w-[440px] h-48"
+              className="w-full min-w-[330px] h-44 sm:h-48"
               role="img"
               aria-label={
                 chartMode === 'rank' ? 'Totalrank per säsong' : 'Totalpoäng per säsong'

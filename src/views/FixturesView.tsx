@@ -290,17 +290,19 @@ export function FixturesView({
         </div>
 
         {/* Difficulty Legend */}
-        <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
-          <span>Svårighetsgrad (FDR):</span>
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] text-slate-400">
+          <span>FDR:</span>
           {[1, 2, 3, 4, 5].map((d) => (
             <span
               key={d}
+              title={getDifficultyLabel(d)}
               className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-semibold ${getDifficultyBadgeClass(d)}`}
             >
-              {d} – {getDifficultyLabel(d)}
+              <span>{d}</span>
+              <span className="hidden sm:inline">– {getDifficultyLabel(d)}</span>
             </span>
           ))}
-          <span className="ml-auto hidden sm:inline">
+          <span className="ml-auto text-[10px] sm:text-[11px]">
             <strong className="text-slate-200">(H)</strong> Hemma •{' '}
             <strong className="text-slate-200">(B)</strong> Borta
           </span>
@@ -317,16 +319,19 @@ export function FixturesView({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-800 bg-slate-900/80 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                  <th className="sticky left-0 z-20 bg-slate-900 px-3.5 py-3 min-w-[140px] shadow-[2px_0_6px_rgba(0,0,0,0.3)]">
+                <tr className="border-b border-slate-800 bg-slate-900/80 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <th className="sticky left-0 z-20 bg-slate-900 px-2.5 sm:px-3.5 py-2.5 sm:py-3 min-w-[68px] sm:min-w-[140px] shadow-[2px_0_6px_rgba(0,0,0,0.3)]">
                     Lag
                   </th>
-                  <th className="px-2.5 py-3 text-center whitespace-nowrap">
+                  <th className="px-1.5 sm:px-2.5 py-2.5 sm:py-3 text-center whitespace-nowrap">
                     Snitt ({selectedEvents.length})
                   </th>
                   {selectedEvents.map((ev) => (
-                    <th key={ev} className="px-1.5 py-3 text-center min-w-[78px] text-slate-200">
-                      Omg {ev}
+                    <th
+                      key={ev}
+                      className="px-1 sm:px-1.5 py-2.5 sm:py-3 text-center min-w-[58px] sm:min-w-[78px] text-slate-200"
+                    >
+                      O{ev}
                     </th>
                   ))}
                 </tr>
@@ -334,13 +339,18 @@ export function FixturesView({
               <tbody className="divide-y divide-slate-800/70">
                 {rows.map(({ team, list, avg, trackedCount }) => (
                   <tr key={team.id} className="hover:bg-slate-800/35 transition-colors">
-                    <td className="sticky left-0 z-10 bg-[#111a2e] px-3.5 py-2.5 shadow-[2px_0_6px_rgba(0,0,0,0.25)]">
-                      <div className="flex items-center justify-between gap-2">
+                    <td className="sticky left-0 z-10 bg-[#111a2e] px-2.5 sm:px-3.5 py-2 sm:py-2.5 shadow-[2px_0_6px_rgba(0,0,0,0.25)]">
+                      <div className="flex items-center justify-between gap-1.5">
                         <div className="min-w-0">
-                          <div className="font-semibold text-sm text-white truncate">
+                          <div className="font-bold text-xs sm:text-sm text-white truncate sm:hidden">
+                            {team.shortName}
+                          </div>
+                          <div className="hidden sm:block font-semibold text-sm text-white truncate">
                             {team.name}
                           </div>
-                          <div className="text-[11px] text-slate-400">{team.shortName}</div>
+                          <div className="hidden sm:block text-[11px] text-slate-400">
+                            {team.shortName}
+                          </div>
                         </div>
                         {trackedCount > 0 && (
                           <span
@@ -353,9 +363,9 @@ export function FixturesView({
                       </div>
                     </td>
 
-                    <td className="px-2.5 py-2.5 text-center">
+                    <td className="px-1.5 sm:px-2.5 py-2 text-center">
                       <span
-                        className={`inline-block rounded-lg px-2 py-1 text-xs font-bold tabular-nums ${
+                        className={`inline-block rounded-lg px-1.5 sm:px-2 py-1 text-[11px] sm:text-xs font-bold tabular-nums ${
                           avg <= 2.3
                             ? 'bg-emerald-500/20 text-emerald-300'
                             : avg <= 3.1
@@ -370,10 +380,10 @@ export function FixturesView({
                     {selectedEvents.map((ev) => {
                       const cellMatches = list.filter((f) => f.event === ev);
                       return (
-                        <td key={ev} className="px-1 py-2 text-center">
+                        <td key={ev} className="px-0.5 sm:px-1 py-1.5 sm:py-2 text-center">
                           {cellMatches.length === 0 ? (
-                            <span className="inline-block w-full rounded-lg border border-dashed border-slate-700 py-1.5 text-[11px] text-slate-500">
-                              Blank
+                            <span className="inline-block w-full rounded-lg border border-dashed border-slate-700 py-1.5 text-[10px] text-slate-500">
+                              –
                             </span>
                           ) : (
                             <div className="flex flex-col gap-1">
@@ -391,16 +401,16 @@ export function FixturesView({
                                   <div
                                     key={m.fixtureId}
                                     title={`${m.opponentName} (${m.isHome ? 'Hemma' : 'Borta'}) – FDR ${m.difficulty} (${getDifficultyLabel(m.difficulty)})${hasScore ? ` • Resultat: ${m.goalsFor}–${m.goalsAgainst} (${outcome})` : ''}`}
-                                    className={`rounded-lg border px-1.5 py-1 text-xs font-bold leading-tight ${getDifficultyBadgeClass(m.difficulty)}`}
+                                    className={`rounded-lg border px-1 sm:px-1.5 py-1 text-[11px] sm:text-xs font-bold leading-tight ${getDifficultyBadgeClass(m.difficulty)}`}
                                   >
                                     <div className="whitespace-nowrap">
                                       <span>{m.opponentShort}</span>{' '}
-                                      <span className="text-[10px] font-semibold opacity-90">
+                                      <span className="text-[9px] sm:text-[10px] font-semibold opacity-90">
                                         ({m.isHome ? 'H' : 'B'})
                                       </span>
                                     </div>
                                     {hasScore && (
-                                      <div className="mt-0.5 text-[10px] font-semibold opacity-90 tabular-nums">
+                                      <div className="mt-0.5 text-[9px] sm:text-[10px] font-semibold opacity-90 tabular-nums">
                                         {m.goalsFor}–{m.goalsAgainst}
                                       </div>
                                     )}
