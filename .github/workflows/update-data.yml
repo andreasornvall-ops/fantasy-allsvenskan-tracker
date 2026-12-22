@@ -1,0 +1,43 @@
+name: Uppdatera Fantasy Allsvenskan-data
+
+on:
+  schedule:
+    # Kör var 6:e timme (UTC)
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-fantasy-data
+  cancel-in-progress: false
+
+jobs:
+  fetch-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checka ut repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Installera Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Hämta aktuell data & logga prisrörelser
+        run: node scripts/fetch-data.mjs
+
+      - name: Committa uppdaterad data vid ändringar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/
+          if git diff --cached --quiet; then
+            echo "Inga dataändringar att committa."
+          else
+            git commit -m "chore(data): uppdatera Fantasy Allsvenskan-data [skip ci-data]"
+            git push origin HEAD:main
+          fi

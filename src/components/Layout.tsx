@@ -1,0 +1,239 @@
+import type { ReactNode } from 'react';
+import {
+  Activity,
+  AlertCircle,
+  BarChart3,
+  CalendarDays,
+  RefreshCw,
+  Shield,
+  TrendingUp,
+} from 'lucide-react';
+import type { DataMeta, TabId } from '../types';
+import { formatDateTime } from '../utils/format';
+
+interface LayoutProps {
+  activeTab: TabId;
+  onChangeTab: (tab: TabId) => void;
+  meta: DataMeta | null;
+  squadCount: number;
+  watchlistCount: number;
+  alertCount: number;
+  loading: boolean;
+  onReload: () => void;
+  children: ReactNode;
+}
+
+const NAV_ITEMS: { id: TabId; label: string; shortLabel: string; Icon: typeof TrendingUp }[] = [
+  { id: 'prices', label: 'Prisrörelser', shortLabel: 'Priser', Icon: TrendingUp },
+  { id: 'stats', label: 'Form & Stats', shortLabel: 'Form', Icon: BarChart3 },
+  { id: 'fixtures', label: 'Spelschema', shortLabel: 'Schema', Icon: CalendarDays },
+  { id: 'squad', label: 'Min Trupp & Bevakning', shortLabel: 'Trupp', Icon: Shield },
+];
+
+export function Layout({
+  activeTab,
+  onChangeTab,
+  meta,
+  squadCount,
+  watchlistCount,
+  alertCount,
+  loading,
+  onReload,
+  children,
+}: LayoutProps) {
+  const isFallback = meta?.source === 'mock-fallback';
+
+  return (
+    <div className="min-h-screen bg-[#0b1120] text-slate-100 md:flex">
+      {/* Desktop Sidebar */}
+      <aside className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 border-r border-slate-800/80 bg-[#0f172a]">
+        <div className="flex items-center gap-3 px-5 py-5 border-b border-slate-800/80">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 text-slate-950 font-black text-base shadow-lg shadow-emerald-950/60">
+            FA
+          </div>
+          <div className="min-w-0">
+            <h1 className="text-sm font-bold tracking-tight text-white truncate">
+              Fantasy Allsvenskan
+            </h1>
+            <p className="text-xs text-emerald-400 font-medium">Tracker &amp; Prisbevakning</p>
+          </div>
+        </div>
+
+        <nav className="flex-1 space-y-1 px-3 py-4" aria-label="Huvudmeny">
+          {NAV_ITEMS.map(({ id, label, Icon }) => {
+            const active = activeTab === id;
+            const badge =
+              id === 'squad' && squadCount + watchlistCount > 0
+                ? `${squadCount}/${watchlistCount}`
+                : id === 'prices' && alertCount > 0
+                  ? String(alertCount)
+                  : null;
+
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => onChangeTab(id)}
+                className={`w-full flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                  active
+                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+                    : 'text-slate-300 hover:bg-slate-800/70 hover:text-white border border-transparent'
+                }`}
+              >
+                <span className="flex items-center gap-3 min-w-0">
+                  <Icon className="h-4 w-4 shrink-0" />
+                  <span className="truncate">{label}</span>
+                </span>
+                {badge && (
+                  <span
+                    className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                      active
+                        ? 'bg-emerald-500/25 text-emerald-200'
+                        : 'bg-slate-800 text-slate-300'
+                    }`}
+                  >
+                    {badge}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Sidebar Data Status */}
+        <div className="border-t border-slate-800/80 p-4 space-y-2.5">
+          <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3 text-xs space-y-1.5">
+            <div className="flex items-center justify-between">
+              <span className="text-slate-400">Datakälla</span>
+              <span
+                className={`inline-flex items-center gap-1 font-semibold ${
+                  isFallback ? 'text-amber-300' : 'text-emerald-400'
+                }`}
+              >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    isFallback ? 'bg-amber-400' : 'bg-emerald-400'
+                  }`}
+                />
+                {isFallback ? 'Exempeldata' : 'Live API'}
+              </span>
+            </div>
+            {meta?.currentEvent && (
+              <div className="flex items-center justify-between">
+                <span className="text-slate-400">Aktuell omgång</span>
+                <span className="font-semibold text-slate-200">Omg {meta.currentEvent}</span>
+              </div>
+            )}
+            <div className="flex items-center justify-between">
+              <span className="text-slate-400">Uppdaterad</span>
+              <span className="text-slate-300">{formatDateTime(meta?.updatedAt)}</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={onReload}
+            disabled={loading}
+            className="w-full flex items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-800/70 px-3 py-2 text-xs font-medium text-slate-200 hover:bg-slate-800 disabled:opacity-50 transition-colors"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
+            <span>Ladda om data</span>
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Content Area */}
+      <div className="flex-1 flex flex-col min-w-0 md:pl-64">
+        {/* Top Mobile Header + Desktop Compact Bar */}
+        <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#0b1120]/90 backdrop-blur-md">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="flex md:hidden h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-700 text-slate-950 font-black text-xs shrink-0">
+                FA
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-base sm:text-lg font-bold text-white truncate">
+                  {NAV_ITEMS.find((n) => n.id === activeTab)?.label}
+                </h2>
+                <p className="text-[11px] text-slate-400 md:hidden truncate">
+                  {meta?.currentEvent ? `Omgång ${meta.currentEvent}` : 'Fantasy Allsvenskan'} •{' '}
+                  {formatDateTime(meta?.updatedAt)}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              {meta?.nextEvent && (
+                <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-900 px-3 py-1 text-xs font-medium text-slate-200">
+                  <Activity className="h-3.5 w-3.5 text-emerald-400" />
+                  Nästa: Omg {meta.nextEvent}
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={onReload}
+                disabled={loading}
+                aria-label="Ladda om data"
+                className="md:hidden inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-700/80 bg-slate-800/80 text-slate-300 hover:text-white"
+              >
+                <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+              </button>
+            </div>
+          </div>
+
+          {isFallback && meta?.statusMessage && (
+            <div className="border-t border-amber-500/20 bg-amber-500/10 px-4 py-2 sm:px-6">
+              <div className="mx-auto flex max-w-7xl items-start gap-2 text-xs text-amber-200">
+                <AlertCircle className="h-4 w-4 shrink-0 text-amber-400 mt-0.5" />
+                <p>
+                  <span className="font-semibold text-amber-300">Lågsäsong / Fallback-läge:</span>{' '}
+                  {meta.statusMessage}
+                </p>
+              </div>
+            </div>
+          )}
+        </header>
+
+        <main className="flex-1 mx-auto w-full max-w-7xl px-3.5 py-4 pb-24 sm:px-6 sm:py-6 md:pb-8">
+          {children}
+        </main>
+      </div>
+
+      {/* Mobile Bottom Navigation */}
+      <nav
+        aria-label="Mobilnavigering"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-800 bg-[#0f172a]/95 backdrop-blur-lg pb-[env(safe-area-inset-bottom)]"
+      >
+        <div className="grid grid-cols-4 h-16">
+          {NAV_ITEMS.map(({ id, shortLabel, Icon }) => {
+            const active = activeTab === id;
+            const showDot =
+              (id === 'squad' && alertCount > 0) ||
+              (id === 'prices' && alertCount > 0);
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => onChangeTab(id)}
+                className={`relative flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors ${
+                  active ? 'text-emerald-400' : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                {active && (
+                  <span className="absolute top-0 inset-x-4 h-0.5 rounded-full bg-emerald-400" />
+                )}
+                <div className="relative">
+                  <Icon className="h-5 w-5" />
+                  {showDot && (
+                    <span className="absolute -top-1 -right-1.5 h-2 w-2 rounded-full bg-amber-400" />
+                  )}
+                </div>
+                <span>{shortLabel}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
+    </div>
+  );
+}
