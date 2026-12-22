@@ -379,16 +379,16 @@ export function SquadPitchView({
   const pastEventLabel = manager?.currentEvent ?? currentEvent;
 
   return (
-    <section className="rounded-2xl border border-slate-800 bg-[#111a2e] overflow-hidden">
+    <section className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] overflow-hidden">
       {/* Mode Switcher Bar: Senaste omgången (Poäng) vs Planera nästa omgång */}
-      <div className="border-b border-slate-800 bg-slate-900/80 p-3 sm:px-4 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="grid grid-cols-2 sm:inline-flex gap-1 rounded-xl border border-slate-800 bg-slate-950 p-1">
+      <div className="border-b border-[#1b325c] bg-[#0a1730] p-3 sm:px-4 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="grid grid-cols-2 sm:inline-flex gap-1 rounded-xl border border-[#1b325c] bg-[#060f21] p-1">
           <button
             type="button"
             onClick={() => setMode('past')}
             className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold transition-colors ${
               mode === 'past'
-                ? 'bg-emerald-500 text-slate-950'
+                ? 'bg-amber-400 text-slate-950'
                 : 'text-slate-300 hover:text-white'
             }`}
           >
@@ -411,7 +411,7 @@ export function SquadPitchView({
             }
             className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-xs font-bold transition-colors ${
               mode === 'plan'
-                ? 'bg-emerald-500 text-slate-950'
+                ? 'bg-amber-400 text-slate-950'
                 : canPlanNextRound
                   ? 'text-slate-300 hover:text-white'
                   : 'text-slate-500 cursor-not-allowed opacity-70'

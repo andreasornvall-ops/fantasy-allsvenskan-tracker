@@ -182,11 +182,11 @@ export function FixturesView({
   return (
     <div className="space-y-3.5 sm:space-y-4">
       {/* Controls & Range Filter */}
-      <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-3.5 sm:p-4 space-y-3">
+      <div className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] p-3.5 sm:p-4 space-y-3">
         <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center justify-between lg:justify-start gap-2">
             <div className="flex items-center gap-2">
-              <CalendarDays className="h-4 w-4 text-emerald-400 shrink-0" />
+              <CalendarDays className="h-4 w-4 text-amber-400 shrink-0" />
               <p className="text-xs sm:text-sm font-medium text-slate-200">
                 Visar{' '}
                 <strong className="text-white">
@@ -222,10 +222,10 @@ export function FixturesView({
                 key={String(preset)}
                 type="button"
                 onClick={() => applyPreset(preset)}
-                className={`rounded-xl px-2.5 sm:px-3 py-1.5 text-xs font-semibold transition-colors ${
+                className={`rounded-xl px-2.5 sm:px-3 py-1.5 text-xs font-bold transition-colors ${
                   isPresetActive(preset)
-                    ? 'bg-emerald-500 text-slate-950'
-                    : 'border border-slate-700/80 bg-slate-900 text-slate-300 hover:border-slate-600 hover:text-white'
+                    ? 'bg-amber-400 text-slate-950'
+                    : 'border border-[#244075] bg-[#0a1730] text-slate-200 hover:border-blue-400/50 hover:text-white'
                 }`}
               >
                 {label}
@@ -250,8 +250,8 @@ export function FixturesView({
                 onClick={() => setFdrMode(val)}
                 className={`rounded-lg px-2.5 py-1.5 font-semibold transition-colors ${
                   fdrMode === val
-                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40'
+                    : 'text-slate-300 hover:text-white'
                 }`}
               >
                 {label}
@@ -379,7 +379,7 @@ export function FixturesView({
       </div>
 
       {/* Fixture Matrix */}
-      <div className="rounded-2xl border border-slate-800 bg-[#111a2e] overflow-hidden">
+      <div className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] overflow-hidden">
         {selectedEvents.length === 0 ? (
           <div className="p-8 text-center text-sm text-slate-400">
             Inget spelschema tillgängligt för valt omgångsintervall.
@@ -391,8 +391,8 @@ export function FixturesView({
           >
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-800 bg-slate-900/80 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                  <th className="sticky left-0 z-20 bg-slate-900 px-2.5 sm:px-3.5 py-2.5 sm:py-3 min-w-[74px] sm:min-w-[150px] shadow-[3px_0_8px_rgba(0,0,0,0.35)]">
+                <tr className="border-b border-[#1b325c] bg-[#0a1730] text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-blue-200/70">
+                  <th className="sticky left-0 z-20 bg-[#0a1730] px-2.5 sm:px-3.5 py-2.5 sm:py-3 min-w-[74px] sm:min-w-[150px] shadow-[3px_0_8px_rgba(0,0,0,0.4)]">
                     Lag
                   </th>
                   <th className="px-1.5 sm:px-2.5 py-2.5 sm:py-3 text-center whitespace-nowrap">
@@ -408,10 +408,10 @@ export function FixturesView({
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/70">
+              <tbody className="divide-y divide-[#1b325c]/70">
                 {rows.map(({ team, list, avg, trackedCount }) => (
-                  <tr key={team.id} className="hover:bg-slate-800/35 transition-colors">
-                    <td className="sticky left-0 z-10 bg-[#111a2e] px-2.5 sm:px-3.5 py-2 sm:py-2.5 shadow-[3px_0_8px_rgba(0,0,0,0.3)]">
+                  <tr key={team.id} className="hover:bg-[#152d59] transition-colors">
+                    <td className="sticky left-0 z-10 bg-[#0e1f40] px-2.5 sm:px-3.5 py-2 sm:py-2.5 shadow-[3px_0_8px_rgba(0,0,0,0.35)]">
                       <div className="flex items-center justify-between gap-1.5">
                         <div className="min-w-0">
                           <div className="font-bold text-xs sm:text-sm text-white truncate sm:hidden">

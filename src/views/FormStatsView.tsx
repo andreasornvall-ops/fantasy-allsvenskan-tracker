@@ -469,7 +469,7 @@ export function FormStatsView({
   return (
     <div className="space-y-3 sm:space-y-4">
       {/* Stat Category Tabs */}
-      <div className="grid grid-cols-4 gap-1 rounded-2xl border border-slate-800 bg-[#111a2e] p-1">
+      <div className="grid grid-cols-4 gap-1 rounded-2xl border border-[#1b325c] bg-[#0e1f40] p-1">
         {STAT_CATEGORIES.map(({ id, label, mobileLabel }) => (
           <button
             key={id}
@@ -477,8 +477,8 @@ export function FormStatsView({
             onClick={() => handleCategoryChange(id)}
             className={`rounded-xl py-2 px-1.5 text-[11px] sm:text-xs font-bold transition-colors truncate ${
               statCategory === id
-                ? 'bg-emerald-500 text-slate-950'
-                : 'text-slate-300 hover:bg-slate-800/70 hover:text-white'
+                ? 'bg-amber-400 text-slate-950'
+                : 'text-slate-200 hover:bg-[#16305f] hover:text-white'
             }`}
           >
             <span className="sm:hidden">{mobileLabel}</span>
@@ -488,7 +488,7 @@ export function FormStatsView({
       </div>
 
       {/* Filters Bar */}
-      <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-3 sm:p-4 space-y-2.5 sm:space-y-3">
+      <div className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] p-3 sm:p-4 space-y-2.5 sm:space-y-3">
         <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
           {/* Search + Mobile Filter Toggle */}
           <div className="flex items-center gap-2 flex-1">
@@ -529,10 +529,10 @@ export function FormStatsView({
                 key={pos}
                 type="button"
                 onClick={() => setPosition(pos)}
-                className={`rounded-lg py-2 sm:px-3 sm:py-1.5 text-xs font-semibold transition-colors text-center ${
+                className={`rounded-lg py-2 sm:px-3 sm:py-1.5 text-xs font-bold transition-colors text-center ${
                   position === pos
-                    ? 'bg-emerald-500 text-slate-950'
-                    : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white'
+                    ? 'bg-amber-400 text-slate-950'
+                    : 'bg-[#132952] text-slate-200 hover:bg-[#1a366b] hover:text-white'
                 }`}
               >
                 {pos === 'all' ? 'Alla' : POSITION_SHORT[pos]}
@@ -762,7 +762,7 @@ export function FormStatsView({
       </div>
 
       {/* Responsive Table (Smooth Horizontal Touch Scroll on Mobile + Full Desktop Table) */}
-      <div className="rounded-2xl border border-slate-800 bg-[#111a2e] overflow-hidden">
+      <div className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] overflow-hidden">
         <div
           ref={tableScrollRef}
           className="overflow-x-auto overscroll-x-contain touch-pan-x"
@@ -770,8 +770,8 @@ export function FormStatsView({
         >
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-800 bg-slate-900/90 text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                <th className="sticky left-0 z-20 bg-slate-900 px-2.5 sm:px-3.5 py-2.5 sm:py-3 min-w-[116px] max-w-[128px] sm:min-w-[168px] sm:max-w-none shadow-[3px_0_8px_rgba(0,0,0,0.35)]">
+              <tr className="border-b border-[#1b325c] bg-[#0a1730] text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-blue-200/70">
+                <th className="sticky left-0 z-20 bg-[#0a1730] px-2.5 sm:px-3.5 py-2.5 sm:py-3 min-w-[116px] max-w-[128px] sm:min-w-[168px] sm:max-w-none shadow-[3px_0_8px_rgba(0,0,0,0.4)]">
                   <button
                     type="button"
                     onClick={() => handleSort('webName')}
@@ -833,8 +833,8 @@ export function FormStatsView({
                   const team = teamById.get(p.teamId);
                   const customRow = customMetrics?.byPlayerId[p.id];
                   return (
-                    <tr key={p.id} className="hover:bg-slate-800/40 transition-colors">
-                      <td className="sticky left-0 z-10 bg-[#111a2e] px-2.5 sm:px-3.5 py-2 sm:py-2.5 min-w-[116px] max-w-[128px] sm:min-w-[168px] sm:max-w-none shadow-[3px_0_8px_rgba(0,0,0,0.3)]">
+                    <tr key={p.id} className="hover:bg-[#152d59] transition-colors">
+                      <td className="sticky left-0 z-10 bg-[#0e1f40] px-2.5 sm:px-3.5 py-2 sm:py-2.5 min-w-[116px] max-w-[128px] sm:min-w-[168px] sm:max-w-none shadow-[3px_0_8px_rgba(0,0,0,0.35)]">
                         <div className="flex items-center gap-1.5 sm:gap-2">
                           <span
                             className={`rounded border px-1 sm:px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold shrink-0 ${POSITION_BADGE_CLASS[p.position]}`}

@@ -1,20 +1,77 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#064e3b"/>
+    <linearGradient id="navyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d2248"/>
+      <stop offset="55%" stop-color="#07152e"/>
+      <stop offset="100%" stop-color="#040b1a"/>
     </linearGradient>
-    <linearGradient id="accent" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#10b981"/>
-      <stop offset="100%" stop-color="#fbbf24"/>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="50%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="shieldFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#16356b"/>
+      <stop offset="100%" stop-color="#091833"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#10b981" stroke-opacity="0.35" stroke-width="6"/>
-  <!-- Rising pitch/chart motif -->
-  <path d="M96 356 L184 272 L252 308 L398 156" fill="none" stroke="url(#accent)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M326 156 L398 156 L398 228" fill="none" stroke="#fbbf24" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="184" cy="272" r="16" fill="#34d399"/>
-  <circle cx="252" cy="308" r="16" fill="#34d399"/>
-  <text x="256" y="438" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="68" fill="#f8fafc" letter-spacing="4">FA</text>
+
+  <!-- App Tile Background -->
+  <rect width="512" height="512" rx="112" fill="url(#navyBg)"/>
+
+  <!-- Subtle Swedish blue diagonal sheen -->
+  <path d="M0 112 Q0 0 112 0 L340 0 L150 512 L112 512 Q0 512 0 400 Z" fill="#1d4ed8" fill-opacity="0.14"/>
+
+  <!-- Allsvenskan Heraldic Shield -->
+  <path
+    d="M256 64 L404 114 L404 252 C404 352 336 418 256 452 C176 418 108 352 108 252 L108 114 Z"
+    fill="url(#shieldFill)"
+    stroke="url(#goldGrad)"
+    stroke-width="18"
+    stroke-linejoin="round"
+  />
+
+  <!-- Inner gold hairline -->
+  <path
+    d="M256 88 L382 131 L382 249 C382 336 323 394 256 425 C189 394 130 336 130 249 L130 131 Z"
+    fill="none"
+    stroke="#fde047"
+    stroke-opacity="0.28"
+    stroke-width="4"
+  />
+
+  <!-- Three-star / Swedish crown motif at top of shield -->
+  <polygon points="256,110 264,132 287,132 268,146 275,168 256,154 237,168 244,146 225,132 248,132" fill="url(#goldGrad)"/>
+  <circle cx="204" cy="146" r="8" fill="#fde047" fill-opacity="0.9"/>
+  <circle cx="308" cy="146" r="8" fill="#fde047" fill-opacity="0.9"/>
+
+  <!-- Bold FA Monogram -->
+  <text
+    x="256"
+    y="296"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    font-weight="900"
+    font-size="136"
+    letter-spacing="-4"
+    fill="#ffffff"
+  >FA</text>
+
+  <!-- Rising golden stat bar accent underneath -->
+  <path
+    d="M174 346 L220 318 L262 336 L336 286"
+    fill="none"
+    stroke="url(#goldGrad)"
+    stroke-width="16"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M306 286 L336 286 L336 316"
+    fill="none"
+    stroke="#fde047"
+    stroke-width="16"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
 </svg>

@@ -207,7 +207,7 @@ export function MySquadView({
     return (
       <div
         key={p.id}
-        className="rounded-xl border border-slate-800 bg-slate-900/80 p-3 flex flex-col gap-2.5 hover:border-slate-700 transition-colors"
+        className="rounded-xl border border-[#1b325c] bg-slate-900/80 p-3 flex flex-col gap-2.5 hover:border-slate-700 transition-colors"
       >
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
@@ -289,7 +289,7 @@ export function MySquadView({
               }
               title="Ta bort"
               aria-label={`Ta bort ${p.webName}`}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-800 bg-slate-800/60 text-slate-400 hover:border-rose-500/40 hover:text-rose-300"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#1b325c] bg-slate-800/60 text-slate-400 hover:border-rose-500/40 hover:text-rose-300"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -304,7 +304,7 @@ export function MySquadView({
 
         {/* 50% Resale Clause (Vidareförsäljningsklausul) for squad players */}
         {sellInfo && (
-          <div className="flex items-center justify-between gap-2 flex-wrap rounded-lg border border-slate-800/90 bg-slate-950/60 px-2 py-1.5 text-[11px]">
+          <div className="flex items-center justify-between gap-2 flex-wrap rounded-lg border border-[#1b325c]/90 bg-slate-950/60 px-2 py-1.5 text-[11px]">
             <div className="flex items-center gap-1.5">
               <span className="text-slate-400">Köpt:</span>
               <button
@@ -376,10 +376,10 @@ export function MySquadView({
     <div className="space-y-6">
       {/* Synced Fantasy Allsvenskan Manager Card */}
       {manager && (
-        <section className="rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-[#111a2e] via-[#111a2e] to-emerald-950/30 p-4 space-y-4">
+        <section className="rounded-2xl border border-amber-400/30 bg-gradient-to-br from-[#0e1f40] via-[#0e1f40] to-[#1a3366] p-4 space-y-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-400/20 border border-amber-400/40 text-amber-300">
                 <Trophy className="h-5 w-5" />
               </div>
               <div className="min-w-0">
@@ -387,16 +387,16 @@ export function MySquadView({
                   <h3 className="text-base font-extrabold text-white truncate">
                     {manager.teamName}
                   </h3>
-                  <span className="rounded-full bg-slate-800 px-2 py-0.5 text-[11px] font-semibold text-slate-300">
+                  <span className="rounded-full bg-[#132952] px-2 py-0.5 text-[11px] font-semibold text-blue-200">
                     Lag-ID {manager.id}
                   </span>
                   {manager.overallRankPercentage && (
-                    <span className="rounded-full bg-emerald-500/20 border border-emerald-500/40 px-2 py-0.5 text-[11px] font-bold text-emerald-300">
+                    <span className="rounded-full bg-amber-400/20 border border-amber-400/40 px-2 py-0.5 text-[11px] font-bold text-amber-300">
                       Topp {manager.overallRankPercentage}%
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-blue-200/70">
                   {manager.managerName}
                   {manager.currentEvent ? ` • Synkad Omgång ${manager.currentEvent}` : ''}
                 </p>
@@ -406,7 +406,7 @@ export function MySquadView({
             <button
               type="button"
               onClick={() => onSyncFromManager(manager.picks)}
-              className="inline-flex items-center justify-center gap-1.5 self-start sm:self-auto rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-emerald-400 transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 self-start sm:self-auto rounded-xl bg-amber-400 px-3.5 py-2 text-xs font-bold text-slate-950 hover:bg-amber-300 transition-colors"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               <span>Synka trupp (Omg {manager.currentEvent})</span>
@@ -414,7 +414,7 @@ export function MySquadView({
           </div>
 
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            <div className="rounded-xl bg-slate-950/60 border border-slate-800/80 px-3 py-2.5">
+            <div className="rounded-xl bg-slate-950/60 border border-[#1b325c]/80 px-3 py-2.5">
               <div className="text-[11px] text-slate-400">Totalpoäng</div>
               <div className="mt-0.5 text-lg font-extrabold text-white tabular-nums">
                 {formatNumber(manager.overallPoints)} p
@@ -424,7 +424,7 @@ export function MySquadView({
               </div>
             </div>
 
-            <div className="rounded-xl bg-slate-950/60 border border-slate-800/80 px-3 py-2.5">
+            <div className="rounded-xl bg-slate-950/60 border border-[#1b325c]/80 px-3 py-2.5">
               <div className="text-[11px] text-slate-400">Totalrank</div>
               <div className="mt-0.5 text-lg font-extrabold text-emerald-300 tabular-nums">
                 #{manager.overallRank ? formatNumber(manager.overallRank) : '–'}
@@ -434,7 +434,7 @@ export function MySquadView({
               </div>
             </div>
 
-            <div className="rounded-xl bg-slate-950/60 border border-slate-800/80 px-3 py-2.5">
+            <div className="rounded-xl bg-slate-950/60 border border-[#1b325c]/80 px-3 py-2.5">
               <div className="text-[11px] text-slate-400">Lagvärde &amp; Bank</div>
               <div className="mt-0.5 text-lg font-extrabold text-white tabular-nums">
                 {formatPrice(manager.teamValue)}
@@ -444,7 +444,7 @@ export function MySquadView({
               </div>
             </div>
 
-            <div className="rounded-xl bg-slate-950/60 border border-slate-800/80 px-3 py-2.5">
+            <div className="rounded-xl bg-slate-950/60 border border-[#1b325c]/80 px-3 py-2.5">
               <div className="text-[11px] text-slate-400">Mina ligor</div>
               <div className="mt-0.5 text-lg font-extrabold text-amber-300 tabular-nums">
                 {manager.leagues.length}
@@ -475,8 +475,8 @@ export function MySquadView({
                 onClick={() => setSubTab(id)}
                 className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-2 sm:px-3.5 py-2 text-xs font-bold transition-colors ${
                   subTab === id
-                    ? 'bg-emerald-500 text-slate-950'
-                    : 'bg-slate-900/90 text-slate-300 border border-slate-800 hover:text-white'
+                    ? 'bg-amber-400 text-slate-950'
+                    : 'bg-[#0a1730] text-slate-200 border border-[#1b325c] hover:text-white'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -512,7 +512,7 @@ export function MySquadView({
           />
 
           {/* Quick Search & Demo Controls */}
-          <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-4 space-y-3">
+          <div className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] p-4 space-y-3">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h3 className="text-sm font-bold text-white">
@@ -665,7 +665,7 @@ export function MySquadView({
 
           {/* Squad Summary KPIs */}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-3.5">
+            <div className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] p-3.5">
               <div className="text-xs text-slate-400">Truppstorlek</div>
               <p className="mt-1 text-xl font-bold text-white tabular-nums">
                 {squadPlayers.length}{' '}
@@ -676,7 +676,7 @@ export function MySquadView({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-3.5">
+            <div className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] p-3.5">
               <div className="text-xs text-slate-400">Truppvärde</div>
               <p className="mt-1 text-xl font-bold text-emerald-400 tabular-nums">
                 {formatPrice(totalValue)}
@@ -688,7 +688,7 @@ export function MySquadView({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-3.5">
+            <div className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] p-3.5">
               <div className="text-xs text-slate-400">Snittform (Startelva)</div>
               <p className="mt-1 text-xl font-bold text-white tabular-nums">
                 {formatNumber(avgForm, 1)}
@@ -696,7 +696,7 @@ export function MySquadView({
               <p className="text-[11px] text-slate-400">Poäng per match</p>
             </div>
 
-            <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-3.5">
+            <div className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] p-3.5">
               <div className="text-xs text-slate-400">Bevakningslista</div>
               <p className="mt-1 text-xl font-bold text-amber-300 tabular-nums">
                 {watchedPlayers.length}
@@ -707,7 +707,7 @@ export function MySquadView({
 
           {/* Startelva & Bänk */}
           <div className="grid gap-6 lg:grid-cols-3">
-            <section className="lg:col-span-2 rounded-2xl border border-slate-800 bg-[#111a2e] p-4 space-y-4">
+            <section className="lg:col-span-2 rounded-2xl border border-[#1b325c] bg-[#0e1f40] p-4 space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-emerald-400" />
@@ -747,7 +747,7 @@ export function MySquadView({
               )}
 
               {/* Bench */}
-              <div className="pt-3 border-t border-slate-800 space-y-2.5">
+              <div className="pt-3 border-t border-[#1b325c] space-y-2.5">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
                   Bänk ({bench.length})
                 </h4>
@@ -765,7 +765,7 @@ export function MySquadView({
             </section>
 
             {/* Watchlist */}
-            <section className="rounded-2xl border border-slate-800 bg-[#111a2e] p-4 space-y-3 h-fit">
+            <section className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] p-4 space-y-3 h-fit">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Eye className="h-4 w-4 text-amber-400" />

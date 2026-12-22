@@ -1,13 +1,13 @@
 {
   "name": "Fantasy Allsvenskan Tracker",
   "short_name": "FA Tracker",
-  "description": "Följ prisrörelser, form, statistik och spelschema i Fantasy Allsvenskan.",
+  "description": "Följ prisrörelser, form, statistik, spelschema och milstolpar i Fantasy Allsvenskan.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0b1120",
-  "theme_color": "#0b1120",
+  "background_color": "#060f21",
+  "theme_color": "#060f21",
   "lang": "sv",
   "icons": [
     {

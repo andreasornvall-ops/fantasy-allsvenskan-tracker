@@ -178,7 +178,7 @@ export function MilestonesView({ milestones, availableSeasonIds, onOpenSeason }:
 
   if (!milestones || seasons.length === 0) {
     return (
-      <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-8 text-center space-y-2">
+      <div className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] p-8 text-center space-y-2">
         <Trophy className="mx-auto h-8 w-8 text-amber-400" />
         <h3 className="text-base font-bold text-white">Inga milstolpar sparade ännu</h3>
         <p className="text-sm text-slate-400 max-w-md mx-auto">
@@ -195,12 +195,12 @@ export function MilestonesView({ milestones, availableSeasonIds, onOpenSeason }:
     const bench = s.finalSquad.filter((p) => p.role === 'bench');
 
     return (
-      <div className="border-t border-slate-800 bg-slate-950/60 p-4 space-y-5">
+      <div className="border-t border-[#1b325c] bg-slate-950/60 p-4 space-y-5">
         {s.detailLevel === 'full' ? (
           <>
             {/* Season Highlights Grid */}
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-              <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-3">
+              <div className="rounded-xl border border-[#1b325c] bg-slate-900/80 p-3">
                 <div className="text-[11px] text-slate-400">Bästa rank under säsong</div>
                 <div className="mt-0.5 text-base font-extrabold text-emerald-300 tabular-nums">
                   {s.bestOverallRank ? `#${formatNumber(s.bestOverallRank)}` : '–'}
@@ -210,7 +210,7 @@ export function MilestonesView({ milestones, availableSeasonIds, onOpenSeason }:
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-3">
+              <div className="rounded-xl border border-[#1b325c] bg-slate-900/80 p-3">
                 <div className="text-[11px] text-slate-400">Bästa omgång</div>
                 <div className="mt-0.5 text-base font-extrabold text-white tabular-nums">
                   {s.bestEventPoints !== null ? `${s.bestEventPoints} p` : '–'}
@@ -221,7 +221,7 @@ export function MilestonesView({ milestones, availableSeasonIds, onOpenSeason }:
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-3">
+              <div className="rounded-xl border border-[#1b325c] bg-slate-900/80 p-3">
                 <div className="text-[11px] text-slate-400">Slutligt lagvärde</div>
                 <div className="mt-0.5 text-base font-extrabold text-white tabular-nums">
                   {s.finalTeamValue !== null ? formatPrice(s.finalTeamValue) : '–'}
@@ -231,7 +231,7 @@ export function MilestonesView({ milestones, availableSeasonIds, onOpenSeason }:
                 </div>
               </div>
 
-              <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-3">
+              <div className="rounded-xl border border-[#1b325c] bg-slate-900/80 p-3">
                 <div className="text-[11px] text-slate-400">Byten &amp; Bänk</div>
                 <div className="mt-0.5 text-base font-extrabold text-white tabular-nums">
                   {s.totalTransfers !== null ? `${s.totalTransfers} byten` : '–'}
@@ -258,7 +258,7 @@ export function MilestonesView({ milestones, availableSeasonIds, onOpenSeason }:
                         className={`rounded-xl border px-3 py-2 flex items-center justify-between gap-2 ${
                           podium
                             ? 'border-amber-500/35 bg-amber-500/10'
-                            : 'border-slate-800 bg-slate-900/70'
+                            : 'border-[#1b325c] bg-slate-900/70'
                         }`}
                       >
                         <div className="min-w-0">
@@ -314,7 +314,7 @@ export function MilestonesView({ milestones, availableSeasonIds, onOpenSeason }:
                       className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-xs ${
                         p.role === 'starter'
                           ? 'border-slate-700 bg-slate-900 text-slate-100'
-                          : 'border-slate-800 bg-slate-900/40 text-slate-400'
+                          : 'border-[#1b325c] bg-slate-900/40 text-slate-400'
                       }`}
                     >
                       <span
@@ -362,7 +362,7 @@ export function MilestonesView({ milestones, availableSeasonIds, onOpenSeason }:
         )}
 
         {/* Personal Season Note (localStorage) */}
-        <div className="border-t border-slate-800/80 pt-3 space-y-2">
+        <div className="border-t border-[#1b325c]/80 pt-3 space-y-2">
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300">
               <NotebookPen className="h-3.5 w-3.5 text-slate-400" />
@@ -409,7 +409,7 @@ export function MilestonesView({ milestones, availableSeasonIds, onOpenSeason }:
               </div>
             </div>
           ) : notes[s.season] ? (
-            <p className="rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-2 text-xs text-slate-200 whitespace-pre-wrap">
+            <p className="rounded-xl border border-[#1b325c] bg-slate-900/70 px-3 py-2 text-xs text-slate-200 whitespace-pre-wrap">
               {notes[s.season]}
             </p>
           ) : (
@@ -451,7 +451,7 @@ export function MilestonesView({ milestones, availableSeasonIds, onOpenSeason }:
 
         {stats && (
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+            <div className="rounded-xl border border-[#1b325c] bg-slate-950/60 p-3">
               <div className="flex items-center justify-between text-xs text-slate-400">
                 <span>Bästa totalrank</span>
                 <Medal className="h-4 w-4 text-amber-400" />
@@ -466,7 +466,7 @@ export function MilestonesView({ milestones, availableSeasonIds, onOpenSeason }:
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+            <div className="rounded-xl border border-[#1b325c] bg-slate-950/60 p-3">
               <div className="flex items-center justify-between text-xs text-slate-400">
                 <span>Poängrekord</span>
                 <Trophy className="h-4 w-4 text-emerald-400" />
@@ -479,7 +479,7 @@ export function MilestonesView({ milestones, availableSeasonIds, onOpenSeason }:
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+            <div className="rounded-xl border border-[#1b325c] bg-slate-950/60 p-3">
               <div className="flex items-center justify-between text-xs text-slate-400">
                 <span>Säsonger</span>
                 <Award className="h-4 w-4 text-sky-400" />
@@ -492,7 +492,7 @@ export function MilestonesView({ milestones, availableSeasonIds, onOpenSeason }:
               </p>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+            <div className="rounded-xl border border-[#1b325c] bg-slate-950/60 p-3">
               <div className="flex items-center justify-between text-xs text-slate-400">
                 <span>Karriärsnitt</span>
                 <BarChart2 className="h-4 w-4 text-slate-400" />
@@ -510,20 +510,20 @@ export function MilestonesView({ milestones, availableSeasonIds, onOpenSeason }:
 
       {/* Career Progression Chart */}
       {chartData && (
-        <section className="rounded-2xl border border-slate-800 bg-[#111a2e] p-4 space-y-3">
+        <section className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] p-4 space-y-3">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2">
               <TrendingUp className="h-4 w-4 text-emerald-400" />
               <h3 className="text-sm font-bold text-white">Utveckling över säsonger</h3>
             </div>
 
-            <div className="inline-flex self-start sm:self-auto rounded-xl border border-slate-800 bg-slate-900 p-0.5 text-xs">
+            <div className="inline-flex self-start sm:self-auto rounded-xl border border-[#1b325c] bg-slate-900 p-0.5 text-xs">
               <button
                 type="button"
                 onClick={() => setChartMode('rank')}
                 className={`rounded-lg px-3 py-1.5 font-semibold transition-colors ${
                   chartMode === 'rank'
-                    ? 'bg-emerald-500 text-slate-950'
+                    ? 'bg-amber-400 text-slate-950'
                     : 'text-slate-300 hover:text-white'
                 }`}
               >
@@ -534,7 +534,7 @@ export function MilestonesView({ milestones, availableSeasonIds, onOpenSeason }:
                 onClick={() => setChartMode('points')}
                 className={`rounded-lg px-3 py-1.5 font-semibold transition-colors ${
                   chartMode === 'points'
-                    ? 'bg-emerald-500 text-slate-950'
+                    ? 'bg-amber-400 text-slate-950'
                     : 'text-slate-300 hover:text-white'
                 }`}
               >
@@ -543,7 +543,7 @@ export function MilestonesView({ milestones, availableSeasonIds, onOpenSeason }:
             </div>
           </div>
 
-          <div className="w-full overflow-x-auto rounded-xl bg-slate-950/70 border border-slate-800/80 p-1.5 sm:p-2">
+          <div className="w-full overflow-x-auto rounded-xl bg-slate-950/70 border border-[#1b325c]/80 p-1.5 sm:p-2">
             <svg
               viewBox={`0 0 ${chartData.width} ${chartData.height}`}
               className="w-full min-w-[330px] h-44 sm:h-48"
@@ -623,8 +623,8 @@ export function MilestonesView({ milestones, availableSeasonIds, onOpenSeason }:
                 key={s.season}
                 className={`rounded-2xl border overflow-hidden transition-colors ${
                   s.detailLevel === 'full'
-                    ? 'border-emerald-500/30 bg-[#111a2e]'
-                    : 'border-slate-800 bg-[#111a2e]'
+                    ? 'border-emerald-500/30 bg-[#0e1f40]'
+                    : 'border-[#1b325c] bg-[#0e1f40]'
                 }`}
               >
                 <button

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import type { DataMeta, SeasonOption, TabId } from '../types';
 import { formatDateTime } from '../utils/format';
+import { AppLogo } from './AppLogo';
 
 interface LayoutProps {
   activeTab: TabId;
@@ -61,37 +62,35 @@ export function Layout({
   const isFallback = meta?.source === 'mock-fallback';
 
   return (
-    <div className="min-h-screen bg-[#0b1120] text-slate-100 md:flex">
+    <div className="min-h-screen bg-[#060f21] text-slate-100 md:flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 border-r border-slate-800/80 bg-[#0f172a]">
-        <div className="flex items-center gap-3 px-5 py-5 border-b border-slate-800/80">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 text-slate-950 font-black text-base shadow-lg shadow-emerald-950/60">
-            FA
-          </div>
+      <aside className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 border-r border-[#1b325c] bg-[#0a1730]">
+        <div className="flex items-center gap-3 px-4 py-4 border-b border-[#1b325c]">
+          <AppLogo className="h-11 w-11 shrink-0 drop-shadow-[0_4px_12px_rgba(250,204,21,0.2)]" />
           <div className="min-w-0">
-            <h1 className="text-sm font-bold tracking-tight text-white truncate">
+            <h1 className="text-sm font-extrabold tracking-tight text-white truncate">
               Fantasy Allsvenskan
             </h1>
-            <p className="text-xs text-emerald-400 font-medium">Tracker &amp; Prisbevakning</p>
+            <p className="text-xs text-amber-400 font-semibold">Tracker &amp; Analys</p>
           </div>
         </div>
 
         {/* Season Selector (Desktop Sidebar) */}
         {seasons.length > 0 && (
           <div className="px-4 pt-4 pb-1">
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+            <label className="block text-[11px] font-semibold uppercase tracking-wider text-blue-200/60 mb-1.5">
               Aktuell säsong
             </label>
             <div className="relative">
-              <Calendar className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-emerald-400" />
+              <Calendar className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-amber-400" />
               <select
                 aria-label="Välj säsong"
                 value={selectedSeasonId}
                 onChange={(e) => onSelectSeason(e.target.value)}
-                className="w-full rounded-xl border border-slate-700/80 bg-slate-900 pl-8 pr-3 py-2 text-xs font-semibold text-white focus:border-emerald-500 focus:outline-none cursor-pointer"
+                className="w-full rounded-xl border border-[#244075] bg-[#0e1f40] pl-8 pr-3 py-2 text-xs font-semibold text-white focus:border-amber-400 focus:outline-none cursor-pointer"
               >
                 {seasons.map((s) => (
-                  <option key={s.id} value={s.id}>
+                  <option key={s.id} value={s.id} className="bg-[#0a1730]">
                     {s.label}
                   </option>
                 ))}
@@ -117,10 +116,10 @@ export function Layout({
                 key={id}
                 type="button"
                 onClick={() => onChangeTab(id)}
-                className={`w-full flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                className={`w-full flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
                   active
-                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-                    : 'text-slate-300 hover:bg-slate-800/70 hover:text-white border border-transparent'
+                    ? 'bg-amber-400/15 text-amber-300 border border-amber-400/40 shadow-sm shadow-amber-500/10'
+                    : 'text-slate-300 hover:bg-[#132952] hover:text-white border border-transparent'
                 }`}
               >
                 <span className="flex items-center gap-3 min-w-0">
@@ -129,10 +128,10 @@ export function Layout({
                 </span>
                 {badge && (
                   <span
-                    className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                    className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${
                       active
-                        ? 'bg-emerald-500/25 text-emerald-200'
-                        : 'bg-slate-800 text-slate-300'
+                        ? 'bg-amber-400/25 text-amber-200'
+                        : 'bg-[#132952] text-blue-200'
                     }`}
                   >
                     {badge}
@@ -144,10 +143,10 @@ export function Layout({
         </nav>
 
         {/* Sidebar Data Status */}
-        <div className="border-t border-slate-800/80 p-4 space-y-2.5">
-          <div className="rounded-xl bg-slate-900/90 border border-slate-800 p-3 text-xs space-y-1.5">
+        <div className="border-t border-[#1b325c] p-4 space-y-2.5">
+          <div className="rounded-xl bg-[#0e1f40] border border-[#1b325c] p-3 text-xs space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="text-slate-400">Datakälla</span>
+              <span className="text-blue-200/60">Datakälla</span>
               <span
                 className={`inline-flex items-center gap-1 font-semibold ${
                   isFallback ? 'text-amber-300' : 'text-emerald-400'
@@ -163,13 +162,13 @@ export function Layout({
             </div>
             {meta?.currentEvent && (
               <div className="flex items-center justify-between">
-                <span className="text-slate-400">Aktuell omgång</span>
-                <span className="font-semibold text-slate-200">Omg {meta.currentEvent}</span>
+                <span className="text-blue-200/60">Aktuell omgång</span>
+                <span className="font-semibold text-white">Omg {meta.currentEvent}</span>
               </div>
             )}
             <div className="flex items-center justify-between">
-              <span className="text-slate-400">Uppdaterad</span>
-              <span className="text-slate-300">{formatDateTime(meta?.updatedAt)}</span>
+              <span className="text-blue-200/60">Uppdaterad</span>
+              <span className="text-slate-200">{formatDateTime(meta?.updatedAt)}</span>
             </div>
           </div>
 
@@ -177,7 +176,7 @@ export function Layout({
             type="button"
             onClick={onReload}
             disabled={loading}
-            className="w-full flex items-center justify-center gap-2 rounded-xl border border-slate-700/80 bg-slate-800/70 px-3 py-2 text-xs font-medium text-slate-200 hover:bg-slate-800 disabled:opacity-50 transition-colors"
+            className="w-full flex items-center justify-center gap-2 rounded-xl border border-[#244075] bg-[#132952] px-3 py-2 text-xs font-semibold text-slate-100 hover:bg-[#1a366b] disabled:opacity-50 transition-colors"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Ladda om data</span>
@@ -188,14 +187,14 @@ export function Layout({
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 md:pl-64">
         {/* Top Mobile Header + Desktop Compact Bar */}
-        <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#0b1120]/95 backdrop-blur-md">
+        <header className="sticky top-0 z-30 border-b border-[#1b325c] bg-[#060f21]/95 backdrop-blur-md">
+          {/* Thin Swedish gold-to-blue accent bar at very top */}
+          <div className="h-0.5 w-full bg-gradient-to-r from-blue-600 via-amber-400 to-blue-600 opacity-85" />
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3.5 py-2.5 sm:px-6 sm:py-3">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="flex md:hidden h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-700 text-slate-950 font-black text-xs shrink-0">
-                FA
-              </div>
+              <AppLogo className="md:hidden h-9 w-9 shrink-0 drop-shadow-[0_2px_8px_rgba(250,204,21,0.2)]" />
               <div className="min-w-0">
-                <h2 className="text-base sm:text-lg font-bold text-white truncate">
+                <h2 className="text-base sm:text-lg font-extrabold tracking-tight text-white truncate">
                   <span className="md:hidden">
                     {NAV_ITEMS.find((n) => n.id === activeTab)?.mobileTitle}
                   </span>
@@ -203,7 +202,7 @@ export function Layout({
                     {NAV_ITEMS.find((n) => n.id === activeTab)?.label}
                   </span>
                 </h2>
-                <p className="text-[11px] text-slate-400 md:hidden truncate">
+                <p className="text-[11px] text-blue-200/65 md:hidden truncate">
                   {meta?.currentEvent ? `Omg ${meta.currentEvent}` : 'Fantasy Allsvenskan'} •{' '}
                   {formatDateTime(meta?.updatedAt)}
                 </p>
@@ -216,18 +215,18 @@ export function Layout({
                   aria-label="Välj säsong"
                   value={selectedSeasonId}
                   onChange={(e) => onSelectSeason(e.target.value)}
-                  className="md:hidden max-w-[118px] h-9 rounded-lg border border-slate-700/80 bg-slate-900 px-2 text-xs font-semibold text-slate-100 focus:border-emerald-500 focus:outline-none"
+                  className="md:hidden max-w-[118px] h-9 rounded-lg border border-[#244075] bg-[#0e1f40] px-2 text-xs font-semibold text-white focus:border-amber-400 focus:outline-none"
                 >
                   {seasons.map((s) => (
-                    <option key={s.id} value={s.id}>
+                    <option key={s.id} value={s.id} className="bg-[#0a1730]">
                       {s.id === 'demo-2027' ? '2027 Demo' : s.label}
                     </option>
                   ))}
                 </select>
               )}
               {meta?.nextEvent && (
-                <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-900 px-3 py-1 text-xs font-medium text-slate-200">
-                  <Activity className="h-3.5 w-3.5 text-emerald-400" />
+                <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#244075] bg-[#0e1f40] px-3 py-1 text-xs font-semibold text-amber-300">
+                  <Activity className="h-3.5 w-3.5 text-amber-400" />
                   Nästa: Omg {meta.nextEvent}
                 </span>
               )}
@@ -236,7 +235,7 @@ export function Layout({
                 onClick={onReload}
                 disabled={loading}
                 aria-label="Ladda om data"
-                className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700/80 bg-slate-800/80 text-slate-300 hover:text-white active:scale-95 transition-transform"
+                className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#244075] bg-[#0e1f40] text-blue-100 hover:text-amber-300 active:scale-95 transition-transform"
               >
                 <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
               </button>
@@ -244,11 +243,11 @@ export function Layout({
           </div>
 
           {isFallback && meta?.statusMessage && (
-            <div className="border-t border-amber-500/20 bg-amber-500/10 px-4 py-2 sm:px-6">
-              <div className="mx-auto flex max-w-7xl items-start gap-2 text-xs text-amber-200">
+            <div className="border-t border-amber-400/25 bg-amber-400/10 px-4 py-2 sm:px-6">
+              <div className="mx-auto flex max-w-7xl items-start gap-2 text-xs text-amber-100">
                 <AlertCircle className="h-4 w-4 shrink-0 text-amber-400 mt-0.5" />
                 <p>
-                  <span className="font-semibold text-amber-300">Lågsäsong / Fallback-läge:</span>{' '}
+                  <span className="font-semibold text-amber-300">Demo / Fallback-läge:</span>{' '}
                   {meta.statusMessage}
                 </p>
               </div>
@@ -264,7 +263,7 @@ export function Layout({
       {/* Mobile Bottom Navigation */}
       <nav
         aria-label="Mobilnavigering"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-800 bg-[#0f172a]/95 backdrop-blur-lg pb-[env(safe-area-inset-bottom)]"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[#1b325c] bg-[#0a1730]/95 backdrop-blur-lg pb-[env(safe-area-inset-bottom)]"
       >
         <div className="grid grid-cols-5 h-16">
           {NAV_ITEMS.map(({ id, shortLabel, Icon }) => {
@@ -277,12 +276,12 @@ export function Layout({
                 key={id}
                 type="button"
                 onClick={() => onChangeTab(id)}
-                className={`relative flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition-colors ${
-                  active ? 'text-emerald-400' : 'text-slate-400 hover:text-slate-200'
+                className={`relative flex flex-col items-center justify-center gap-1 text-[10px] font-semibold transition-colors ${
+                  active ? 'text-amber-400' : 'text-blue-200/60 hover:text-white'
                 }`}
               >
                 {active && (
-                  <span className="absolute top-0 inset-x-3 h-0.5 rounded-full bg-emerald-400" />
+                  <span className="absolute top-0 inset-x-3 h-0.5 rounded-full bg-amber-400" />
                 )}
                 <div className="relative">
                   <Icon className="h-5 w-5" />

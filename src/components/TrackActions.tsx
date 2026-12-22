@@ -33,8 +33,8 @@ export function TrackActions({
         aria-pressed={inSquad}
         className={`inline-flex items-center justify-center border transition-colors ${btnBase} ${
           inSquad
-            ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-300'
-            : 'border-slate-700/80 bg-slate-800/70 text-slate-400 hover:border-slate-600 hover:text-slate-200'
+            ? 'border-amber-400/70 bg-amber-400/20 text-amber-300'
+            : 'border-[#244075] bg-[#132952] text-blue-200/70 hover:border-blue-400/50 hover:text-white'
         }`}
       >
         <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
@@ -52,8 +52,8 @@ export function TrackActions({
         aria-pressed={inWatchlist}
         className={`inline-flex items-center justify-center border transition-colors ${btnBase} ${
           inWatchlist
-            ? 'border-amber-400/60 bg-amber-500/20 text-amber-300'
-            : 'border-slate-700/80 bg-slate-800/70 text-slate-400 hover:border-slate-600 hover:text-slate-200'
+            ? 'border-sky-400/70 bg-sky-500/20 text-sky-300'
+            : 'border-[#244075] bg-[#132952] text-blue-200/70 hover:border-blue-400/50 hover:text-white'
         }`}
       >
         <Eye className="h-3.5 w-3.5 shrink-0" />

@@ -313,8 +313,8 @@ export function PriceMovementsView({
             onClick={() => setOnlyTracked((v) => !v)}
             className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors ${
               onlyTracked
-                ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-200'
-                : 'border-slate-700/80 bg-slate-900 text-slate-300 hover:border-slate-600'
+                ? 'border-amber-400/60 bg-amber-400/20 text-amber-200'
+                : 'border-[#244075] bg-[#0e1f40] text-slate-200 hover:border-blue-400/50'
             }`}
           >
             <Filter className="h-3.5 w-3.5 shrink-0" />
@@ -377,7 +377,7 @@ export function PriceMovementsView({
             </ul>
           </div>
 
-          <p className="text-[11px] text-slate-400 border-t border-slate-800 pt-2">
+          <p className="text-[11px] text-slate-400 border-t border-[#1b325c] pt-2">
             <strong>50%-regeln:</strong> Vid försäljning behåller du 50% av vinsten (+0,2 Mkr upp
             ger +0,1 Mkr i säljpris). Följ exakt säljpris och skydd mot −0,1 under{' '}
             <em>Min Trupp</em>.
@@ -401,7 +401,7 @@ export function PriceMovementsView({
 
       {/* Summary KPI Cards */}
       <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
-        <div className="rounded-2xl border border-emerald-500/25 bg-[#111a2e] p-3 sm:p-3.5">
+        <div className="rounded-2xl border border-emerald-500/25 bg-[#0e1f40] p-3 sm:p-3.5">
           <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-400">
             <span>Troliga +0,1 inatt</span>
             <Flame className="h-4 w-4 text-emerald-400 shrink-0" />
@@ -412,7 +412,7 @@ export function PriceMovementsView({
           <p className="text-[11px] text-slate-400">≥ 95% framsteg</p>
         </div>
 
-        <div className="rounded-2xl border border-rose-500/25 bg-[#111a2e] p-3 sm:p-3.5">
+        <div className="rounded-2xl border border-rose-500/25 bg-[#0e1f40] p-3 sm:p-3.5">
           <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-400">
             <span>Troliga -0,1 inatt</span>
             <Snowflake className="h-4 w-4 text-rose-400 shrink-0" />
@@ -423,7 +423,7 @@ export function PriceMovementsView({
           <p className="text-[11px] text-slate-400">≥ 95% framsteg</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-3 sm:p-3.5">
+        <div className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] p-3 sm:p-3.5">
           <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-400">
             <span>Höjningar</span>
             <ArrowUpRight className="h-4 w-4 text-emerald-400 shrink-0" />
@@ -434,7 +434,7 @@ export function PriceMovementsView({
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-3 sm:p-3.5">
+        <div className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] p-3 sm:p-3.5">
           <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-400">
             <span>Sänkningar</span>
             <ArrowDownRight className="h-4 w-4 text-rose-400 shrink-0" />
@@ -447,7 +447,7 @@ export function PriceMovementsView({
       </div>
 
       {/* Mobile Segmented Switcher for Rise vs Fall Predictions */}
-      <div className="grid grid-cols-2 gap-1 rounded-xl border border-slate-800 bg-slate-900/90 p-1 lg:hidden">
+      <div className="grid grid-cols-2 gap-1 rounded-xl border border-[#1b325c] bg-slate-900/90 p-1 lg:hidden">
         <button
           type="button"
           onClick={() => setMobilePredTab('rise')}
@@ -478,11 +478,11 @@ export function PriceMovementsView({
       <div className="grid gap-4 lg:grid-cols-2">
         {/* Predicted Rises */}
         <section
-          className={`rounded-2xl border border-emerald-500/20 bg-[#111a2e] overflow-hidden ${
+          className={`rounded-2xl border border-emerald-500/20 bg-[#0e1f40] overflow-hidden ${
             mobilePredTab === 'rise' ? 'block' : 'hidden lg:block'
           }`}
         >
-          <div className="flex items-center justify-between gap-2 border-b border-slate-800 px-3.5 sm:px-4 py-3">
+          <div className="flex items-center justify-between gap-2 border-b border-[#1b325c] px-3.5 sm:px-4 py-3">
             <div className="flex items-center gap-2 min-w-0">
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
                 <TrendingUp className="h-4 w-4" />
@@ -516,11 +516,11 @@ export function PriceMovementsView({
 
         {/* Predicted Falls */}
         <section
-          className={`rounded-2xl border border-rose-500/20 bg-[#111a2e] overflow-hidden ${
+          className={`rounded-2xl border border-rose-500/20 bg-[#0e1f40] overflow-hidden ${
             mobilePredTab === 'fall' ? 'block' : 'hidden lg:block'
           }`}
         >
-          <div className="flex items-center justify-between gap-2 border-b border-slate-800 px-3.5 sm:px-4 py-3">
+          <div className="flex items-center justify-between gap-2 border-b border-[#1b325c] px-3.5 sm:px-4 py-3">
             <div className="flex items-center gap-2 min-w-0">
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-rose-500/15 text-rose-400">
                 <TrendingDown className="h-4 w-4" />
@@ -554,8 +554,8 @@ export function PriceMovementsView({
       </div>
 
       {/* Confirmed Price Changes History */}
-      <section className="rounded-2xl border border-slate-800 bg-[#111a2e] overflow-hidden">
-        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between border-b border-slate-800 px-3.5 sm:px-4 py-3.5">
+      <section className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] overflow-hidden">
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between border-b border-[#1b325c] px-3.5 sm:px-4 py-3.5">
           <div className="flex items-center gap-2">
             <Clock className="h-4 w-4 text-slate-400 shrink-0" />
             <div>
@@ -566,7 +566,7 @@ export function PriceMovementsView({
             </div>
           </div>
 
-          <div className="grid grid-cols-3 sm:inline-flex rounded-xl border border-slate-800 bg-slate-900/90 p-0.5 text-xs">
+          <div className="grid grid-cols-3 sm:inline-flex rounded-xl border border-[#1b325c] bg-slate-900/90 p-0.5 text-xs">
             {(
               [
                 ['all', 'Alla'],

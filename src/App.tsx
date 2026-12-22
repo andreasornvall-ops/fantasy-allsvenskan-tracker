@@ -73,8 +73,8 @@ export function App() {
       onReload={reload}
     >
       {loading && !latest ? (
-        <div className="flex flex-col items-center justify-center py-24 text-slate-400 gap-3">
-          <Loader2 className="h-8 w-8 animate-spin text-emerald-400" />
+        <div className="flex flex-col items-center justify-center py-24 text-blue-200/70 gap-3">
+          <Loader2 className="h-8 w-8 animate-spin text-amber-400" />
           <p className="text-sm">Laddar Fantasy Allsvenskan-data...</p>
         </div>
       ) : error && !latest ? (

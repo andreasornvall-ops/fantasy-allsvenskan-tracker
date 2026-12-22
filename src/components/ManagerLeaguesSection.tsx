@@ -89,10 +89,10 @@ export function ManagerLeaguesSection({ manager }: LeaguesProps) {
     const leaderPoints = league.standings[0]?.total ?? 0;
 
     return (
-      <div className="overflow-x-auto border-t border-slate-800 bg-slate-950/60">
+      <div className="overflow-x-auto border-t border-[#1b325c] bg-slate-950/60">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
-            <tr className="border-b border-slate-800/80 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+            <tr className="border-b border-[#1b325c]/80 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
               <th className="px-3 py-2 w-12 text-center">#</th>
               <th className="px-2 py-2">Lag &amp; Manager</th>
               <th className="px-2 py-2 text-right">Omg</th>
@@ -165,7 +165,7 @@ export function ManagerLeaguesSection({ manager }: LeaguesProps) {
         </div>
 
         {privateLeagues.length === 0 ? (
-          <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-6 text-center text-sm text-slate-400">
+          <div className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] p-6 text-center text-sm text-slate-400">
             Inga privata ligor hittades för detta lag.
           </div>
         ) : (
@@ -176,7 +176,7 @@ export function ManagerLeaguesSection({ manager }: LeaguesProps) {
               return (
                 <div
                   key={league.id}
-                  className="rounded-2xl border border-slate-800 bg-[#111a2e] overflow-hidden"
+                  className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] overflow-hidden"
                 >
                   <button
                     type="button"
@@ -242,7 +242,7 @@ export function ManagerLeaguesSection({ manager }: LeaguesProps) {
             {officialLeagues.map((league) => (
               <div
                 key={league.id}
-                className="rounded-xl border border-slate-800 bg-[#111a2e] px-4 py-3 flex items-center justify-between gap-2"
+                className="rounded-xl border border-[#1b325c] bg-[#0e1f40] px-4 py-3 flex items-center justify-between gap-2"
               >
                 <div className="min-w-0">
                   <div className="font-semibold text-sm text-white truncate">{league.name}</div>
@@ -302,7 +302,7 @@ export function ManagerHistorySection({ manager }: LeaguesProps) {
     <div className="space-y-6">
       {/* Chips used */}
       {manager.chips.length > 0 && (
-        <section className="rounded-2xl border border-slate-800 bg-[#111a2e] p-4 space-y-3">
+        <section className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] p-4 space-y-3">
           <div className="flex items-center gap-2">
             <Award className="h-4 w-4 text-amber-400" />
             <h3 className="text-sm font-bold text-white">Använda chips ({manager.chips.length})</h3>
@@ -325,7 +325,7 @@ export function ManagerHistorySection({ manager }: LeaguesProps) {
 
       {/* Overall Rank Chart */}
       {rankPoints && (
-        <section className="rounded-2xl border border-slate-800 bg-[#111a2e] p-4 space-y-3">
+        <section className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <History className="h-4 w-4 text-emerald-400" />
@@ -348,7 +348,7 @@ export function ManagerHistorySection({ manager }: LeaguesProps) {
             </div>
           </div>
 
-          <div className="w-full overflow-hidden rounded-xl bg-slate-950/70 border border-slate-800/80 p-2">
+          <div className="w-full overflow-hidden rounded-xl bg-slate-950/70 border border-[#1b325c]/80 p-2">
             <svg
               viewBox={`0 0 ${rankPoints.width} ${rankPoints.height}`}
               className="w-full h-40"
@@ -389,14 +389,14 @@ export function ManagerHistorySection({ manager }: LeaguesProps) {
       )}
 
       {/* Gameweek-by-gameweek table */}
-      <section className="rounded-2xl border border-slate-800 bg-[#111a2e] overflow-hidden">
-        <div className="border-b border-slate-800 px-4 py-3">
+      <section className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] overflow-hidden">
+        <div className="border-b border-[#1b325c] px-4 py-3">
           <h3 className="text-sm font-bold text-white">Omgång för omgång ({history.length})</h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="border-b border-slate-800 bg-slate-900/80 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+              <tr className="border-b border-[#1b325c] bg-slate-900/80 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                 <th className="px-3.5 py-2.5">Omg</th>
                 <th className="px-2.5 py-2.5 text-right">Poäng</th>
                 <th className="px-2.5 py-2.5 text-right">Totalt</th>
