@@ -1,13 +1,20 @@
 {
   "meta": {
-    "updatedAt": "2026-12-22T16:39:24.641Z",
+    "updatedAt": "2026-12-22T16:48:06.006Z",
     "source": "live",
     "status": "ok",
     "statusMessage": "Live-data hämtad från Fantasy Allsvenskan (516 spelare, säsong 2026).",
     "season": "2026",
     "currentEvent": 30,
     "nextEvent": null,
-    "totalPlayers": 516
+    "totalPlayers": 516,
+    "totalManagers": 58633,
+    "chipActivity": {
+      "wildcardCount": 1037,
+      "loanTeamCount": 1319,
+      "chipNoisePercent": 4,
+      "highChipActivity": true
+    }
   },
   "events": [
     {
@@ -548,6 +555,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2345,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -589,6 +598,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 704,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -630,6 +641,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -671,6 +684,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2638,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -712,6 +727,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1055,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -753,6 +770,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 7798,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -794,6 +813,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1583,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -835,6 +856,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 704,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -876,6 +899,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2052,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -917,6 +942,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 938,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -958,6 +985,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 4515,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -999,6 +1028,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -1040,6 +1071,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 293,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -1081,6 +1114,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1407,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -1122,6 +1157,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 4280,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -1163,6 +1200,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 235,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -1204,6 +1243,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 352,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -1245,6 +1286,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -1286,6 +1329,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -1327,6 +1372,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -1368,6 +1415,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1349,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -1409,6 +1458,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 3342,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -1450,6 +1501,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 879,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -1491,6 +1544,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -1532,6 +1587,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 15010,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -1573,6 +1630,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 352,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -1614,6 +1673,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -1655,6 +1716,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1759,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -1696,6 +1759,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 9499,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -1737,6 +1802,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 10261,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -1778,6 +1845,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 14189,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -1819,6 +1888,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1349,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -1860,6 +1931,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -1901,6 +1974,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -1942,6 +2017,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 645,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -1983,6 +2060,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 16652,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -2024,6 +2103,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 19056,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -2065,6 +2146,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 7446,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -2106,6 +2189,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -2147,6 +2232,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -2188,6 +2275,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 410,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -2229,6 +2318,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 938,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -2270,6 +2361,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 5160,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -2311,6 +2404,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -2352,6 +2447,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -2393,6 +2490,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -2434,6 +2533,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 26209,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -2475,6 +2576,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1700,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -2516,6 +2619,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1700,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -2557,6 +2662,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 5453,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -2598,6 +2705,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1055,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -2639,6 +2748,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 8795,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -2680,6 +2791,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 5922,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -2721,6 +2834,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 10613,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -2762,6 +2877,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 16535,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -2803,6 +2920,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 586,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -2844,6 +2963,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 586,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -2885,6 +3006,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -2926,6 +3049,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 528,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -2967,6 +3092,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 410,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -3008,6 +3135,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 33949,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -3049,6 +3178,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1700,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -3090,6 +3221,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2052,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -3131,6 +3264,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -3172,6 +3307,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 586,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -3213,6 +3350,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 4222,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -3254,6 +3393,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1173,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -3295,6 +3436,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -3336,6 +3479,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 15831,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -3377,6 +3522,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 235,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -3418,6 +3565,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 235,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -3459,6 +3608,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -3500,6 +3651,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 5277,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -3541,6 +3694,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 704,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -3582,6 +3737,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -3623,6 +3780,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1700,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -3664,6 +3823,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 469,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -3705,6 +3866,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2228,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -3746,6 +3909,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 762,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -3787,6 +3952,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 586,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -3828,6 +3995,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 235,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -3869,6 +4038,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -3910,6 +4081,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 4280,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -3951,6 +4124,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -3992,6 +4167,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 938,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -4033,6 +4210,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1231,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -4074,6 +4253,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -4115,6 +4296,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -4156,6 +4339,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -4197,6 +4382,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2638,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -4238,6 +4425,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -4279,6 +4468,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2404,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -4320,6 +4511,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -4361,6 +4554,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -4402,6 +4597,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 4573,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -4443,6 +4640,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 528,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -4484,6 +4683,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -4525,6 +4726,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 235,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -4566,6 +4769,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 8385,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -4607,6 +4812,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 704,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -4648,6 +4855,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -4689,6 +4898,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 19232,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -4730,6 +4941,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1466,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -4771,6 +4984,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 10085,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -4812,6 +5027,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1055,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -4853,6 +5070,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 410,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -4894,6 +5113,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 410,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -4935,6 +5156,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -4976,6 +5199,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -5017,6 +5242,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -5058,6 +5285,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 528,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -5099,6 +5328,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1173,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -5140,6 +5371,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2228,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -5181,6 +5414,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -5222,6 +5457,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -5263,6 +5500,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -5304,6 +5543,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -5345,6 +5586,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 10261,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -5386,6 +5629,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 528,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -5427,6 +5672,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1642,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -5468,6 +5715,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 7329,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -5509,6 +5758,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -5550,6 +5801,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 938,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -5591,6 +5844,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 235,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -5632,6 +5887,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1524,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -5673,6 +5930,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 938,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -5714,6 +5973,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1407,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -5755,6 +6016,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 3049,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -5796,6 +6059,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 3459,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -5837,6 +6102,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 410,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -5878,6 +6145,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -5919,6 +6188,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -5960,6 +6231,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 235,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -6001,6 +6274,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -6042,6 +6317,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2404,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -6083,6 +6360,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -6124,6 +6403,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1524,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -6165,6 +6446,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -6206,6 +6489,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1290,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -6247,6 +6532,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 8619,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -6288,6 +6575,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -6329,6 +6618,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -6370,6 +6661,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -6411,6 +6704,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -6452,6 +6747,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2228,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -6493,6 +6790,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -6534,6 +6833,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2228,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -6575,6 +6876,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -6616,6 +6919,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -6657,6 +6962,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 6332,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -6698,6 +7005,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 9968,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -6739,6 +7048,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -6780,6 +7091,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 6919,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -6821,6 +7134,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 704,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -6862,6 +7177,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -6903,6 +7220,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1466,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -6944,6 +7263,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1818,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -6985,6 +7306,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1583,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -7026,6 +7349,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 6039,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -7067,6 +7392,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 5512,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -7108,6 +7435,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 235,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -7149,6 +7478,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2052,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -7190,6 +7521,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 293,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -7231,6 +7564,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 469,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -7272,6 +7607,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 293,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -7313,6 +7650,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 938,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -7354,6 +7693,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 31310,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -7395,6 +7736,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2111,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -7436,6 +7779,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1818,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -7477,6 +7822,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -7518,6 +7865,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -7559,6 +7908,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 352,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -7600,6 +7951,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -7641,6 +7994,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 22222,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -7682,6 +8037,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 352,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -7723,6 +8080,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -7764,6 +8123,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2463,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -7805,6 +8166,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 410,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -7846,6 +8209,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 704,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -7887,6 +8252,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 879,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -7928,6 +8295,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -7969,6 +8338,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -8010,6 +8381,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2052,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -8051,6 +8424,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -8092,6 +8467,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -8133,6 +8510,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 293,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -8174,6 +8553,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 235,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -8215,6 +8596,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 10671,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -8256,6 +8639,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -8297,6 +8682,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -8338,6 +8725,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 293,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -8379,6 +8768,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -8420,6 +8811,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -8461,6 +8854,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 352,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -8502,6 +8897,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1466,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -8543,6 +8940,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -8584,6 +8983,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 352,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -8625,6 +9026,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -8666,6 +9069,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 6098,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -8707,6 +9112,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1231,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -8748,6 +9155,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 10085,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -8789,6 +9198,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -8830,6 +9241,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1173,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -8871,6 +9284,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1407,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -8912,6 +9327,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -8953,6 +9370,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2287,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -8994,6 +9413,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 3049,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -9035,6 +9456,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -9076,6 +9499,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 879,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -9117,6 +9542,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 410,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -9158,6 +9585,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 293,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -9199,6 +9628,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2287,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -9240,6 +9671,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 6684,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -9281,6 +9714,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 8854,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -9322,6 +9757,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 3108,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -9363,6 +9800,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 645,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -9404,6 +9843,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 352,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -9445,6 +9886,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 586,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -9486,6 +9929,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -9527,6 +9972,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 410,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -9568,6 +10015,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -9609,6 +10058,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -9650,6 +10101,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -9691,6 +10144,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -9732,6 +10187,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 528,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -9773,6 +10230,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -9814,6 +10273,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 235,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -9855,6 +10316,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 704,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -9896,6 +10359,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1231,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -9937,6 +10402,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 4339,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -9978,6 +10445,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 469,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -10019,6 +10488,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 352,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -10060,6 +10531,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 7036,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -10101,6 +10574,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 879,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -10142,6 +10617,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 6332,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -10183,6 +10660,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 4867,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -10224,6 +10703,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -10265,6 +10746,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -10306,6 +10789,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -10347,6 +10832,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 938,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -10388,6 +10875,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -10429,6 +10918,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 8736,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -10470,6 +10961,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 762,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -10511,6 +11004,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 410,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -10552,6 +11047,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2697,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -10593,6 +11090,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -10634,6 +11133,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 293,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -10675,6 +11176,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 879,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -10716,6 +11219,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -10757,6 +11262,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2287,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -10798,6 +11305,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -10839,6 +11348,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2638,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -10880,6 +11391,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 3928,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -10921,6 +11434,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 11023,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -10962,6 +11477,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2814,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -11003,6 +11520,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -11044,6 +11563,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 235,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -11085,6 +11606,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -11126,6 +11649,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 469,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -11167,6 +11692,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -11208,6 +11735,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1349,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -11249,6 +11778,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1407,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -11290,6 +11821,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -11331,6 +11864,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 6567,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -11372,6 +11907,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 469,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -11413,6 +11950,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 410,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -11454,6 +11993,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1349,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -11495,6 +12036,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -11536,6 +12079,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -11577,6 +12122,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1759,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -11618,6 +12165,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -11659,6 +12208,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 704,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -11700,6 +12251,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -11741,6 +12294,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -11782,6 +12337,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -11823,6 +12380,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -11864,6 +12423,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2287,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -11905,6 +12466,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 235,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -11946,6 +12509,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 469,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -11987,6 +12552,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 10085,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -12028,6 +12595,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 8033,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -12069,6 +12638,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 3166,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -12110,6 +12681,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 10613,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -12151,6 +12724,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2287,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -12192,6 +12767,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 410,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -12233,6 +12810,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -12274,6 +12853,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 410,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -12315,6 +12896,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -12356,6 +12939,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -12397,6 +12982,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1994,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -12438,6 +13025,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1114,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -12479,6 +13068,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 586,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -12520,6 +13111,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1700,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -12561,6 +13154,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 879,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -12602,6 +13197,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -12643,6 +13240,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -12684,6 +13283,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -12725,6 +13326,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 352,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -12766,6 +13369,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -12807,6 +13412,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -12848,6 +13455,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -12889,6 +13498,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 3635,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -12930,6 +13541,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -12971,6 +13584,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -13012,6 +13627,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1114,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -13053,6 +13670,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2932,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -13094,6 +13713,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2521,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -13135,6 +13756,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 3987,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -13176,6 +13799,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 879,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -13217,6 +13842,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -13258,6 +13885,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2463,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -13299,6 +13928,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -13340,6 +13971,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 352,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -13381,6 +14014,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -13422,6 +14057,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1642,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -13463,6 +14100,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 235,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -13504,6 +14143,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 821,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -13545,6 +14186,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 3928,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -13586,6 +14229,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -13627,6 +14272,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -13668,6 +14315,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -13709,6 +14358,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -13750,6 +14401,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1583,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -13791,6 +14444,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 235,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -13832,6 +14487,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -13873,6 +14530,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -13914,6 +14573,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 586,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -13955,6 +14616,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -13996,6 +14659,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -14037,6 +14702,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 469,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -14078,6 +14745,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 645,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -14119,6 +14788,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 235,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -14160,6 +14831,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 938,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -14201,6 +14874,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1524,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -14242,6 +14917,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1935,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -14283,6 +14960,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 352,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -14324,6 +15003,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1407,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -14365,6 +15046,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2873,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -14406,6 +15089,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2287,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -14447,6 +15132,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -14488,6 +15175,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -14529,6 +15218,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -14570,6 +15261,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1759,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -14611,6 +15304,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 235,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -14652,6 +15347,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2287,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -14693,6 +15390,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -14734,6 +15433,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 410,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -14775,6 +15476,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -14816,6 +15519,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -14857,6 +15562,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1994,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -14898,6 +15605,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -14939,6 +15648,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -14980,6 +15691,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 3987,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -15021,6 +15734,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1583,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -15062,6 +15777,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1173,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -15103,6 +15820,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 528,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -15144,6 +15863,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -15185,6 +15906,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 528,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -15226,6 +15949,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 4749,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -15267,6 +15992,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2052,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -15308,6 +16035,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 5981,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -15349,6 +16078,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -15390,6 +16121,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1642,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -15431,6 +16164,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1114,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -15472,6 +16207,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 3401,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -15513,6 +16250,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 17883,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -15554,6 +16293,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 879,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -15595,6 +16336,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 235,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -15636,6 +16379,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -15677,6 +16422,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 469,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -15718,6 +16465,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 5746,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -15759,6 +16508,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -15800,6 +16551,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 235,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -15841,6 +16594,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 293,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -15882,6 +16637,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -15923,6 +16680,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 586,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -15964,6 +16723,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -16005,6 +16766,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 586,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -16046,6 +16809,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 4691,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -16087,6 +16852,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 997,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -16128,6 +16895,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2463,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -16169,6 +16938,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 4222,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -16210,6 +16981,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 352,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -16251,6 +17024,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -16292,6 +17067,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -16333,6 +17110,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 7740,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -16374,6 +17153,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1290,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -16415,6 +17196,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2228,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -16456,6 +17239,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2756,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -16497,6 +17282,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1114,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -16538,6 +17325,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 528,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -16579,6 +17368,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2404,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -16620,6 +17411,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1642,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -16661,6 +17454,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -16702,6 +17497,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 586,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -16743,6 +17540,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -16784,6 +17583,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -16825,6 +17626,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1876,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -16866,6 +17669,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1407,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -16907,6 +17712,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -16948,6 +17755,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2756,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -16989,6 +17798,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 293,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -17030,6 +17841,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2580,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -17071,6 +17884,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 586,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -17112,6 +17927,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 586,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -17153,6 +17970,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 410,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -17194,6 +18013,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -17235,6 +18056,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -17276,6 +18099,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 469,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -17317,6 +18142,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 586,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -17358,6 +18185,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -17399,6 +18228,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1700,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -17440,6 +18271,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1114,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -17481,6 +18314,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -17522,6 +18357,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -17563,6 +18400,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 293,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -17604,6 +18443,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 2521,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -17645,6 +18486,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 586,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -17686,6 +18529,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1114,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -17727,6 +18572,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -17768,6 +18615,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -17809,6 +18658,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -17850,6 +18701,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -17891,6 +18744,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -17932,6 +18787,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 410,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -17973,6 +18830,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -18014,6 +18873,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -18055,6 +18916,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -18096,6 +18959,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -18137,6 +19002,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -18178,6 +19045,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 528,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -18219,6 +19088,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1173,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -18260,6 +19131,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -18301,6 +19174,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -18342,6 +19217,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -18383,6 +19260,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -18424,6 +19303,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -18465,6 +19346,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -18506,6 +19389,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -18547,6 +19432,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -18588,6 +19475,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -18629,6 +19518,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 235,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -18670,6 +19561,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -18711,6 +19604,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -18752,6 +19647,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -18793,6 +19690,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -18834,6 +19733,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -18875,6 +19776,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -18916,6 +19819,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 1524,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -18957,6 +19862,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -18998,6 +19905,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -19039,6 +19948,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -19080,6 +19991,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -19121,6 +20034,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -19162,6 +20077,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -19203,6 +20120,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -19244,6 +20163,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 410,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -19285,6 +20206,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 645,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -19326,6 +20249,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -19367,6 +20292,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 3225,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -19408,6 +20335,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -19449,6 +20378,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -19490,6 +20421,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -19531,6 +20464,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -19572,6 +20507,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -19613,6 +20550,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -19654,6 +20593,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -19695,6 +20636,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -19736,6 +20679,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -19777,6 +20722,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 3753,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -19818,6 +20765,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -19859,6 +20808,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -19900,6 +20851,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -19941,6 +20894,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -19982,6 +20937,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -20023,6 +20980,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -20064,6 +21023,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -20105,6 +21066,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -20146,6 +21109,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -20187,6 +21152,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -20228,6 +21195,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -20269,6 +21238,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -20310,6 +21281,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -20351,6 +21324,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -20392,6 +21367,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 586,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -20433,6 +21410,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -20474,6 +21453,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -20515,6 +21496,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -20556,6 +21539,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 938,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -20597,6 +21582,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -20638,6 +21625,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -20679,6 +21668,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -20720,6 +21711,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 469,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -20761,6 +21754,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -20802,6 +21797,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -20843,6 +21840,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -20884,6 +21883,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -20925,6 +21926,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -20966,6 +21969,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -21007,6 +22012,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -21048,6 +22055,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -21089,6 +22098,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -21130,6 +22141,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 293,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -21171,6 +22184,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 176,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -21212,6 +22227,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -21253,6 +22270,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -21294,6 +22313,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 235,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -21335,6 +22356,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -21376,6 +22399,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -21417,6 +22442,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -21458,6 +22485,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -21499,6 +22528,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -21540,6 +22571,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -21581,6 +22614,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -21622,6 +22657,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     },
@@ -21663,6 +22700,8 @@
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": null,
+      "estimatedOwners": 150,
+      "netOwnerDeltaPercent": 0,
       "estimatedTimeframe": null,
       "predictionReason": "Inga aktiva övergångar denna omgång."
     }

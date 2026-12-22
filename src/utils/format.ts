@@ -34,6 +34,43 @@ export function formatCostChange(delta: number): string {
   return `${sign}${(delta / 10).toFixed(1).replace('.', ',')}`;
 }
 
+/**
+ * Fantasy Allsvenskan 50% resale clause (vidareförsäljningsklausul):
+ * You keep 50% of profit rounded down to nearest 0.1 Mkr (+0.2 rise => +0.1 profit).
+ * If current price <= purchase price, you sell at current price.
+ */
+export function calculateSellPrice(
+  purchaseCost: number,
+  nowCost: number,
+): {
+  sellCost: number;
+  profit: number;
+  priceDiff: number;
+  risesForNextProfit: number | null;
+  protectedFromDrop: boolean;
+} {
+  const priceDiff = nowCost - purchaseCost;
+  if (priceDiff <= 0) {
+    return {
+      sellCost: nowCost,
+      profit: priceDiff,
+      priceDiff,
+      risesForNextProfit: null,
+      protectedFromDrop: false,
+    };
+  }
+  const profit = Math.floor(priceDiff / 2);
+  const sellCost = purchaseCost + profit;
+  const isOddGain = priceDiff % 2 === 1;
+  return {
+    sellCost,
+    profit,
+    priceDiff,
+    risesForNextProfit: isOddGain ? 1 : 2,
+    protectedFromDrop: isOddGain,
+  };
+}
+
 export function formatNumber(n: number, decimals = 0): string {
   return n.toLocaleString('sv-SE', {
     minimumFractionDigits: decimals,

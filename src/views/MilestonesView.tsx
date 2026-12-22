@@ -23,9 +23,9 @@ import {
 const NOTES_KEY = 'fa_tracker_milestone_notes_v1';
 
 const CHIP_LABELS: Record<string, string> = {
-  wildcard: 'Wildcard',
+  wildcard: 'Frikort',
   pdbus: 'Parkera bussen',
-  uteam: 'Superlag',
+  uteam: 'Lånelaget',
   '2capt': 'Dubbla kaptener',
   bboost: 'Bänkboost',
   freehit: 'Fribyten',

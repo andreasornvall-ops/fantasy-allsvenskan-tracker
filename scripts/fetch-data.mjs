@@ -99,8 +99,13 @@ function calculateMomentum(
   selectedByPercent,
   status = 'a',
   netTransfersPerHour = null,
+  totalManagers = 58000,
+  highChipActivity = false,
 ) {
   const net = transfersInEvent - transfersOutEvent;
+  const estimatedOwners = Math.max(Math.round((selectedByPercent / 100) * totalManagers), 150);
+  const netOwnerDeltaPercent = Number(((net / estimatedOwners) * 100).toFixed(1));
+
   if (net === 0) {
     return {
       momentumScore: 0,
@@ -110,33 +115,40 @@ function calculateMomentum(
       predictedDelta: 0,
       predictionConfidence: 'low',
       netTransfersPerHour,
+      estimatedOwners,
+      netOwnerDeltaPercent: 0,
       estimatedTimeframe: null,
       predictionReason: 'Inga aktiva övergångar denna omgång.',
     };
   }
 
-  const ownership = Math.max(selectedByPercent, 1.0);
-  // Ownership-adjusted threshold model:
-  // - Rises require heavier net inflows for high-ownership templates.
-  // - Falls accelerate when a large share of existing owners sell (especially on injury/suspension).
-  let thresholdWeight =
-    net > 0 ? 480 + ownership * 62 : 420 + ownership * 46;
+  // Owner-relative threshold model (Fantasy Allsvenskan):
+  // Changes scale relative to current ownership count (e.g. 40% owned requires far more
+  // net transfers than 2% owned), with a minimum transfer floor.
+  let threshold =
+    net > 0
+      ? 250 + estimatedOwners * 0.115
+      : 200 + estimatedOwners * 0.095;
 
-  // Injured / suspended / doubtful players face faster sell-offs; red-flagged players rarely rise.
+  // Injured / suspended / doubtful players sell off rapidly and trigger drops faster;
+  // red-flagged players have a higher rise barrier.
   if (net < 0 && (status === 'i' || status === 's' || status === 'd')) {
-    thresholdWeight *= 0.88;
+    threshold *= 0.88;
   } else if (net > 0 && (status === 'i' || status === 's')) {
-    thresholdWeight *= 1.25;
+    threshold *= 1.25;
   }
 
-  // Boost progress slightly when 6h velocity confirms accelerating trend
+  // Boost slightly when 6h velocity confirms accelerating trend
   let velocityBoost = 1.0;
   if (typeof netTransfersPerHour === 'number' && Number.isFinite(netTransfersPerHour)) {
-    if (net > 0 && netTransfersPerHour > 20) velocityBoost = 1.12;
-    else if (net < 0 && netTransfersPerHour < -20) velocityBoost = 1.12;
+    if (net > 0 && netTransfersPerHour > 20) velocityBoost = 1.1;
+    else if (net < 0 && netTransfersPerHour < -20) velocityBoost = 1.1;
   }
 
-  const rawProgress = (Math.abs(net) / thresholdWeight) * 100 * velocityBoost;
+  // Wildcard (Frikort) & Free Hit (Lånelaget) transfers normally don't move prices
+  const chipDampening = highChipActivity ? 0.9 : 1.0;
+
+  const rawProgress = (Math.abs(net) / threshold) * 100 * velocityBoost * chipDampening;
   const momentumProgress = Math.min(135, Math.round(rawProgress));
   const signedProgress = net > 0 ? momentumProgress : -momentumProgress;
   const momentumScore = Math.max(-100, Math.min(100, signedProgress));
@@ -152,29 +164,32 @@ function calculateMomentum(
     if (momentumProgress >= 95) {
       predictedAction = 'rise_tonight';
       predictedDelta = 1;
-      predictionConfidence = momentumProgress >= 110 ? 'high' : 'medium';
+      predictionConfidence =
+        highChipActivity ? 'medium' : momentumProgress >= 110 ? 'high' : 'medium';
       estimatedTimeframe = 'Troligen inatt';
     } else if (momentumProgress >= 60) {
       predictedAction = 'rise_soon';
       predictedDelta = 1;
-      predictionConfidence = momentumProgress >= 80 ? 'medium' : 'low';
+      predictionConfidence = momentumProgress >= 80 && !highChipActivity ? 'medium' : 'low';
       estimatedTimeframe = '1–2 dagar';
     }
   } else {
     if (momentumProgress >= 95) {
       predictedAction = 'fall_tonight';
       predictedDelta = -1;
-      predictionConfidence = momentumProgress >= 110 ? 'high' : 'medium';
+      predictionConfidence =
+        highChipActivity ? 'medium' : momentumProgress >= 110 ? 'high' : 'medium';
       estimatedTimeframe = 'Troligen inatt';
     } else if (momentumProgress >= 60) {
       predictedAction = 'fall_soon';
       predictedDelta = -1;
-      predictionConfidence = momentumProgress >= 80 ? 'medium' : 'low';
+      predictionConfidence = momentumProgress >= 80 && !highChipActivity ? 'medium' : 'low';
       estimatedTimeframe = '1–2 dagar';
     }
   }
 
   const sign = net > 0 ? '+' : '';
+  const pctSign = netOwnerDeltaPercent > 0 ? '+' : '';
   const statusTag =
     status === 'i'
       ? ' • Skadad'
@@ -188,7 +203,7 @@ function calculateMomentum(
       ? ` • ${netTransfersPerHour > 0 ? '+' : ''}${Math.round(netTransfersPerHour)}/tim`
       : '';
 
-  const predictionReason = `${sign}${net.toLocaleString('sv-SE')} netto vid ${selectedByPercent.toFixed(1).replace('.', ',')}% äg${statusTag}${velTag}`;
+  const predictionReason = `${sign}${net.toLocaleString('sv-SE')} netto (${pctSign}${netOwnerDeltaPercent.toFixed(1).replace('.', ',')}% av ägare)${statusTag}${velTag}`;
 
   return {
     momentumScore,
@@ -198,6 +213,8 @@ function calculateMomentum(
     predictedDelta,
     predictionConfidence,
     netTransfersPerHour,
+    estimatedOwners,
+    netOwnerDeltaPercent,
     estimatedTimeframe,
     predictionReason,
   };
@@ -251,6 +268,29 @@ function transformBootstrap(bootstrap, updatedAt, seasonOverride, previousLatest
     strengthOverallAway: toNum(t.strength_overall_away, 1100),
   }));
 
+  const totalManagers = toNum(bootstrap?.total_players, 58000);
+  const rawCurrentEv = rawEvents.find((e) => e.id === currentEvObj?.id) || null;
+  const chipPlays = Array.isArray(rawCurrentEv?.chip_plays) ? rawCurrentEv.chip_plays : [];
+  const wildcardCount = toNum(
+    chipPlays.find((c) => c.chip_name === 'wildcard')?.num_played,
+    0,
+  );
+  const loanTeamCount = toNum(
+    chipPlays.find((c) => c.chip_name === 'uteam' || c.chip_name === 'freehit')?.num_played,
+    0,
+  );
+  const chipNoisePercent =
+    totalManagers > 0
+      ? Number((((wildcardCount + loanTeamCount) / totalManagers) * 100).toFixed(1))
+      : 0;
+  const highChipActivity = chipNoisePercent >= 4.0;
+  const chipActivity = {
+    wildcardCount,
+    loanTeamCount,
+    chipNoisePercent,
+    highChipActivity,
+  };
+
   const prevPlayersById = new Map();
   let hoursSincePrev = null;
   if (
@@ -292,6 +332,8 @@ function transformBootstrap(bootstrap, updatedAt, seasonOverride, previousLatest
       selectedByPercent,
       status,
       netTransfersPerHour,
+      totalManagers,
+      highChipActivity,
     );
 
     return {
@@ -344,6 +386,8 @@ function transformBootstrap(bootstrap, updatedAt, seasonOverride, previousLatest
       currentEvent: currentEvObj?.id ?? null,
       nextEvent: nextEvObj?.id ?? null,
       totalPlayers: players.length,
+      totalManagers,
+      chipActivity,
     },
     events,
     teams,
@@ -831,6 +875,13 @@ async function ensureDemoSeasonArchive(updatedAt) {
   if (!fallback?.latest || !fallback?.fixtures) return null;
 
   const demoId = 'demo-2027';
+  const demoTotalManagers = 58000;
+  const demoChipActivity = {
+    wildcardCount: 1120,
+    loanTeamCount: 940,
+    chipNoisePercent: 3.6,
+    highChipActivity: false,
+  };
   const demoPlayers = (fallback.latest.players || []).map((p) => {
     const net = toNum(p.transfersInEvent, 0) - toNum(p.transfersOutEvent, 0);
     const estPerHour = net !== 0 ? Number((net / 36).toFixed(1)) : 0;
@@ -840,6 +891,8 @@ async function ensureDemoSeasonArchive(updatedAt) {
       toNum(p.selectedByPercent, 0),
       String(p.status || 'a'),
       estPerHour,
+      demoTotalManagers,
+      demoChipActivity.highChipActivity,
     );
     return { ...p, ...mom };
   });
@@ -853,8 +906,10 @@ async function ensureDemoSeasonArchive(updatedAt) {
       season: demoId,
       source: 'mock-fallback',
       status: 'offseason_fallback',
+      totalManagers: demoTotalManagers,
+      chipActivity: demoChipActivity,
       statusMessage:
-        'Förhandsvisning / demo inför 2027 (aktiv omgång 12→13 med prisprognoser, prishistorik och kommande 5 matcher).',
+        'Förhandsvisning / demo inför 2027 (aktiv omgång 12→13 med ägarrelativ prisprognos, prishistorik och kommande 5 matcher).',
     },
   };
   const demoFixtures = {

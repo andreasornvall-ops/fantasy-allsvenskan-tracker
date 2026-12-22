@@ -39,6 +39,7 @@ export function App() {
     moveWatchlistToSquad,
     seedSampleSquad,
     syncSquadFromPicks,
+    updatePurchaseCost,
     clearSquadAndWatchlist,
   } = useUserLists(selectedSeasonId);
 
@@ -95,6 +96,7 @@ export function App() {
               players={latest.players}
               teams={latest.teams}
               priceHistory={priceHistory?.entries ?? []}
+              meta={latest.meta}
               squadIds={squadIds}
               watchlistIds={watchlistIds}
               trackedIds={trackedIds}
@@ -145,6 +147,7 @@ export function App() {
               onMoveWatchlistToSquad={moveWatchlistToSquad}
               onSeedSampleSquad={seedSampleSquad}
               onSyncFromManager={syncSquadFromPicks}
+              onUpdatePurchaseCost={updatePurchaseCost}
               onClearAll={clearSquadAndWatchlist}
             />
           )}

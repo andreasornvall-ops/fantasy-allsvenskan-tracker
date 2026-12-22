@@ -1,13 +1,20 @@
 {
   "meta": {
-    "updatedAt": "2026-12-22T16:39:24.641Z",
+    "updatedAt": "2026-12-22T16:48:06.006Z",
     "source": "mock-fallback",
     "status": "offseason_fallback",
-    "statusMessage": "Förhandsvisning / demo inför 2027 (aktiv omgång 12→13 med prisprognoser, prishistorik och kommande 5 matcher).",
+    "statusMessage": "Förhandsvisning / demo inför 2027 (aktiv omgång 12→13 med ägarrelativ prisprognos, prishistorik och kommande 5 matcher).",
     "season": "demo-2027",
     "currentEvent": 12,
     "nextEvent": 13,
-    "totalPlayers": 50
+    "totalPlayers": 50,
+    "totalManagers": 58000,
+    "chipActivity": {
+      "wildcardCount": 1120,
+      "loanTeamCount": 940,
+      "chipNoisePercent": 3.6,
+      "highChipActivity": false
+    }
   },
   "events": [
     {
@@ -319,13 +326,15 @@
       "valueSeason": 7.41,
       "momentumScore": 100,
       "momentumDirection": "rise",
-      "momentumProgress": 111,
+      "momentumProgress": 110,
       "predictedAction": "rise_tonight",
       "predictedDelta": 1,
       "predictionConfidence": "high",
       "netTransfersPerHour": 83.6,
+      "estimatedOwners": 23896,
+      "netOwnerDeltaPercent": 12.6,
       "estimatedTimeframe": "Troligen inatt",
-      "predictionReason": "+3 010 netto vid 41,2% äg • +84/tim"
+      "predictionReason": "+3 010 netto (+12,6% av ägare) • +84/tim"
     },
     {
       "id": 102,
@@ -360,13 +369,15 @@
       "valueSeason": 8.09,
       "momentumScore": 100,
       "momentumDirection": "rise",
-      "momentumProgress": 116,
+      "momentumProgress": 118,
       "predictedAction": "rise_tonight",
       "predictedDelta": 1,
       "predictionConfidence": "high",
       "netTransfersPerHour": 70.8,
+      "estimatedOwners": 18444,
+      "netOwnerDeltaPercent": 13.8,
       "estimatedTimeframe": "Troligen inatt",
-      "predictionReason": "+2 550 netto vid 31,8% äg • +71/tim"
+      "predictionReason": "+2 550 netto (+13,8% av ägare) • +71/tim"
     },
     {
       "id": 103,
@@ -399,15 +410,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 9.71,
-      "momentumScore": 57,
+      "momentumScore": 58,
       "momentumDirection": "rise",
-      "momentumProgress": 57,
+      "momentumProgress": 58,
       "predictedAction": "stable",
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": 32.5,
+      "estimatedOwners": 17052,
+      "netOwnerDeltaPercent": 6.9,
       "estimatedTimeframe": null,
-      "predictionReason": "+1 170 netto vid 29,4% äg • +33/tim"
+      "predictionReason": "+1 170 netto (+6,9% av ägare) • +33/tim"
     },
     {
       "id": 104,
@@ -440,15 +453,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 9.49,
-      "momentumScore": 26,
+      "momentumScore": 29,
       "momentumDirection": "stable",
-      "momentumProgress": 26,
+      "momentumProgress": 29,
       "predictedAction": "stable",
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": 11.9,
+      "estimatedOwners": 10788,
+      "netOwnerDeltaPercent": 4,
       "estimatedTimeframe": null,
-      "predictionReason": "+430 netto vid 18,6% äg • +12/tim"
+      "predictionReason": "+430 netto (+4,0% av ägare) • +12/tim"
     },
     {
       "id": 201,
@@ -483,13 +498,15 @@
       "valueSeason": 8.17,
       "momentumScore": 100,
       "momentumDirection": "rise",
-      "momentumProgress": 121,
+      "momentumProgress": 120,
       "predictedAction": "rise_tonight",
       "predictedDelta": 1,
       "predictionConfidence": "high",
       "netTransfersPerHour": 97.2,
+      "estimatedOwners": 25810,
+      "netOwnerDeltaPercent": 13.6,
       "estimatedTimeframe": "Troligen inatt",
-      "predictionReason": "+3 500 netto vid 44,5% äg • +97/tim"
+      "predictionReason": "+3 500 netto (+13,6% av ägare) • +97/tim"
     },
     {
       "id": 202,
@@ -522,15 +539,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 7.73,
-      "momentumScore": 89,
+      "momentumScore": 94,
       "momentumDirection": "rise",
-      "momentumProgress": 89,
+      "momentumProgress": 94,
       "predictedAction": "rise_soon",
       "predictedDelta": 1,
       "predictionConfidence": "medium",
       "netTransfersPerHour": 41.1,
+      "estimatedOwners": 12934,
+      "netOwnerDeltaPercent": 11.4,
       "estimatedTimeframe": "1–2 dagar",
-      "predictionReason": "+1 480 netto vid 22,3% äg • +41/tim"
+      "predictionReason": "+1 480 netto (+11,4% av ägare) • +41/tim"
     },
     {
       "id": 203,
@@ -563,15 +582,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 9.67,
-      "momentumScore": 40,
+      "momentumScore": 44,
       "momentumDirection": "rise",
-      "momentumProgress": 40,
+      "momentumProgress": 44,
       "predictedAction": "stable",
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": 19.2,
+      "estimatedOwners": 11484,
+      "netOwnerDeltaPercent": 6,
       "estimatedTimeframe": null,
-      "predictionReason": "+690 netto vid 19,8% äg • +19/tim"
+      "predictionReason": "+690 netto (+6,0% av ägare) • +19/tim"
     },
     {
       "id": 204,
@@ -604,15 +625,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 10,
-      "momentumScore": 36,
+      "momentumScore": 40,
       "momentumDirection": "rise",
-      "momentumProgress": 36,
+      "momentumProgress": 40,
       "predictedAction": "stable",
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": 14.7,
+      "estimatedOwners": 9396,
+      "netOwnerDeltaPercent": 5.6,
       "estimatedTimeframe": null,
-      "predictionReason": "+530 netto vid 16,2% äg • +15/tim"
+      "predictionReason": "+530 netto (+5,6% av ägare) • +15/tim"
     },
     {
       "id": 301,
@@ -647,13 +670,15 @@
       "valueSeason": 6.44,
       "momentumScore": -100,
       "momentumDirection": "fall",
-      "momentumProgress": 133,
+      "momentumProgress": 128,
       "predictedAction": "fall_tonight",
       "predictedDelta": -1,
       "predictionConfidence": "high",
       "netTransfersPerHour": -56.4,
+      "estimatedOwners": 16298,
+      "netOwnerDeltaPercent": -12.5,
       "estimatedTimeframe": "Troligen inatt",
-      "predictionReason": "−2 030 netto vid 28,1% äg • -56/tim"
+      "predictionReason": "−2 030 netto (-12,5% av ägare) • -56/tim"
     },
     {
       "id": 302,
@@ -686,15 +711,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 8.48,
-      "momentumScore": 91,
+      "momentumScore": 95,
       "momentumDirection": "rise",
-      "momentumProgress": 91,
-      "predictedAction": "rise_soon",
+      "momentumProgress": 95,
+      "predictedAction": "rise_tonight",
       "predictedDelta": 1,
       "predictionConfidence": "medium",
       "netTransfersPerHour": 45.3,
-      "estimatedTimeframe": "1–2 dagar",
-      "predictionReason": "+1 630 netto vid 24,6% äg • +45/tim"
+      "estimatedOwners": 14268,
+      "netOwnerDeltaPercent": 11.4,
+      "estimatedTimeframe": "Troligen inatt",
+      "predictionReason": "+1 630 netto (+11,4% av ägare) • +45/tim"
     },
     {
       "id": 303,
@@ -727,15 +754,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 10.36,
-      "momentumScore": 56,
+      "momentumScore": 59,
       "momentumDirection": "rise",
-      "momentumProgress": 56,
+      "momentumProgress": 59,
       "predictedAction": "stable",
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": 25,
+      "estimatedOwners": 12412,
+      "netOwnerDeltaPercent": 7.3,
       "estimatedTimeframe": null,
-      "predictionReason": "+900 netto vid 21,4% äg • +25/tim"
+      "predictionReason": "+900 netto (+7,3% av ägare) • +25/tim"
     },
     {
       "id": 401,
@@ -775,8 +804,10 @@
       "predictedDelta": 1,
       "predictionConfidence": "high",
       "netTransfersPerHour": 59.2,
+      "estimatedOwners": 11890,
+      "netOwnerDeltaPercent": 17.9,
       "estimatedTimeframe": "Troligen inatt",
-      "predictionReason": "+2 130 netto vid 20,5% äg • +59/tim"
+      "predictionReason": "+2 130 netto (+17,9% av ägare) • +59/tim"
     },
     {
       "id": 402,
@@ -816,8 +847,10 @@
       "predictedDelta": -1,
       "predictionConfidence": "high",
       "netTransfersPerHour": -63.6,
+      "estimatedOwners": 15486,
+      "netOwnerDeltaPercent": -14.8,
       "estimatedTimeframe": "Troligen inatt",
-      "predictionReason": "−2 290 netto vid 26,7% äg • Tveksam • -64/tim"
+      "predictionReason": "−2 290 netto (-14,8% av ägare) • Tveksam • -64/tim"
     },
     {
       "id": 403,
@@ -857,8 +890,10 @@
       "predictedDelta": 1,
       "predictionConfidence": "high",
       "netTransfersPerHour": 47.2,
+      "estimatedOwners": 8642,
+      "netOwnerDeltaPercent": 19.7,
       "estimatedTimeframe": "Troligen inatt",
-      "predictionReason": "+1 700 netto vid 14,9% äg • +47/tim"
+      "predictionReason": "+1 700 netto (+19,7% av ägare) • +47/tim"
     },
     {
       "id": 501,
@@ -891,15 +926,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 7.86,
-      "momentumScore": 87,
+      "momentumScore": 96,
       "momentumDirection": "rise",
-      "momentumProgress": 87,
-      "predictedAction": "rise_soon",
+      "momentumProgress": 96,
+      "predictedAction": "rise_tonight",
       "predictedDelta": 1,
       "predictionConfidence": "medium",
       "netTransfersPerHour": 31.1,
-      "estimatedTimeframe": "1–2 dagar",
-      "predictionReason": "+1 120 netto vid 15,4% äg • +31/tim"
+      "estimatedOwners": 8932,
+      "netOwnerDeltaPercent": 12.5,
+      "estimatedTimeframe": "Troligen inatt",
+      "predictionReason": "+1 120 netto (+12,5% av ägare) • +31/tim"
     },
     {
       "id": 502,
@@ -939,8 +976,10 @@
       "predictedDelta": -1,
       "predictionConfidence": "high",
       "netTransfersPerHour": -39.7,
+      "estimatedOwners": 8236,
+      "netOwnerDeltaPercent": -17.4,
       "estimatedTimeframe": "Troligen inatt",
-      "predictionReason": "−1 430 netto vid 14,2% äg • Skadad • -40/tim"
+      "predictionReason": "−1 430 netto (-17,4% av ägare) • Skadad • -40/tim"
     },
     {
       "id": 503,
@@ -973,15 +1012,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 8.93,
-      "momentumScore": 14,
+      "momentumScore": 17,
       "momentumDirection": "stable",
-      "momentumProgress": 14,
+      "momentumProgress": 17,
       "predictedAction": "stable",
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": 3.9,
+      "estimatedOwners": 5046,
+      "netOwnerDeltaPercent": 2.8,
       "estimatedTimeframe": null,
-      "predictionReason": "+140 netto vid 8,7% äg"
+      "predictionReason": "+140 netto (+2,8% av ägare)"
     },
     {
       "id": 601,
@@ -1016,13 +1057,15 @@
       "valueSeason": 7.68,
       "momentumScore": 100,
       "momentumDirection": "rise",
-      "momentumProgress": 134,
+      "momentumProgress": 135,
       "predictedAction": "rise_tonight",
       "predictedDelta": 1,
       "predictionConfidence": "high",
       "netTransfersPerHour": 43.1,
+      "estimatedOwners": 7598,
+      "netOwnerDeltaPercent": 20.4,
       "estimatedTimeframe": "Troligen inatt",
-      "predictionReason": "+1 550 netto vid 13,1% äg • +43/tim"
+      "predictionReason": "+1 550 netto (+20,4% av ägare) • +43/tim"
     },
     {
       "id": 602,
@@ -1055,15 +1098,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 7.82,
-      "momentumScore": 57,
+      "momentumScore": 67,
       "momentumDirection": "rise",
-      "momentumProgress": 57,
-      "predictedAction": "stable",
-      "predictedDelta": 0,
+      "momentumProgress": 67,
+      "predictedAction": "rise_soon",
+      "predictedDelta": 1,
       "predictionConfidence": "low",
       "netTransfersPerHour": 18.9,
-      "estimatedTimeframe": null,
-      "predictionReason": "+680 netto vid 11,4% äg • +19/tim"
+      "estimatedOwners": 6612,
+      "netOwnerDeltaPercent": 10.3,
+      "estimatedTimeframe": "1–2 dagar",
+      "predictionReason": "+680 netto (+10,3% av ägare) • +19/tim"
     },
     {
       "id": 603,
@@ -1096,15 +1141,17 @@
       "chanceOfPlayingNextRound": 0,
       "news": "Avstängd 1 match efter 3 gula kort.",
       "valueSeason": 9.31,
-      "momentumScore": -66,
+      "momentumScore": -74,
       "momentumDirection": "fall",
-      "momentumProgress": 66,
+      "momentumProgress": 74,
       "predictedAction": "fall_soon",
       "predictedDelta": -1,
       "predictionConfidence": "low",
       "netTransfersPerHour": -16.1,
+      "estimatedOwners": 7308,
+      "netOwnerDeltaPercent": -7.9,
       "estimatedTimeframe": "1–2 dagar",
-      "predictionReason": "−580 netto vid 12,6% äg • Avstängd • -16/tim"
+      "predictionReason": "−580 netto (-7,9% av ägare) • Avstängd • -16/tim"
     },
     {
       "id": 701,
@@ -1144,8 +1191,10 @@
       "predictedDelta": 1,
       "predictionConfidence": "high",
       "netTransfersPerHour": 67.8,
+      "estimatedOwners": 13572,
+      "netOwnerDeltaPercent": 18,
       "estimatedTimeframe": "Troligen inatt",
-      "predictionReason": "+2 440 netto vid 23,4% äg • +68/tim"
+      "predictionReason": "+2 440 netto (+18,0% av ägare) • +68/tim"
     },
     {
       "id": 702,
@@ -1178,15 +1227,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 8.73,
-      "momentumScore": 81,
+      "momentumScore": 91,
       "momentumDirection": "rise",
-      "momentumProgress": 81,
+      "momentumProgress": 91,
       "predictedAction": "rise_soon",
       "predictedDelta": 1,
       "predictionConfidence": "medium",
       "netTransfersPerHour": 26.9,
+      "estimatedOwners": 8004,
+      "netOwnerDeltaPercent": 12.1,
       "estimatedTimeframe": "1–2 dagar",
-      "predictionReason": "+970 netto vid 13,8% äg • +27/tim"
+      "predictionReason": "+970 netto (+12,1% av ägare) • +27/tim"
     },
     {
       "id": 703,
@@ -1219,15 +1270,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 11.32,
-      "momentumScore": 62,
+      "momentumScore": 66,
       "momentumDirection": "rise",
-      "momentumProgress": 62,
+      "momentumProgress": 66,
       "predictedAction": "rise_soon",
       "predictedDelta": 1,
       "predictionConfidence": "low",
       "netTransfersPerHour": 29.4,
+      "estimatedOwners": 13282,
+      "netOwnerDeltaPercent": 8,
       "estimatedTimeframe": "1–2 dagar",
-      "predictionReason": "+1 060 netto vid 22,9% äg • +29/tim"
+      "predictionReason": "+1 060 netto (+8,0% av ägare) • +29/tim"
     },
     {
       "id": 801,
@@ -1260,15 +1313,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 8.65,
-      "momentumScore": 92,
+      "momentumScore": 100,
       "momentumDirection": "rise",
-      "momentumProgress": 92,
-      "predictedAction": "rise_soon",
+      "momentumProgress": 100,
+      "predictedAction": "rise_tonight",
       "predictedDelta": 1,
       "predictionConfidence": "medium",
       "netTransfersPerHour": 34.2,
-      "estimatedTimeframe": "1–2 dagar",
-      "predictionReason": "+1 230 netto vid 16,5% äg • +34/tim"
+      "estimatedOwners": 9570,
+      "netOwnerDeltaPercent": 12.9,
+      "estimatedTimeframe": "Troligen inatt",
+      "predictionReason": "+1 230 netto (+12,9% av ägare) • +34/tim"
     },
     {
       "id": 802,
@@ -1308,8 +1363,10 @@
       "predictedDelta": 1,
       "predictionConfidence": "high",
       "netTransfersPerHour": 56.1,
+      "estimatedOwners": 11136,
+      "netOwnerDeltaPercent": 18.1,
       "estimatedTimeframe": "Troligen inatt",
-      "predictionReason": "+2 020 netto vid 19,2% äg • +56/tim"
+      "predictionReason": "+2 020 netto (+18,1% av ägare) • +56/tim"
     },
     {
       "id": 803,
@@ -1342,15 +1399,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 10.19,
-      "momentumScore": 39,
+      "momentumScore": 46,
       "momentumDirection": "rise",
-      "momentumProgress": 39,
+      "momentumProgress": 46,
       "predictedAction": "stable",
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": 11.7,
+      "estimatedOwners": 5684,
+      "netOwnerDeltaPercent": 7.4,
       "estimatedTimeframe": null,
-      "predictionReason": "+420 netto vid 9,8% äg • +12/tim"
+      "predictionReason": "+420 netto (+7,4% av ägare) • +12/tim"
     },
     {
       "id": 901,
@@ -1385,13 +1444,15 @@
       "valueSeason": 6.53,
       "momentumScore": -100,
       "momentumDirection": "fall",
-      "momentumProgress": 126,
+      "momentumProgress": 135,
       "predictedAction": "fall_tonight",
       "predictedDelta": -1,
       "predictionConfidence": "high",
       "netTransfersPerHour": -29.2,
+      "estimatedOwners": 6496,
+      "netOwnerDeltaPercent": -16.2,
       "estimatedTimeframe": "Troligen inatt",
-      "predictionReason": "−1 050 netto vid 11,2% äg • -29/tim"
+      "predictionReason": "−1 050 netto (-16,2% av ägare) • -29/tim"
     },
     {
       "id": 902,
@@ -1424,15 +1485,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 7.87,
-      "momentumScore": 50,
+      "momentumScore": 60,
       "momentumDirection": "rise",
-      "momentumProgress": 50,
-      "predictedAction": "stable",
-      "predictedDelta": 0,
+      "momentumProgress": 60,
+      "predictedAction": "rise_soon",
+      "predictedDelta": 1,
       "predictionConfidence": "low",
       "netTransfersPerHour": 15.8,
-      "estimatedTimeframe": null,
-      "predictionReason": "+570 netto vid 10,6% äg • +16/tim"
+      "estimatedOwners": 6148,
+      "netOwnerDeltaPercent": 9.3,
+      "estimatedTimeframe": "1–2 dagar",
+      "predictionReason": "+570 netto (+9,3% av ägare) • +16/tim"
     },
     {
       "id": 903,
@@ -1465,15 +1528,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 9.63,
-      "momentumScore": 7,
+      "momentumScore": 8,
       "momentumDirection": "stable",
-      "momentumProgress": 7,
+      "momentumProgress": 8,
       "predictedAction": "stable",
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": 2.2,
+      "estimatedOwners": 6902,
+      "netOwnerDeltaPercent": 1.2,
       "estimatedTimeframe": null,
-      "predictionReason": "+80 netto vid 11,9% äg"
+      "predictionReason": "+80 netto (+1,2% av ägare)"
     },
     {
       "id": 1001,
@@ -1508,13 +1573,15 @@
       "valueSeason": 8.55,
       "momentumScore": 100,
       "momentumDirection": "rise",
-      "momentumProgress": 122,
+      "momentumProgress": 131,
       "predictedAction": "rise_tonight",
       "predictedDelta": 1,
       "predictionConfidence": "high",
       "netTransfersPerHour": 48.9,
+      "estimatedOwners": 10672,
+      "netOwnerDeltaPercent": 16.5,
       "estimatedTimeframe": "Troligen inatt",
-      "predictionReason": "+1 760 netto vid 18,4% äg • +49/tim"
+      "predictionReason": "+1 760 netto (+16,5% av ägare) • +49/tim"
     },
     {
       "id": 1002,
@@ -1547,15 +1614,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 8.17,
-      "momentumScore": 37,
+      "momentumScore": 43,
       "momentumDirection": "rise",
-      "momentumProgress": 37,
+      "momentumProgress": 43,
       "predictedAction": "stable",
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": 12.5,
+      "estimatedOwners": 7018,
+      "netOwnerDeltaPercent": 6.4,
       "estimatedTimeframe": null,
-      "predictionReason": "+450 netto vid 12,1% äg • +13/tim"
+      "predictionReason": "+450 netto (+6,4% av ägare) • +13/tim"
     },
     {
       "id": 1003,
@@ -1595,8 +1664,10 @@
       "predictedDelta": -1,
       "predictionConfidence": "high",
       "netTransfersPerHour": -28.9,
+      "estimatedOwners": 5452,
+      "netOwnerDeltaPercent": -19.1,
       "estimatedTimeframe": "Troligen inatt",
-      "predictionReason": "−1 040 netto vid 9,4% äg • Tveksam • -29/tim"
+      "predictionReason": "−1 040 netto (-19,1% av ägare) • Tveksam • -29/tim"
     },
     {
       "id": 1101,
@@ -1629,15 +1700,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 7.74,
-      "momentumScore": 56,
+      "momentumScore": 60,
       "momentumDirection": "rise",
-      "momentumProgress": 56,
-      "predictedAction": "stable",
-      "predictedDelta": 0,
+      "momentumProgress": 60,
+      "predictedAction": "rise_soon",
+      "predictedDelta": 1,
       "predictionConfidence": "low",
       "netTransfersPerHour": 21.7,
-      "estimatedTimeframe": null,
-      "predictionReason": "+780 netto vid 17,6% äg • +22/tim"
+      "estimatedOwners": 10208,
+      "netOwnerDeltaPercent": 7.6,
+      "estimatedTimeframe": "1–2 dagar",
+      "predictionReason": "+780 netto (+7,6% av ägare) • +22/tim"
     },
     {
       "id": 1102,
@@ -1670,15 +1743,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 7.71,
-      "momentumScore": -16,
+      "momentumScore": -19,
       "momentumDirection": "stable",
-      "momentumProgress": 16,
+      "momentumProgress": 19,
       "predictedAction": "stable",
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": -3.6,
+      "estimatedOwners": 5162,
+      "netOwnerDeltaPercent": -2.5,
       "estimatedTimeframe": null,
-      "predictionReason": "−130 netto vid 8,9% äg"
+      "predictionReason": "−130 netto (-2,5% av ägare)"
     },
     {
       "id": 1103,
@@ -1713,13 +1788,15 @@
       "valueSeason": 7.08,
       "momentumScore": -100,
       "momentumDirection": "fall",
-      "momentumProgress": 129,
+      "momentumProgress": 135,
       "predictedAction": "fall_tonight",
       "predictedDelta": -1,
       "predictionConfidence": "high",
       "netTransfersPerHour": -22.9,
+      "estimatedOwners": 3712,
+      "netOwnerDeltaPercent": -22.2,
       "estimatedTimeframe": "Troligen inatt",
-      "predictionReason": "−825 netto vid 6,4% äg • -23/tim"
+      "predictionReason": "−825 netto (-22,2% av ägare) • -23/tim"
     },
     {
       "id": 1201,
@@ -1752,15 +1829,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 8.48,
-      "momentumScore": 86,
+      "momentumScore": 94,
       "momentumDirection": "rise",
-      "momentumProgress": 86,
+      "momentumProgress": 94,
       "predictedAction": "rise_soon",
       "predictedDelta": 1,
       "predictionConfidence": "medium",
       "netTransfersPerHour": 32.5,
+      "estimatedOwners": 9744,
+      "netOwnerDeltaPercent": 12,
       "estimatedTimeframe": "1–2 dagar",
-      "predictionReason": "+1 170 netto vid 16,8% äg • +33/tim"
+      "predictionReason": "+1 170 netto (+12,0% av ägare) • +33/tim"
     },
     {
       "id": 1202,
@@ -1793,15 +1872,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 8.03,
-      "momentumScore": 10,
+      "momentumScore": 13,
       "momentumDirection": "stable",
-      "momentumProgress": 10,
+      "momentumProgress": 13,
       "predictedAction": "stable",
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": 2.2,
+      "estimatedOwners": 3364,
+      "netOwnerDeltaPercent": 2.4,
       "estimatedTimeframe": null,
-      "predictionReason": "+80 netto vid 5,8% äg"
+      "predictionReason": "+80 netto (+2,4% av ägare)"
     },
     {
       "id": 1203,
@@ -1834,15 +1915,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 8.94,
-      "momentumScore": -21,
+      "momentumScore": -30,
       "momentumDirection": "stable",
-      "momentumProgress": 21,
+      "momentumProgress": 30,
       "predictedAction": "stable",
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": -3.6,
+      "estimatedOwners": 2494,
+      "netOwnerDeltaPercent": -5.2,
       "estimatedTimeframe": null,
-      "predictionReason": "−130 netto vid 4,3% äg"
+      "predictionReason": "−130 netto (-5,2% av ägare)"
     },
     {
       "id": 1301,
@@ -1875,15 +1958,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 7.58,
-      "momentumScore": 2,
+      "momentumScore": 3,
       "momentumDirection": "stable",
-      "momentumProgress": 2,
+      "momentumProgress": 3,
       "predictedAction": "stable",
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": 0.6,
+      "estimatedOwners": 4176,
+      "netOwnerDeltaPercent": 0.5,
       "estimatedTimeframe": null,
-      "predictionReason": "+20 netto vid 7,2% äg"
+      "predictionReason": "+20 netto (+0,5% av ägare)"
     },
     {
       "id": 1302,
@@ -1918,13 +2003,15 @@
       "valueSeason": 7.14,
       "momentumScore": -100,
       "momentumDirection": "fall",
-      "momentumProgress": 125,
+      "momentumProgress": 135,
       "predictedAction": "fall_tonight",
       "predictedDelta": -1,
       "predictionConfidence": "high",
       "netTransfersPerHour": -21.7,
+      "estimatedOwners": 3538,
+      "netOwnerDeltaPercent": -22,
       "estimatedTimeframe": "Troligen inatt",
-      "predictionReason": "−780 netto vid 6,1% äg • -22/tim"
+      "predictionReason": "−780 netto (-22,0% av ägare) • -22/tim"
     },
     {
       "id": 1303,
@@ -1957,15 +2044,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 10.65,
-      "momentumScore": 31,
-      "momentumDirection": "stable",
-      "momentumProgress": 31,
+      "momentumScore": 39,
+      "momentumDirection": "rise",
+      "momentumProgress": 39,
       "predictedAction": "stable",
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": 8.6,
+      "estimatedOwners": 4814,
+      "netOwnerDeltaPercent": 6.4,
       "estimatedTimeframe": null,
-      "predictionReason": "+310 netto vid 8,3% äg • +9/tim"
+      "predictionReason": "+310 netto (+6,4% av ägare) • +9/tim"
     },
     {
       "id": 1401,
@@ -2005,8 +2094,10 @@
       "predictedDelta": 1,
       "predictionConfidence": "high",
       "netTransfersPerHour": 31.4,
+      "estimatedOwners": 4292,
+      "netOwnerDeltaPercent": 26.3,
       "estimatedTimeframe": "Troligen inatt",
-      "predictionReason": "+1 130 netto vid 7,4% äg • +31/tim"
+      "predictionReason": "+1 130 netto (+26,3% av ägare) • +31/tim"
     },
     {
       "id": 1402,
@@ -2039,15 +2130,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 9.31,
-      "momentumScore": 73,
+      "momentumScore": 95,
       "momentumDirection": "rise",
-      "momentumProgress": 73,
-      "predictedAction": "rise_soon",
+      "momentumProgress": 95,
+      "predictedAction": "rise_tonight",
       "predictedDelta": 1,
-      "predictionConfidence": "low",
+      "predictionConfidence": "medium",
       "netTransfersPerHour": 17.5,
-      "estimatedTimeframe": "1–2 dagar",
-      "predictionReason": "+630 netto vid 6,2% äg • +18/tim"
+      "estimatedOwners": 3596,
+      "netOwnerDeltaPercent": 17.5,
+      "estimatedTimeframe": "Troligen inatt",
+      "predictionReason": "+630 netto (+17,5% av ägare) • +18/tim"
     },
     {
       "id": 1403,
@@ -2080,15 +2173,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 10.44,
-      "momentumScore": 15,
+      "momentumScore": 19,
       "momentumDirection": "stable",
-      "momentumProgress": 15,
+      "momentumProgress": 19,
       "predictedAction": "stable",
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": 4.4,
+      "estimatedOwners": 5278,
+      "netOwnerDeltaPercent": 3,
       "estimatedTimeframe": null,
-      "predictionReason": "+160 netto vid 9,1% äg"
+      "predictionReason": "+160 netto (+3,0% av ägare)"
     },
     {
       "id": 1501,
@@ -2121,15 +2216,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 8.73,
-      "momentumScore": 78,
+      "momentumScore": 99,
       "momentumDirection": "rise",
-      "momentumProgress": 78,
-      "predictedAction": "rise_soon",
+      "momentumProgress": 99,
+      "predictedAction": "rise_tonight",
       "predictedDelta": 1,
-      "predictionConfidence": "low",
+      "predictionConfidence": "medium",
       "netTransfersPerHour": 19.4,
-      "estimatedTimeframe": "1–2 dagar",
-      "predictionReason": "+700 netto vid 6,8% äg • +19/tim"
+      "estimatedOwners": 3944,
+      "netOwnerDeltaPercent": 17.7,
+      "estimatedTimeframe": "Troligen inatt",
+      "predictionReason": "+700 netto (+17,7% av ägare) • +19/tim"
     },
     {
       "id": 1502,
@@ -2162,15 +2259,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 8.55,
-      "momentumScore": -9,
+      "momentumScore": -13,
       "momentumDirection": "stable",
-      "momentumProgress": 9,
+      "momentumProgress": 13,
       "predictedAction": "stable",
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": -1.7,
+      "estimatedOwners": 2842,
+      "netOwnerDeltaPercent": -2.1,
       "estimatedTimeframe": null,
-      "predictionReason": "−60 netto vid 4,9% äg"
+      "predictionReason": "−60 netto (-2,1% av ägare)"
     },
     {
       "id": 1503,
@@ -2203,15 +2302,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 9.09,
-      "momentumScore": -93,
+      "momentumScore": -100,
       "momentumDirection": "fall",
-      "momentumProgress": 93,
-      "predictedAction": "fall_soon",
+      "momentumProgress": 107,
+      "predictedAction": "fall_tonight",
       "predictedDelta": -1,
       "predictionConfidence": "medium",
       "netTransfersPerHour": -20.8,
-      "estimatedTimeframe": "1–2 dagar",
-      "predictionReason": "−750 netto vid 10,4% äg • -21/tim"
+      "estimatedOwners": 6032,
+      "netOwnerDeltaPercent": -12.4,
+      "estimatedTimeframe": "Troligen inatt",
+      "predictionReason": "−750 netto (-12,4% av ägare) • -21/tim"
     },
     {
       "id": 1601,
@@ -2251,8 +2352,10 @@
       "predictedDelta": -1,
       "predictionConfidence": "high",
       "netTransfersPerHour": -35,
+      "estimatedOwners": 6670,
+      "netOwnerDeltaPercent": -18.9,
       "estimatedTimeframe": "Troligen inatt",
-      "predictionReason": "−1 260 netto vid 11,5% äg • -35/tim"
+      "predictionReason": "−1 260 netto (-18,9% av ägare) • -35/tim"
     },
     {
       "id": 1602,
@@ -2285,15 +2388,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 7.91,
-      "momentumScore": 8,
+      "momentumScore": 10,
       "momentumDirection": "stable",
-      "momentumProgress": 8,
+      "momentumProgress": 10,
       "predictedAction": "stable",
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": 2.2,
+      "estimatedOwners": 4582,
+      "netOwnerDeltaPercent": 1.7,
       "estimatedTimeframe": null,
-      "predictionReason": "+80 netto vid 7,9% äg"
+      "predictionReason": "+80 netto (+1,7% av ägare)"
     },
     {
       "id": 1603,
@@ -2326,15 +2431,17 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 9.17,
-      "momentumScore": -8,
+      "momentumScore": -10,
       "momentumDirection": "stable",
-      "momentumProgress": 8,
+      "momentumProgress": 10,
       "predictedAction": "stable",
       "predictedDelta": 0,
       "predictionConfidence": "low",
       "netTransfersPerHour": -1.4,
+      "estimatedOwners": 3016,
+      "netOwnerDeltaPercent": -1.7,
       "estimatedTimeframe": null,
-      "predictionReason": "−50 netto vid 5,2% äg"
+      "predictionReason": "−50 netto (-1,7% av ägare)"
     }
   ]
 }

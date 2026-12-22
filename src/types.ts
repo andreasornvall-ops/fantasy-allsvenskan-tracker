@@ -15,6 +15,13 @@ export type PredictedPriceAction =
 
 export type PredictionConfidence = 'high' | 'medium' | 'low';
 
+export interface ChipActivityMeta {
+  wildcardCount: number;
+  loanTeamCount: number;
+  chipNoisePercent: number;
+  highChipActivity: boolean;
+}
+
 export interface DataMeta {
   updatedAt: string;
   source: DataSource;
@@ -24,6 +31,8 @@ export interface DataMeta {
   currentEvent: number | null;
   nextEvent: number | null;
   totalPlayers: number;
+  totalManagers?: number;
+  chipActivity?: ChipActivityMeta | null;
 }
 
 export interface GameweekEvent {
@@ -82,6 +91,8 @@ export interface Player {
   predictedDelta?: number;
   predictionConfidence?: PredictionConfidence;
   netTransfersPerHour?: number | null;
+  estimatedOwners?: number;
+  netOwnerDeltaPercent?: number;
   estimatedTimeframe?: string | null;
   predictionReason?: string;
 }
@@ -136,6 +147,7 @@ export interface PriceHistoryData {
 export interface SquadEntry {
   playerId: number;
   role: 'starter' | 'bench';
+  purchaseCost?: number;
 }
 
 export type TabId = 'prices' | 'stats' | 'fixtures' | 'squad' | 'milestones';

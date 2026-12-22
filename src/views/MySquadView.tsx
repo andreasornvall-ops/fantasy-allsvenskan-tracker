@@ -21,6 +21,8 @@ import {
   POSITION_FULL,
   POSITION_SHORT,
   buildUpcomingFixturesByTeam,
+  calculateSellPrice,
+  formatCostChange,
   formatNumber,
   formatPrice,
   getDifficultyBadgeClass,
@@ -47,6 +49,7 @@ interface Props {
   onMoveWatchlistToSquad: (id: number) => void;
   onSeedSampleSquad: (players: Player[]) => void;
   onSyncFromManager: (picks: ManagerData['picks']) => void;
+  onUpdatePurchaseCost: (playerId: number, purchaseCost: number) => void;
   onClearAll: () => void;
 }
 
@@ -68,6 +71,7 @@ export function MySquadView({
   onMoveWatchlistToSquad,
   onSeedSampleSquad,
   onSyncFromManager,
+  onUpdatePurchaseCost,
   onClearAll,
 }: Props) {
   const [subTab, setSubTab] = useState<SubTab>('squad');
@@ -150,6 +154,13 @@ export function MySquadView({
   }, [allTrackedPlayers]);
 
   const totalValue = squadPlayers.reduce((sum, s) => sum + s.player.nowCost, 0);
+  const totalSellValue = squadPlayers.reduce((sum, s) => {
+    const buy = s.entry.purchaseCost ?? s.player.nowCost;
+    return sum + calculateSellPrice(buy, s.player.nowCost).sellCost;
+  }, 0);
+  const hasCustomBuyPrices = squadPlayers.some(
+    (s) => s.entry.purchaseCost !== undefined && s.entry.purchaseCost !== s.player.nowCost,
+  );
   const avgForm =
     starters.length > 0
       ? starters.reduce((sum, s) => sum + s.player.form, 0) / starters.length
@@ -170,10 +181,13 @@ export function MySquadView({
   const renderPlayerCard = (
     p: Player,
     mode: 'starter' | 'bench' | 'watchlist',
+    squadEntry?: SquadEntry,
   ) => {
     const team = teamById.get(p.teamId);
     const next3 = (fixturesByTeam.get(p.teamId) ?? []).slice(0, 3);
     const pickMeta = pickMetaByPlayerId.get(p.id);
+    const purchaseCost = squadEntry?.purchaseCost ?? p.nowCost;
+    const sellInfo = mode !== 'watchlist' ? calculateSellPrice(purchaseCost, p.nowCost) : null;
 
     return (
       <div
@@ -269,6 +283,56 @@ export function MySquadView({
           <p className="text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-lg px-2 py-1">
             {p.news}
           </p>
+        )}
+
+        {/* 50% Resale Clause (Vidareförsäljningsklausul) for squad players */}
+        {sellInfo && (
+          <div className="flex items-center justify-between gap-2 flex-wrap rounded-lg border border-slate-800/90 bg-slate-950/60 px-2 py-1.5 text-[11px]">
+            <div className="flex items-center gap-1.5">
+              <span className="text-slate-400">Köpt:</span>
+              <button
+                type="button"
+                onClick={() => onUpdatePurchaseCost(p.id, purchaseCost - 1)}
+                aria-label={`Minska inköpspris för ${p.webName}`}
+                className="h-5 w-5 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold leading-none"
+              >
+                −
+              </button>
+              <span className="font-semibold text-slate-200 tabular-nums">
+                {formatPrice(purchaseCost)}
+              </span>
+              <button
+                type="button"
+                onClick={() => onUpdatePurchaseCost(p.id, purchaseCost + 1)}
+                aria-label={`Öka inköpspris för ${p.webName}`}
+                className="h-5 w-5 rounded bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold leading-none"
+              >
+                +
+              </button>
+            </div>
+
+            <div className="flex items-center gap-1.5 tabular-nums">
+              <span className="text-slate-400">Sälj (50%):</span>
+              <span className="font-bold text-white">{formatPrice(sellInfo.sellCost)}</span>
+              {sellInfo.profit !== 0 && (
+                <span
+                  className={`font-bold ${
+                    sellInfo.profit > 0 ? 'text-emerald-400' : 'text-rose-400'
+                  }`}
+                >
+                  ({formatCostChange(sellInfo.profit)})
+                </span>
+              )}
+              {sellInfo.protectedFromDrop && (
+                <span
+                  title="Priset har ökat med ett ojämnt antal 0,1 Mkr – en sänkning på -0,1 påverkar inte ditt säljpris!"
+                  className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300"
+                >
+                  Skyddad -0,1
+                </span>
+              )}
+            </div>
+          </div>
         )}
 
         {/* Next 3 fixtures */}
@@ -584,7 +648,11 @@ export function MySquadView({
               <p className="mt-1 text-xl font-bold text-emerald-400 tabular-nums">
                 {formatPrice(totalValue)}
               </p>
-              <p className="text-[11px] text-slate-400">Sammanlagt nuvärde</p>
+              <p className="text-[11px] text-slate-400">
+                {hasCustomBuyPrices
+                  ? `Säljpris (50%): ${formatPrice(totalSellValue)}`
+                  : 'Sammanlagt nuvärde'}
+              </p>
             </div>
 
             <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-3.5">
@@ -635,7 +703,9 @@ export function MySquadView({
                           {POSITION_FULL[pos]} ({group.length})
                         </div>
                         <div className="grid gap-2.5 sm:grid-cols-2">
-                          {group.map(({ player }) => renderPlayerCard(player, 'starter'))}
+                          {group.map(({ entry, player }) =>
+                            renderPlayerCard(player, 'starter', entry),
+                          )}
                         </div>
                       </div>
                     );
@@ -655,7 +725,7 @@ export function MySquadView({
                   </p>
                 ) : (
                   <div className="grid gap-2.5 sm:grid-cols-2">
-                    {bench.map(({ player }) => renderPlayerCard(player, 'bench'))}
+                    {bench.map(({ entry, player }) => renderPlayerCard(player, 'bench', entry))}
                   </div>
                 )}
               </div>

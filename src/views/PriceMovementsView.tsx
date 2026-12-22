@@ -12,7 +12,7 @@ import {
   TrendingUp,
   Zap,
 } from 'lucide-react';
-import type { Player, PredictionConfidence, PriceHistoryEntry, Team } from '../types';
+import type { DataMeta, Player, PredictionConfidence, PriceHistoryEntry, Team } from '../types';
 import {
   POSITION_BADGE_CLASS,
   POSITION_SHORT,
@@ -29,6 +29,7 @@ interface Props {
   players: Player[];
   teams: Team[];
   priceHistory: PriceHistoryEntry[];
+  meta?: DataMeta | null;
   squadIds: Set<number>;
   watchlistIds: Set<number>;
   trackedIds: Set<number>;
@@ -48,6 +49,7 @@ export function PriceMovementsView({
   players,
   teams,
   priceHistory,
+  meta,
   squadIds,
   watchlistIds,
   trackedIds,
@@ -330,31 +332,56 @@ export function PriceMovementsView({
         </div>
       </div>
 
-      {/* Expandable Methodology Note */}
+      {/* Expandable Methodology & Fantasy Allsvenskan Rules Note */}
       {showMethodInfo && (
-        <div className="rounded-2xl border border-slate-700/80 bg-slate-900/90 p-4 text-xs text-slate-300 space-y-1.5">
-          <h4 className="font-bold text-white">Så beräknas prisprognosen</h4>
+        <div className="rounded-2xl border border-slate-700/80 bg-slate-900/90 p-4 text-xs text-slate-300 space-y-2">
+          <h4 className="font-bold text-white">
+            Så fungerar prisändringar &amp; vår prognos i Fantasy Allsvenskan
+          </h4>
           <p>
-            Prognosen uppskattar hur nära varje spelare är nästa <strong>±0,1 Mkr</strong>-ändring
-            utifrån:
+            Priserna uppdateras <strong>en gång per dygn (oftast nattetid)</strong>. Mätaren (
+            <strong>Framsteg</strong>) uppskattar hur nära spelaren är nästa ±0,1 Mkr utifrån:
           </p>
           <ul className="list-disc pl-5 space-y-1 text-slate-400">
             <li>
-              <strong>Nettoövergångar i relation till ägarskap %:</strong> Populära spelare kräver
-              fler köp för att stiga, medan säljtryck får priset att falla snabbare per ägarprocent.
+              <strong>Ägarrelativ modell (40% vs 2%):</strong> Det krävs betydligt fler
+              nettoövergångar för att flytta en spelare som ägs av 40% än en som ägs av 2%, eftersom
+              förändringen räknas relativt nuvarande antal ägare
+              {meta?.totalManagers ? ` (baserat på ${formatNumber(meta.totalManagers)} managers)` : ''}.
             </li>
             <li>
-              <strong>6-timmarstakt (övergångar/timme):</strong> Jämförs automatiskt mellan varje
-              GitHub Actions-körning för att fånga snabba spikar.
+              <strong>6-timmarstakt &amp; skadeflaggor:</strong> Röd-/gulflaggade spelare säljs ofta
+              snabbt och triggar prissänkningar fortare.
             </li>
             <li>
-              <strong>Skade- &amp; avstängningsflaggor:</strong> Skadade/avstängda spelare faller
-              oftare snabbare och har högre tröskel för uppgång.
+              <strong>Frikort &amp; Lånelaget:</strong> Byten gjorda med Frikort (Wildcard) eller
+              Lånelaget påverkar normalt inte priserna på samma sätt – under omgångar med många
+              aktiva chips dämpas säkerheten automatiskt.
+            </li>
+            <li>
+              <strong>Vidareförsäljningsklausul (50%-regeln):</strong> Du behåller 50% av vinsten
+              (avrundat nedåt till närmaste 0,1 Mkr) – en spelare måste alltså stiga med{' '}
+              <strong>+0,2 Mkr</strong> för att ditt säljpris ska öka med <strong>+0,1 Mkr</strong>.
+              Du kan spåra ditt exakta säljpris under <em>Min Trupp</em>!
             </li>
           </ul>
           <p className="text-[11px] text-slate-500">
-            Den vita markeringen på mätaren visar <strong>100%-gränsen</strong>. Eftersom Fantasy
-            Allsvenskans exakta algoritm är hemlig är detta en kvalificerad uppskattning.
+            Den vita linjen på framstegsmätaren markerar <strong>100%-gränsen</strong>. Eftersom den
+            exakta algoritmen är hemlig är prognosen en kvalificerad uppskattning.
+          </p>
+        </div>
+      )}
+
+      {/* High Frikort / Lånelaget Chip Noise Warning */}
+      {meta?.chipActivity?.highChipActivity && hasActiveTransfers && (
+        <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200 flex items-start gap-2.5">
+          <Info className="h-4 w-4 shrink-0 text-amber-400 mt-0.5" />
+          <p>
+            <strong className="text-amber-300">Chip-varning (Frikort &amp; Lånelaget):</strong>{' '}
+            {formatNumber(meta.chipActivity.chipNoisePercent, 1)}% av alla managers (
+            {formatNumber(meta.chipActivity.wildcardCount)} Frikort +{' '}
+            {formatNumber(meta.chipActivity.loanTeamCount)} Lånelaget) spelar byteschips denna
+            omgång. Chip-byten påverkar normalt inte priserna, så prognosen är något mer osäker.
           </p>
         </div>
       )}

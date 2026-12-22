@@ -225,15 +225,35 @@ export function useUserLists(seasonId: string) {
     [persistSquad, persistWatchlist],
   );
 
+  const updatePurchaseCost = useCallback(
+    (playerId: number, purchaseCost: number) => {
+      const clamped = Math.max(35, Math.min(150, Math.round(purchaseCost)));
+      setSquad((prev) => {
+        const next: SquadEntry[] = prev.map((e) =>
+          e.playerId === playerId ? { ...e, purchaseCost: clamped } : e,
+        );
+        persistSquad(next);
+        return next;
+      });
+    },
+    [persistSquad],
+  );
+
   const syncSquadFromPicks = useCallback(
     (picks: ManagerPick[]) => {
       if (!picks || picks.length === 0) return;
-      const nextSquad: SquadEntry[] = picks.map((p) => ({
-        playerId: p.playerId,
-        role: p.role,
-      }));
-      setSquad(nextSquad);
-      persistSquad(nextSquad);
+      setSquad((prev) => {
+        const prevCostById = new Map(
+          prev.filter((e) => e.purchaseCost !== undefined).map((e) => [e.playerId, e.purchaseCost]),
+        );
+        const nextSquad: SquadEntry[] = picks.map((p) => ({
+          playerId: p.playerId,
+          role: p.role,
+          ...(prevCostById.has(p.playerId) ? { purchaseCost: prevCostById.get(p.playerId) } : {}),
+        }));
+        persistSquad(nextSquad);
+        return nextSquad;
+      });
     },
     [persistSquad],
   );
@@ -259,6 +279,7 @@ export function useUserLists(seasonId: string) {
     moveWatchlistToSquad,
     seedSampleSquad,
     syncSquadFromPicks,
+    updatePurchaseCost,
     clearSquadAndWatchlist,
   };
 }
