@@ -19,6 +19,7 @@ import {
   formatNumber,
   formatPrice,
 } from '../utils/format';
+import { SeasonReviewCard } from '../components/SeasonReviewCard';
 
 const NOTES_KEY = 'fa_tracker_milestone_notes_v1';
 
@@ -198,6 +199,11 @@ export function MilestonesView({ milestones, availableSeasonIds, onOpenSeason }:
       <div className="border-t border-[#1b325c] bg-slate-950/60 p-4 space-y-5">
         {s.detailLevel === 'full' ? (
           <>
+            {/* Season Summary: What went well & what went worse (when season is finished) */}
+            {s.finished && s.seasonSummary && (
+              <SeasonReviewCard season={s} summary={s.seasonSummary} />
+            )}
+
             {/* Season Highlights Grid */}
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
               <div className="rounded-xl border border-[#1b325c] bg-slate-900/80 p-3">

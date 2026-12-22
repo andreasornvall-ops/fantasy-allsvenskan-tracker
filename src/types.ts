@@ -351,6 +351,139 @@ export interface MilestoneRankPoint {
   points: number;
 }
 
+export interface SeasonSummaryRankSwing {
+  event: number;
+  fromRank: number;
+  toRank: number;
+  delta: number;
+}
+
+export interface SeasonSummaryStreak {
+  count: number;
+  fromEvent: number;
+  toEvent: number;
+}
+
+export interface SeasonSummaryContributor {
+  playerId: number;
+  webName: string;
+  teamShort: string;
+  position: PositionId;
+  points: number;
+  rawPoints: number;
+  starts: number;
+  captainStarts: number;
+}
+
+export interface SeasonSummaryChipResult {
+  name: string;
+  event: number;
+  points: number;
+  eventRank: number | null;
+  rankDelta: number | null;
+}
+
+export interface SeasonSummaryPositionRow {
+  position: PositionId;
+  points: number;
+  starts: number;
+  sharePercent: number;
+}
+
+export interface SeasonReviewSummary {
+  eventsAnalyzed: number;
+  arrows: {
+    green: number;
+    red: number;
+    biggestClimb: SeasonSummaryRankSwing | null;
+    biggestDrop: SeasonSummaryRankSwing | null;
+    bestGreenStreak: SeasonSummaryStreak | null;
+    worstRedStreak: SeasonSummaryStreak | null;
+  };
+  halves: {
+    firstHalfEvents: number;
+    firstHalfPoints: number;
+    firstHalfAvg: number;
+    secondHalfEvents: number;
+    secondHalfPoints: number;
+    secondHalfAvg: number;
+  };
+  captaincy: {
+    totalPoints: number;
+    sharePercent: number;
+    avgPoints: number;
+    hitsCount: number;
+    blanksCount: number;
+    bestCaptain: {
+      playerId: number;
+      webName: string;
+      teamShort: string;
+      position: PositionId;
+      event: number;
+      points: number;
+      multiplier: number;
+    } | null;
+    worstCaptain: {
+      playerId: number;
+      webName: string;
+      teamShort: string;
+      position: PositionId;
+      event: number;
+      points: number;
+      multiplier: number;
+    } | null;
+    missedPoints: number;
+    biggestMiss: {
+      event: number;
+      chosenName: string;
+      chosenPts: number;
+      bestName: string;
+      bestPts: number;
+      diff: number;
+    } | null;
+  } | null;
+  bench: {
+    totalPoints: number;
+    avgPoints: number;
+    over10Rounds: number;
+    worstRound: {
+      event: number;
+      points: number;
+      topPlayerName: string | null;
+      topPlayerTeam: string | null;
+      topPlayerPoints: number | null;
+    } | null;
+    autoSubsCount: number;
+    autoSubsPoints: number;
+  };
+  transfers: {
+    total: number;
+    totalHits: number;
+    hitRoundsCount: number;
+    zeroTransferRounds: number;
+    worstHitRound: {
+      event: number;
+      transfers: number;
+      cost: number;
+      points: number;
+    } | null;
+  };
+  chips: SeasonSummaryChipResult[];
+  topContributors: SeasonSummaryContributor[];
+  mostSelectedPlayer: SeasonSummaryContributor | null;
+  singleGwHero: {
+    playerId: number;
+    webName: string;
+    teamShort: string;
+    position: PositionId;
+    event: number;
+    points: number;
+    rawPoints: number;
+    isCaptain: boolean;
+  } | null;
+  positionBreakdown: SeasonSummaryPositionRow[];
+}
+
 export interface SeasonMilestone {
   season: string;
   detailLevel: 'full' | 'summary';
@@ -378,6 +511,7 @@ export interface SeasonMilestone {
   topLeagues: MilestoneTopLeague[];
   finalSquad: MilestoneSquadPlayer[];
   rankCurve: MilestoneRankPoint[];
+  seasonSummary?: SeasonReviewSummary | null;
   hasSeasonArchive: boolean;
   updatedAt: string;
 }

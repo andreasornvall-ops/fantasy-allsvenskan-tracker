@@ -1131,7 +1131,393 @@ async function fetchManagerBundle(managerId, currentEvent, updatedAt) {
   };
 }
 
-function buildMilestoneFromSeason(seasonId, latestData, managerData, updatedAt) {
+function buildSeasonSummary(latestData, managerData, managerEventsData) {
+  const history = Array.isArray(managerData.history)
+    ? [...managerData.history].sort((a, b) => a.event - b.event)
+    : [];
+  if (history.length === 0) return null;
+
+  const playerById = new Map((latestData.players || []).map((p) => [p.id, p]));
+  const teamById = new Map((latestData.teams || []).map((t) => [t.id, t]));
+  const historyByEvent = new Map(history.map((h) => [h.event, h]));
+
+  const playerMeta = (playerId) => {
+    const pl = playerById.get(playerId);
+    const tm = pl ? teamById.get(pl.teamId) : null;
+    return {
+      playerId,
+      webName: pl?.webName || `#${playerId}`,
+      teamShort: tm?.shortName || 'LAG',
+      position: pl?.position || 3,
+    };
+  };
+
+  // 1. Arrows, rank swings, streaks & halves
+  let greenArrows = 0;
+  let redArrows = 0;
+  let biggestClimb = null;
+  let biggestDrop = null;
+  let curGreen = 0;
+  let curGreenStart = 0;
+  let bestGreenStreak = null;
+  let curRed = 0;
+  let curRedStart = 0;
+  let worstRedStreak = null;
+
+  for (let i = 1; i < history.length; i++) {
+    const prev = history[i - 1];
+    const cur = history[i];
+    if (prev.overallRank && cur.overallRank) {
+      const delta = prev.overallRank - cur.overallRank; // positive = climbed up
+      if (delta > 0) {
+        greenArrows++;
+        if (curGreen === 0) curGreenStart = cur.event;
+        curGreen++;
+        curRed = 0;
+        if (!bestGreenStreak || curGreen > bestGreenStreak.count) {
+          bestGreenStreak = { count: curGreen, fromEvent: curGreenStart, toEvent: cur.event };
+        }
+        if (!biggestClimb || delta > biggestClimb.delta) {
+          biggestClimb = {
+            event: cur.event,
+            fromRank: prev.overallRank,
+            toRank: cur.overallRank,
+            delta,
+          };
+        }
+      } else if (delta < 0) {
+        redArrows++;
+        if (curRed === 0) curRedStart = cur.event;
+        curRed++;
+        curGreen = 0;
+        if (!worstRedStreak || curRed > worstRedStreak.count) {
+          worstRedStreak = { count: curRed, fromEvent: curRedStart, toEvent: cur.event };
+        }
+        const drop = Math.abs(delta);
+        if (!biggestDrop || drop > biggestDrop.delta) {
+          biggestDrop = {
+            event: cur.event,
+            fromRank: prev.overallRank,
+            toRank: cur.overallRank,
+            delta: drop,
+          };
+        }
+      } else {
+        curGreen = 0;
+        curRed = 0;
+      }
+    }
+  }
+
+  const splitIdx = Math.ceil(history.length / 2);
+  const firstHalf = history.slice(0, splitIdx);
+  const secondHalf = history.slice(splitIdx);
+  const firstHalfPoints = firstHalf.reduce((s, h) => s + h.points, 0);
+  const secondHalfPoints = secondHalf.reduce((s, h) => s + h.points, 0);
+  const firstHalfAvg =
+    firstHalf.length > 0 ? Number((firstHalfPoints / firstHalf.length).toFixed(1)) : 0;
+  const secondHalfAvg =
+    secondHalf.length > 0 ? Number((secondHalfPoints / secondHalf.length).toFixed(1)) : 0;
+
+  // 2. Transfers & Hits
+  const totalTransfers = history.reduce((s, h) => s + h.eventTransfers, 0);
+  const totalHits = history.reduce((s, h) => s + h.eventTransfersCost, 0);
+  const hitRoundsCount = history.filter((h) => h.eventTransfersCost > 0).length;
+  const zeroTransferRounds = history.filter((h) => h.eventTransfers === 0).length;
+  const worstHitRow = history
+    .filter((h) => h.eventTransfersCost > 0)
+    .reduce((worst, cur) => (!worst || cur.eventTransfersCost > worst.eventTransfersCost ? cur : worst), null);
+
+  // 3. Bench summary from history
+  const totalBenchPoints = history.reduce((s, h) => s + h.pointsOnBench, 0);
+  const avgBenchPoints = Number((totalBenchPoints / history.length).toFixed(1));
+  const benchOver10Rounds = history.filter((h) => h.pointsOnBench >= 10).length;
+  const worstBenchRow = history.reduce(
+    (worst, cur) => (!worst || cur.pointsOnBench > worst.pointsOnBench ? cur : worst),
+    null,
+  );
+
+  // 4. Chip performance
+  const chipResults = (managerData.chips || []).map((c) => {
+    const h = historyByEvent.get(c.event);
+    const prevH = historyByEvent.get(c.event - 1);
+    const rankDelta =
+      h?.overallRank && prevH?.overallRank ? prevH.overallRank - h.overallRank : null;
+    return {
+      name: c.name,
+      event: c.event,
+      points: h?.points ?? 0,
+      eventRank: h?.eventRank ?? null,
+      rankDelta,
+    };
+  });
+
+  // 5. Deep per-gameweek pick stats (captaincy, MVPs, position points, auto-subs)
+  const eventSnapshots = managerEventsData?.events
+    ? Object.values(managerEventsData.events).sort((a, b) => a.event - b.event)
+    : [];
+
+  let totalCaptainPoints = 0;
+  let captainRoundsCount = 0;
+  let captainHitsCount = 0; // >= 12 applied pts
+  let captainBlanksCount = 0; // <= 4 applied pts
+  let bestCaptain = null;
+  let worstCaptain = null;
+  let missedCaptainPoints = 0;
+  let biggestCaptainMiss = null;
+  let singleGwHero = null;
+  let autoSubsCount = 0;
+  let autoSubsPoints = 0;
+  let worstBenchHero = null;
+
+  const contribByPlayer = new Map();
+  const pointsByPosition = {
+    1: { position: 1, points: 0, starts: 0 },
+    2: { position: 2, points: 0, starts: 0 },
+    3: { position: 3, points: 0, starts: 0 },
+    4: { position: 4, points: 0, starts: 0 },
+  };
+
+  for (const snap of eventSnapshots) {
+    const picks = Array.isArray(snap.picks) ? snap.picks : [];
+    const starters = picks.filter((p) => p.role === 'starter' && p.multiplier > 0);
+    const bench = picks.filter((p) => p.role === 'bench');
+
+    // Auto-subs tracking
+    const subs = Array.isArray(snap.automaticSubs) ? snap.automaticSubs : [];
+    autoSubsCount += subs.length;
+    for (const sub of subs) {
+      const subPick = starters.find((p) => p.playerId === sub.elementIn);
+      if (subPick?.eventStats) {
+        autoSubsPoints += subPick.eventStats.appliedPoints;
+      }
+    }
+
+    // Worst bench round top bench player
+    if (worstBenchRow && snap.event === worstBenchRow.event && bench.length > 0) {
+      const topBench = bench.reduce((best, cur) => {
+        const pts = cur.eventStats?.totalPoints ?? 0;
+        const bestPts = best?.eventStats?.totalPoints ?? -999;
+        return pts > bestPts ? cur : best;
+      }, null);
+      if (topBench) {
+        const meta = playerMeta(topBench.playerId);
+        worstBenchHero = {
+          webName: meta.webName,
+          teamShort: meta.teamShort,
+          points: topBench.eventStats?.totalPoints ?? 0,
+        };
+      }
+    }
+
+    // Per-starter accumulation
+    let roundCapApplied = 0;
+    let chosenCap = null;
+    let bestStarter = null;
+
+    for (const p of starters) {
+      const rawPts = p.eventStats?.totalPoints ?? 0;
+      const appPts = p.eventStats?.appliedPoints ?? rawPts * p.multiplier;
+      const meta = playerMeta(p.playerId);
+
+      // Position totals
+      const posBucket = pointsByPosition[meta.position];
+      if (posBucket) {
+        posBucket.points += appPts;
+        posBucket.starts += 1;
+      }
+
+      // Player contributions
+      const cur = contribByPlayer.get(p.playerId) || {
+        ...meta,
+        points: 0,
+        rawPoints: 0,
+        starts: 0,
+        captainStarts: 0,
+      };
+      cur.points += appPts;
+      cur.rawPoints += rawPts;
+      cur.starts += 1;
+      if (p.multiplier > 1) cur.captainStarts += 1;
+      contribByPlayer.set(p.playerId, cur);
+
+      // Single-GW hero
+      if (!singleGwHero || appPts > singleGwHero.points) {
+        singleGwHero = {
+          ...meta,
+          event: snap.event,
+          points: appPts,
+          rawPoints: rawPts,
+          isCaptain: p.multiplier > 1,
+        };
+      }
+
+      // Captain tracking
+      if (p.multiplier > 1) {
+        roundCapApplied += appPts;
+        if (!chosenCap || p.isCaptain || p.multiplier > chosenCap.multiplier) {
+          chosenCap = p;
+        }
+      }
+
+      if (!bestStarter || rawPts > (bestStarter.eventStats?.totalPoints ?? -999)) {
+        bestStarter = p;
+      }
+    }
+
+    if (chosenCap) {
+      captainRoundsCount++;
+      totalCaptainPoints += roundCapApplied;
+      const chosenApp = chosenCap.eventStats?.appliedPoints ?? 0;
+      const chosenRaw = chosenCap.eventStats?.totalPoints ?? 0;
+      const chosenMeta = playerMeta(chosenCap.playerId);
+
+      if (roundCapApplied >= 12) captainHitsCount++;
+      if (roundCapApplied <= 4) captainBlanksCount++;
+
+      if (!bestCaptain || chosenApp > bestCaptain.points) {
+        bestCaptain = {
+          ...chosenMeta,
+          event: snap.event,
+          points: chosenApp,
+          multiplier: chosenCap.multiplier,
+        };
+      }
+      if (!worstCaptain || chosenApp < worstCaptain.points) {
+        worstCaptain = {
+          ...chosenMeta,
+          event: snap.event,
+          points: chosenApp,
+          multiplier: chosenCap.multiplier,
+        };
+      }
+
+      if (bestStarter && bestStarter.playerId !== chosenCap.playerId) {
+        const bestRaw = bestStarter.eventStats?.totalPoints ?? 0;
+        const diff = Math.max(0, bestRaw - chosenRaw);
+        missedCaptainPoints += diff;
+        if (diff > 0 && (!biggestCaptainMiss || diff > biggestCaptainMiss.diff)) {
+          const bestMeta = playerMeta(bestStarter.playerId);
+          biggestCaptainMiss = {
+            event: snap.event,
+            chosenName: chosenMeta.webName,
+            chosenPts: chosenRaw,
+            bestName: bestMeta.webName,
+            bestPts: bestRaw,
+            diff,
+          };
+        }
+      }
+    }
+  }
+
+  const contributors = Array.from(contribByPlayer.values());
+  const topContributors = [...contributors]
+    .sort((a, b) => b.points - a.points || b.starts - a.starts)
+    .slice(0, 5);
+  const mostSelectedPlayer =
+    contributors.length > 0
+      ? [...contributors].sort((a, b) => b.starts - a.starts || b.points - a.points)[0]
+      : null;
+
+  const totalStarterPosPoints = Object.values(pointsByPosition).reduce((s, x) => s + x.points, 0);
+  const positionBreakdown = [1, 2, 3, 4].map((pos) => {
+    const b = pointsByPosition[pos];
+    return {
+      position: pos,
+      points: b.points,
+      starts: b.starts,
+      sharePercent:
+        totalStarterPosPoints > 0
+          ? Number(((b.points / totalStarterPosPoints) * 100).toFixed(1))
+          : 0,
+    };
+  });
+
+  const captainSharePercent =
+    managerData.overallPoints > 0 && captainRoundsCount > 0
+      ? Number(((totalCaptainPoints / managerData.overallPoints) * 100).toFixed(1))
+      : 0;
+  const avgCaptainPoints =
+    captainRoundsCount > 0 ? Number((totalCaptainPoints / captainRoundsCount).toFixed(1)) : 0;
+
+  return {
+    eventsAnalyzed: eventSnapshots.length,
+    arrows: {
+      green: greenArrows,
+      red: redArrows,
+      biggestClimb,
+      biggestDrop,
+      bestGreenStreak,
+      worstRedStreak,
+    },
+    halves: {
+      firstHalfEvents: firstHalf.length,
+      firstHalfPoints,
+      firstHalfAvg,
+      secondHalfEvents: secondHalf.length,
+      secondHalfPoints,
+      secondHalfAvg,
+    },
+    captaincy:
+      captainRoundsCount > 0
+        ? {
+            totalPoints: totalCaptainPoints,
+            sharePercent: captainSharePercent,
+            avgPoints: avgCaptainPoints,
+            hitsCount: captainHitsCount,
+            blanksCount: captainBlanksCount,
+            bestCaptain,
+            worstCaptain,
+            missedPoints: missedCaptainPoints,
+            biggestMiss: biggestCaptainMiss,
+          }
+        : null,
+    bench: {
+      totalPoints: totalBenchPoints,
+      avgPoints: avgBenchPoints,
+      over10Rounds: benchOver10Rounds,
+      worstRound: worstBenchRow
+        ? {
+            event: worstBenchRow.event,
+            points: worstBenchRow.pointsOnBench,
+            topPlayerName: worstBenchHero?.webName ?? null,
+            topPlayerTeam: worstBenchHero?.teamShort ?? null,
+            topPlayerPoints: worstBenchHero?.points ?? null,
+          }
+        : null,
+      autoSubsCount,
+      autoSubsPoints,
+    },
+    transfers: {
+      total: totalTransfers,
+      totalHits,
+      hitRoundsCount,
+      zeroTransferRounds,
+      worstHitRound: worstHitRow
+        ? {
+            event: worstHitRow.event,
+            transfers: worstHitRow.eventTransfers,
+            cost: worstHitRow.eventTransfersCost,
+            points: worstHitRow.points,
+          }
+        : null,
+    },
+    chips: chipResults,
+    topContributors,
+    mostSelectedPlayer,
+    singleGwHero,
+    positionBreakdown: totalStarterPosPoints > 0 ? positionBreakdown : [],
+  };
+}
+
+function buildMilestoneFromSeason(
+  seasonId,
+  latestData,
+  managerData,
+  managerEventsData,
+  updatedAt,
+) {
   const history = managerData.history || [];
   const validRanks = history.filter((h) => h.overallRank !== null && h.overallRank > 0);
   const bestRankRow =
@@ -1197,6 +1583,8 @@ function buildMilestoneFromSeason(seasonId, latestData, managerData, updatedAt) 
     latestData.events.length > 0 &&
     latestData.events.every((e) => e.finished);
 
+  const seasonSummary = buildSeasonSummary(latestData, managerData, managerEventsData);
+
   return {
     season: seasonId,
     detailLevel: 'full',
@@ -1230,12 +1618,19 @@ function buildMilestoneFromSeason(seasonId, latestData, managerData, updatedAt) 
         rank: h.overallRank,
         points: h.points,
       })),
+    seasonSummary,
     hasSeasonArchive: true,
     updatedAt,
   };
 }
 
-async function updateMilestonesArchive(seasonId, latestData, managerData, updatedAt) {
+async function updateMilestonesArchive(
+  seasonId,
+  latestData,
+  managerData,
+  managerEventsData,
+  updatedAt,
+) {
   if (!managerData) return;
 
   const existing = await readJsonSafe(MILESTONES_PATH);
@@ -1286,7 +1681,13 @@ async function updateMilestonesArchive(seasonId, latestData, managerData, update
   }
 
   // Upsert rich full snapshot for the current live season
-  const fullEntry = buildMilestoneFromSeason(seasonId, latestData, managerData, updatedAt);
+  const fullEntry = buildMilestoneFromSeason(
+    seasonId,
+    latestData,
+    managerData,
+    managerEventsData,
+    updatedAt,
+  );
   bySeason.set(seasonId, fullEntry);
 
   const sortedSeasons = Array.from(bySeason.values()).sort((a, b) =>
@@ -1627,7 +2028,13 @@ async function main() {
     await writeFile(PRICE_STATE_PATH, JSON.stringify(nextPriceState), 'utf8');
     if (managerData) {
       await writeFile(MANAGER_PATH, JSON.stringify(managerData), 'utf8');
-      await updateMilestonesArchive(seasonId, transformedLatest, managerData, updatedAt);
+      await updateMilestonesArchive(
+        seasonId,
+        transformedLatest,
+        managerData,
+        managerEventsData,
+        updatedAt,
+      );
     }
     if (managerEventsData) {
       await writeFile(MANAGER_EVENTS_PATH, JSON.stringify(managerEventsData), 'utf8');

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fa-tracker-v4';
+const CACHE_NAME = 'fa-tracker-v5';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icons/icon.svg'];
 
 self.addEventListener('install', (event) => {
