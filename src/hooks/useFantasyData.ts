@@ -1,7 +1,18 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { FixturesData, LatestData, PriceHistoryData } from '../types';
+import type {
+  FixturesData,
+  LatestData,
+  PriceHistoryData,
+  SeasonOption,
+  SeasonsIndex,
+} from '../types';
+
+const SELECTED_SEASON_KEY = 'fa_tracker_selected_season_v1';
 
 interface FantasyDataState {
+  seasons: SeasonOption[];
+  selectedSeasonId: string;
+  onSelectSeason: (seasonId: string) => void;
   latest: LatestData | null;
   fixtures: FixturesData | null;
   priceHistory: PriceHistoryData | null;
@@ -20,7 +31,17 @@ async function fetchJsonOrNull<T>(url: string): Promise<T | null> {
   }
 }
 
+function readSavedSeason(): string | null {
+  try {
+    return localStorage.getItem(SELECTED_SEASON_KEY);
+  } catch {
+    return null;
+  }
+}
+
 export function useFantasyData(): FantasyDataState {
+  const [seasons, setSeasons] = useState<SeasonOption[]>([]);
+  const [selectedSeasonId, setSelectedSeasonId] = useState<string>('');
   const [latest, setLatest] = useState<LatestData | null>(null);
   const [fixtures, setFixtures] = useState<FixturesData | null>(null);
   const [priceHistory, setPriceHistory] = useState<PriceHistoryData | null>(null);
@@ -30,18 +51,76 @@ export function useFantasyData(): FantasyDataState {
 
   const reload = useCallback(() => setNonce((n) => n + 1), []);
 
+  const onSelectSeason = useCallback((seasonId: string) => {
+    setSelectedSeasonId(seasonId);
+    try {
+      localStorage.setItem(SELECTED_SEASON_KEY, seasonId);
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
+  // 1. Load available seasons index
   useEffect(() => {
+    let active = true;
+    const base = import.meta.env.BASE_URL;
+
+    (async () => {
+      const index = await fetchJsonOrNull<SeasonsIndex>(`${base}data/seasons.json`);
+      if (!active) return;
+
+      if (index && Array.isArray(index.seasons) && index.seasons.length > 0) {
+        setSeasons(index.seasons);
+        const saved = readSavedSeason();
+        const validSaved = saved && index.seasons.some((s) => s.id === saved) ? saved : null;
+        setSelectedSeasonId((prev) => {
+          if (prev && index.seasons.some((s) => s.id === prev)) return prev;
+          return validSaved || index.defaultSeason || index.seasons[0].id;
+        });
+      } else {
+        // Legacy fallback when seasons.json doesn't exist yet
+        const fallbackOption: SeasonOption = {
+          id: 'default',
+          label: 'Aktuell säsong',
+          source: 'live',
+          status: 'ok',
+          updatedAt: new Date().toISOString(),
+          currentEvent: null,
+          nextEvent: null,
+          totalPlayers: 0,
+          latestPath: 'data/latest.json',
+          fixturesPath: 'data/fixtures.json',
+          priceHistoryPath: 'data/price-history.json',
+        };
+        setSeasons([fallbackOption]);
+        setSelectedSeasonId('default');
+      }
+    })();
+
+    return () => {
+      active = false;
+    };
+  }, [nonce]);
+
+  // 2. Load data for the selected season
+  useEffect(() => {
+    if (!selectedSeasonId) return;
     let active = true;
     setLoading(true);
     setError(null);
 
-    const base = `${import.meta.env.BASE_URL}data/`;
+    const base = import.meta.env.BASE_URL;
+    const seasonOpt = seasons.find((s) => s.id === selectedSeasonId);
+
+    const latestUrl = `${base}${seasonOpt?.latestPath ?? 'data/latest.json'}`;
+    const fixturesUrl = `${base}${seasonOpt?.fixturesPath ?? 'data/fixtures.json'}`;
+    const historyUrl = `${base}${seasonOpt?.priceHistoryPath ?? 'data/price-history.json'}`;
 
     (async () => {
       const [latestRes, fixturesRes, historyRes] = await Promise.all([
-        fetchJsonOrNull<LatestData>(`${base}latest.json`),
-        fetchJsonOrNull<FixturesData>(`${base}fixtures.json`),
-        fetchJsonOrNull<PriceHistoryData>(`${base}price-history.json`),
+        fetchJsonOrNull<LatestData>(latestUrl),
+        fetchJsonOrNull<FixturesData>(fixturesUrl),
+        fetchJsonOrNull<PriceHistoryData>(historyUrl),
       ]);
 
       if (!active) return;
@@ -66,12 +145,12 @@ export function useFantasyData(): FantasyDataState {
         return;
       }
 
-      // Ultimate fallback to bundled mock-fallback.json
+      // Fallback to root latest.json or bundled mock-fallback.json
       const fallback = await fetchJsonOrNull<{
         latest: LatestData;
         fixtures: FixturesData;
         priceHistory: PriceHistoryData;
-      }>(`${base}mock-fallback.json`);
+      }>(`${base}data/mock-fallback.json`);
 
       if (!active) return;
 
@@ -80,7 +159,7 @@ export function useFantasyData(): FantasyDataState {
         setFixtures(fallback.fixtures);
         setPriceHistory(fallback.priceHistory);
       } else {
-        setError('Kunde inte läsa in spelardata. Kontrollera att datapipelinen har körts.');
+        setError('Kunde inte läsa in spelardata för vald säsong.');
       }
       setLoading(false);
     })();
@@ -88,7 +167,17 @@ export function useFantasyData(): FantasyDataState {
     return () => {
       active = false;
     };
-  }, [nonce]);
+  }, [selectedSeasonId, seasons, nonce]);
 
-  return { latest, fixtures, priceHistory, loading, error, reload };
+  return {
+    seasons,
+    selectedSeasonId,
+    onSelectSeason,
+    latest,
+    fixtures,
+    priceHistory,
+    loading,
+    error,
+    reload,
+  };
 }

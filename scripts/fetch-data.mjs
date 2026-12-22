@@ -6,11 +6,13 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const DATA_DIR = path.join(ROOT_DIR, 'public', 'data');
+const SEASONS_DIR = path.join(DATA_DIR, 'seasons');
 
 const LATEST_PATH = path.join(DATA_DIR, 'latest.json');
 const FIXTURES_PATH = path.join(DATA_DIR, 'fixtures.json');
 const PRICE_HISTORY_PATH = path.join(DATA_DIR, 'price-history.json');
 const MOCK_FALLBACK_PATH = path.join(DATA_DIR, 'mock-fallback.json');
+const SEASONS_INDEX_PATH = path.join(DATA_DIR, 'seasons.json');
 
 const API_BASE = 'https://fantasy.allsvenskan.se/api';
 const BOOTSTRAP_URL = `${API_BASE}/bootstrap-static/`;
@@ -24,9 +26,15 @@ const REQUEST_HEADERS = {
   'Accept-Language': 'sv-SE,sv;q=0.9,en;q=0.8',
 };
 
-/**
- * Fetch JSON with timeout and strict content validation.
- */
+function getRequestedSeasonOverride() {
+  const argIdx = process.argv.indexOf('--season');
+  if (argIdx !== -1 && process.argv[argIdx + 1]) {
+    return process.argv[argIdx + 1].trim();
+  }
+  const envVal = (process.env.TARGET_SEASON || '').trim();
+  return envVal || null;
+}
+
 async function fetchJson(url) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
@@ -47,7 +55,6 @@ async function fetchJson(url) {
       throw new Error(`Tomt svar från ${url}`);
     }
 
-    // Detect HTML challenge / maintenance pages even if 200 OK
     if (text.trimStart().startsWith('<') && !contentType.includes('application/json')) {
       throw new Error(`API returnerade HTML istället för JSON (${url})`);
     }
@@ -73,10 +80,6 @@ function toNum(value, fallback = 0) {
   return Number.isFinite(n) ? n : fallback;
 }
 
-/**
- * Compute price momentum indicator from net transfers in current event
- * relative to selected_by_percent.
- */
 function calculateMomentum(transfersInEvent, transfersOutEvent, selectedByPercent) {
   const net = transfersInEvent - transfersOutEvent;
   if (net === 0) {
@@ -88,7 +91,6 @@ function calculateMomentum(transfersInEvent, transfersOutEvent, selectedByPercen
   }
 
   const ownership = Math.max(selectedByPercent, 1.0);
-  // Higher ownership demands larger transfer swings; falls trigger slightly faster per % owned.
   const thresholdWeight =
     net > 0 ? 250 + ownership * 35 : 220 + ownership * 28;
 
@@ -116,7 +118,7 @@ function inferSeason(events) {
   return String(new Date().getUTCFullYear());
 }
 
-function transformBootstrap(bootstrap, updatedAt) {
+function transformBootstrap(bootstrap, updatedAt, seasonOverride) {
   const rawEvents = Array.isArray(bootstrap?.events) ? bootstrap.events : [];
   const rawTeams = Array.isArray(bootstrap?.teams) ? bootstrap.teams : [];
   const rawElements = Array.isArray(bootstrap?.elements) ? bootstrap.elements : [];
@@ -206,7 +208,7 @@ function transformBootstrap(bootstrap, updatedAt) {
     };
   });
 
-  const season = inferSeason(rawEvents);
+  const season = seasonOverride || inferSeason(rawEvents);
 
   return {
     meta: {
@@ -226,13 +228,11 @@ function transformBootstrap(bootstrap, updatedAt) {
 }
 
 function computeDerivedDifficulties(fixtures, teams) {
-  // Check if API already provides varied difficulties (not all identical)
   const uniqueDiffs = new Set(
     fixtures.flatMap((f) => [f.teamHDifficulty, f.teamADifficulty]).filter((d) => d >= 1 && d <= 5),
   );
   if (uniqueDiffs.size > 1) return fixtures;
 
-  // Derive team strength 1..5 from finished match results (PPG + GD) or team strength fields
   const stats = new Map(teams.map((t) => [t.id, { pts: 0, played: 0, gd: 0 }]));
   for (const f of fixtures) {
     if (!f.finished || f.teamHScore === null || f.teamAScore === null) continue;
@@ -263,7 +263,6 @@ function computeDerivedDifficulties(fixtures, teams) {
   const n = Math.max(ranked.length, 1);
   ranked.forEach((item, idx) => {
     const pct = idx / n;
-    // Top ~15% => 5, next ~25% => 4, middle ~30% => 3, bottom ~30% => 2
     const tier = pct < 0.15 ? 5 : pct < 0.4 ? 4 : pct < 0.72 ? 3 : 2;
     strengthByTeam.set(item.id, tier);
   });
@@ -361,6 +360,102 @@ function diffPriceChanges(previousLatest, nextLatest, updatedAt) {
   return changes;
 }
 
+async function writeSeasonArchive(seasonId, latestData, fixturesData, historyData) {
+  const dir = path.join(SEASONS_DIR, seasonId);
+  await mkdir(dir, { recursive: true });
+  await writeFile(path.join(dir, 'latest.json'), JSON.stringify(latestData, null, 2) + '\n', 'utf8');
+  await writeFile(path.join(dir, 'fixtures.json'), JSON.stringify(fixturesData, null, 2) + '\n', 'utf8');
+  await writeFile(
+    path.join(dir, 'price-history.json'),
+    JSON.stringify(historyData, null, 2) + '\n',
+    'utf8',
+  );
+}
+
+async function ensureDemoSeasonArchive(updatedAt) {
+  const fallback = await readJsonSafe(MOCK_FALLBACK_PATH);
+  if (!fallback?.latest || !fallback?.fixtures) return null;
+
+  const demoId = 'demo-2027';
+  const demoLatest = {
+    ...fallback.latest,
+    meta: {
+      ...fallback.latest.meta,
+      updatedAt,
+      season: demoId,
+      source: 'mock-fallback',
+      status: 'offseason_fallback',
+      statusMessage:
+        'Förhandsvisning / demo inför 2027 (aktiv omgång 12→13 med prismomentum, prishistorik och kommande 5 matcher).',
+    },
+  };
+  const demoFixtures = {
+    ...fallback.fixtures,
+    updatedAt,
+    source: 'mock-fallback',
+  };
+  const demoHistory = {
+    updatedAt,
+    source: 'mock-fallback',
+    entries: Array.isArray(fallback.priceHistory?.entries) ? fallback.priceHistory.entries : [],
+  };
+
+  await writeSeasonArchive(demoId, demoLatest, demoFixtures, demoHistory);
+
+  return {
+    id: demoId,
+    label: '2027 (Demo / Förhandsvisning)',
+    source: 'mock-fallback',
+    status: 'offseason_fallback',
+    updatedAt,
+    currentEvent: demoLatest.meta.currentEvent,
+    nextEvent: demoLatest.meta.nextEvent,
+    totalPlayers: demoLatest.players.length,
+    latestPath: `data/seasons/${demoId}/latest.json`,
+    fixturesPath: `data/seasons/${demoId}/fixtures.json`,
+    priceHistoryPath: `data/seasons/${demoId}/price-history.json`,
+  };
+}
+
+async function updateSeasonsIndex(activeEntry, updatedAt) {
+  const existing = await readJsonSafe(SEASONS_INDEX_PATH);
+  const map = new Map();
+
+  if (existing && Array.isArray(existing.seasons)) {
+    for (const s of existing.seasons) {
+      if (s?.id) map.set(s.id, s);
+    }
+  }
+
+  // Always keep demo-2027 available for testing active-season momentum/fixtures
+  const demoEntry = await ensureDemoSeasonArchive(updatedAt);
+  if (demoEntry) {
+    map.set(demoEntry.id, demoEntry);
+  }
+
+  if (activeEntry?.id) {
+    map.set(activeEntry.id, activeEntry);
+  }
+
+  // Sort: live seasons newest year first, then demo/mock entries
+  const sorted = Array.from(map.values()).sort((a, b) => {
+    const aLive = a.source === 'live' ? 1 : 0;
+    const bLive = b.source === 'live' ? 1 : 0;
+    if (aLive !== bLive) return bLive - aLive;
+    return b.id.localeCompare(a.id, 'sv', { numeric: true });
+  });
+
+  const defaultSeason = activeEntry?.id || sorted[0]?.id || 'demo-2027';
+
+  const indexPayload = {
+    defaultSeason,
+    updatedAt,
+    seasons: sorted,
+  };
+
+  await writeFile(SEASONS_INDEX_PATH, JSON.stringify(indexPayload, null, 2) + '\n', 'utf8');
+}
+
 async function applyFallback(reason, statusCode, updatedAt) {
   console.warn(`[fetch-data] Faller tillbaka på mockdata (${statusCode}): ${reason}`);
 
@@ -376,6 +471,7 @@ async function applyFallback(reason, statusCode, updatedAt) {
     meta: {
       ...fallback.latest.meta,
       updatedAt,
+      season: 'demo-2027',
       source: 'mock-fallback',
       status: statusCode,
       statusMessage: reason,
@@ -395,23 +491,23 @@ async function applyFallback(reason, statusCode, updatedAt) {
     Array.isArray(existingHistory.entries) &&
     existingHistory.entries.length > 0;
 
+  const historyData = hasRealHistory
+    ? existingHistory
+    : {
+        updatedAt,
+        source: 'mock-fallback',
+        entries: Array.isArray(fallback.priceHistory?.entries)
+          ? fallback.priceHistory.entries
+          : [],
+      };
+
   await writeFile(LATEST_PATH, JSON.stringify(latestData, null, 2) + '\n', 'utf8');
   await writeFile(FIXTURES_PATH, JSON.stringify(fixturesData, null, 2) + '\n', 'utf8');
-
   if (!hasRealHistory) {
-    const historyData = {
-      updatedAt,
-      source: 'mock-fallback',
-      entries: Array.isArray(fallback.priceHistory?.entries)
-        ? fallback.priceHistory.entries
-        : [],
-    };
-    await writeFile(
-      PRICE_HISTORY_PATH,
-      JSON.stringify(historyData, null, 2) + '\n',
-      'utf8',
-    );
+    await writeFile(PRICE_HISTORY_PATH, JSON.stringify(historyData, null, 2) + '\n', 'utf8');
   }
+
+  await updateSeasonsIndex(null, updatedAt);
 
   console.log(
     `[fetch-data] Fallback-data skriven (${latestData.players.length} spelare, ${fixturesData.fixtures.length} matcher).`,
@@ -420,14 +516,14 @@ async function applyFallback(reason, statusCode, updatedAt) {
 
 async function main() {
   await mkdir(DATA_DIR, { recursive: true });
+  await mkdir(SEASONS_DIR, { recursive: true });
   const updatedAt = new Date().toISOString();
-  const previousLatest = await readJsonSafe(LATEST_PATH);
-  const existingHistory = await readJsonSafe(PRICE_HISTORY_PATH);
+  const seasonOverride = getRequestedSeasonOverride();
 
   try {
     console.log(`[fetch-data] Hämtar ${BOOTSTRAP_URL} ...`);
     const bootstrap = await fetchJson(BOOTSTRAP_URL);
-    const transformedLatest = transformBootstrap(bootstrap, updatedAt);
+    const transformedLatest = transformBootstrap(bootstrap, updatedAt, seasonOverride);
 
     if (!transformedLatest) {
       await applyFallback(
@@ -437,6 +533,15 @@ async function main() {
       );
       return;
     }
+
+    const seasonId = transformedLatest.meta.season;
+    const seasonLatestPath = path.join(SEASONS_DIR, seasonId, 'latest.json');
+    const seasonHistoryPath = path.join(SEASONS_DIR, seasonId, 'price-history.json');
+
+    const previousLatest =
+      (await readJsonSafe(seasonLatestPath)) || (await readJsonSafe(LATEST_PATH));
+    const existingHistory =
+      (await readJsonSafe(seasonHistoryPath)) || (await readJsonSafe(PRICE_HISTORY_PATH));
 
     console.log(`[fetch-data] Hämtar ${FIXTURES_URL} ...`);
     let transformedFixtures = {
@@ -464,28 +569,32 @@ async function main() {
       entries: mergedEntries,
     };
 
-    await writeFile(
-      LATEST_PATH,
-      JSON.stringify(transformedLatest, null, 2) + '\n',
-      'utf8',
-    );
-    await writeFile(
-      FIXTURES_PATH,
-      JSON.stringify(transformedFixtures, null, 2) + '\n',
-      'utf8',
-    );
-    await writeFile(
-      PRICE_HISTORY_PATH,
-      JSON.stringify(priceHistory, null, 2) + '\n',
-      'utf8',
-    );
+    // Write root files (backwards-compatible) + archived season files
+    await writeFile(LATEST_PATH, JSON.stringify(transformedLatest, null, 2) + '\n', 'utf8');
+    await writeFile(FIXTURES_PATH, JSON.stringify(transformedFixtures, null, 2) + '\n', 'utf8');
+    await writeFile(PRICE_HISTORY_PATH, JSON.stringify(priceHistory, null, 2) + '\n', 'utf8');
+    await writeSeasonArchive(seasonId, transformedLatest, transformedFixtures, priceHistory);
+
+    const liveEntry = {
+      id: seasonId,
+      label: `Säsong ${seasonId}`,
+      source: 'live',
+      status: 'ok',
+      updatedAt,
+      currentEvent: transformedLatest.meta.currentEvent,
+      nextEvent: transformedLatest.meta.nextEvent,
+      totalPlayers: transformedLatest.players.length,
+      latestPath: `data/seasons/${seasonId}/latest.json`,
+      fixturesPath: `data/seasons/${seasonId}/fixtures.json`,
+      priceHistoryPath: `data/seasons/${seasonId}/price-history.json`,
+    };
+    await updateSeasonsIndex(liveEntry, updatedAt);
 
     console.log(
-      `[fetch-data] Klart! Sparade ${transformedLatest.players.length} spelare, ${transformedFixtures.fixtures.length} matcher, ${newChanges.length} nya prisändringar.`,
+      `[fetch-data] Klart! Säsong ${seasonId}: ${transformedLatest.players.length} spelare, ${transformedFixtures.fixtures.length} matcher, ${newChanges.length} nya prisändringar.`,
     );
   } catch (err) {
-    const message =
-      err instanceof Error ? err.message : String(err);
+    const message = err instanceof Error ? err.message : String(err);
     await applyFallback(
       `Kunde inte nå Fantasy Allsvenskans API (${message}). Lågsäsong eller tillfälligt stopp – visar realistisk exempeldata.`,
       'api_error_fallback',
@@ -496,5 +605,5 @@ async function main() {
 
 main().catch((err) => {
   console.error('[fetch-data] Oväntat fel:', err);
-  process.exitCode = 0; // Never crash CI build on offseason/API failure
+  process.exitCode = 0;
 });

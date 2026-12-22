@@ -135,6 +135,26 @@ export interface CustomMetricsState {
   unmatchedNames: string[];
 }
 
+export interface SeasonOption {
+  id: string;
+  label: string;
+  source: DataSource;
+  status: DataStatus;
+  updatedAt: string;
+  currentEvent: number | null;
+  nextEvent: number | null;
+  totalPlayers: number;
+  latestPath: string;
+  fixturesPath: string;
+  priceHistoryPath: string;
+}
+
+export interface SeasonsIndex {
+  defaultSeason: string;
+  updatedAt: string;
+  seasons: SeasonOption[];
+}
+
 export interface TeamFixtureCell {
   fixtureId: number;
   event: number;

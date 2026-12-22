@@ -5,6 +5,11 @@ on:
     # Kör var 6:e timme (UTC)
     - cron: '15 */6 * * *'
   workflow_dispatch:
+    inputs:
+      season:
+        description: 'Valfri säsongsetikett (lämna tomt för automatisk detektering)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -28,6 +33,8 @@ jobs:
           node-version: '22'
 
       - name: Hämta aktuell data & logga prisrörelser
+        env:
+          TARGET_SEASON: ${{ github.event.inputs.season || '' }}
         run: node scripts/fetch-data.mjs
 
       - name: Committa uppdaterad data vid ändringar

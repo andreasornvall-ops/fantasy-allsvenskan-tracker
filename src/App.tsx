@@ -11,7 +11,17 @@ import { MySquadView } from './views/MySquadView';
 
 export function App() {
   const [activeTab, setActiveTab] = useState<TabId>('prices');
-  const { latest, fixtures, priceHistory, loading, error, reload } = useFantasyData();
+  const {
+    seasons,
+    selectedSeasonId,
+    onSelectSeason,
+    latest,
+    fixtures,
+    priceHistory,
+    loading,
+    error,
+    reload,
+  } = useFantasyData();
   const {
     squad,
     watchlist,
@@ -26,7 +36,7 @@ export function App() {
     moveWatchlistToSquad,
     seedSampleSquad,
     clearSquadAndWatchlist,
-  } = useUserLists();
+  } = useUserLists(selectedSeasonId);
 
   const alertCount = useMemo(() => {
     if (!latest) return 0;
@@ -40,6 +50,9 @@ export function App() {
       activeTab={activeTab}
       onChangeTab={setActiveTab}
       meta={latest?.meta ?? null}
+      seasons={seasons}
+      selectedSeasonId={selectedSeasonId}
+      onSelectSeason={onSelectSeason}
       squadCount={squad.length}
       watchlistCount={watchlist.length}
       alertCount={alertCount}

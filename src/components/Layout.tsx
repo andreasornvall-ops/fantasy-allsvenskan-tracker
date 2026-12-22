@@ -3,18 +3,22 @@ import {
   Activity,
   AlertCircle,
   BarChart3,
+  Calendar,
   CalendarDays,
   RefreshCw,
   Shield,
   TrendingUp,
 } from 'lucide-react';
-import type { DataMeta, TabId } from '../types';
+import type { DataMeta, SeasonOption, TabId } from '../types';
 import { formatDateTime } from '../utils/format';
 
 interface LayoutProps {
   activeTab: TabId;
   onChangeTab: (tab: TabId) => void;
   meta: DataMeta | null;
+  seasons: SeasonOption[];
+  selectedSeasonId: string;
+  onSelectSeason: (seasonId: string) => void;
   squadCount: number;
   watchlistCount: number;
   alertCount: number;
@@ -34,6 +38,9 @@ export function Layout({
   activeTab,
   onChangeTab,
   meta,
+  seasons,
+  selectedSeasonId,
+  onSelectSeason,
   squadCount,
   watchlistCount,
   alertCount,
@@ -58,6 +65,30 @@ export function Layout({
             <p className="text-xs text-emerald-400 font-medium">Tracker &amp; Prisbevakning</p>
           </div>
         </div>
+
+        {/* Season Selector (Desktop Sidebar) */}
+        {seasons.length > 0 && (
+          <div className="px-4 pt-4 pb-1">
+            <label className="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+              Aktuell säsong
+            </label>
+            <div className="relative">
+              <Calendar className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-emerald-400" />
+              <select
+                aria-label="Välj säsong"
+                value={selectedSeasonId}
+                onChange={(e) => onSelectSeason(e.target.value)}
+                className="w-full rounded-xl border border-slate-700/80 bg-slate-900 pl-8 pr-3 py-2 text-xs font-semibold text-white focus:border-emerald-500 focus:outline-none cursor-pointer"
+              >
+                {seasons.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        )}
 
         <nav className="flex-1 space-y-1 px-3 py-4" aria-label="Huvudmeny">
           {NAV_ITEMS.map(({ id, label, Icon }) => {
@@ -163,6 +194,20 @@ export function Layout({
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
+              {seasons.length > 0 && (
+                <select
+                  aria-label="Välj säsong"
+                  value={selectedSeasonId}
+                  onChange={(e) => onSelectSeason(e.target.value)}
+                  className="md:hidden max-w-[130px] rounded-lg border border-slate-700/80 bg-slate-900 px-2 py-1.5 text-xs font-semibold text-slate-100 focus:border-emerald-500 focus:outline-none"
+                >
+                  {seasons.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.id === 'demo-2027' ? '2027 (Demo)' : s.label}
+                    </option>
+                  ))}
+                </select>
+              )}
               {meta?.nextEvent && (
                 <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-900 px-3 py-1 text-xs font-medium text-slate-200">
                   <Activity className="h-3.5 w-3.5 text-emerald-400" />
