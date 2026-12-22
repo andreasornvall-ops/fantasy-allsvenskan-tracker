@@ -174,12 +174,14 @@ export function Layout({
 
           <button
             type="button"
-            onClick={onReload}
-            disabled={loading}
-            className="w-full flex items-center justify-center gap-2 rounded-xl border border-[#244075] bg-[#132952] px-3 py-2 text-xs font-semibold text-slate-100 hover:bg-[#1a366b] disabled:opacity-50 transition-colors"
+            onClick={() => {
+              if (!loading) onReload();
+            }}
+            aria-busy={loading}
+            className="w-full flex items-center justify-center gap-2 rounded-xl border border-[#244075] bg-[#132952] px-3 py-2 text-xs font-semibold text-slate-100 hover:bg-[#1a366b] transition-colors"
           >
-            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
-            <span>Ladda om data</span>
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin text-amber-400' : ''}`} />
+            <span>{loading ? 'Uppdaterar...' : 'Ladda om data'}</span>
           </button>
         </div>
       </aside>
@@ -209,13 +211,13 @@ export function Layout({
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div className="flex items-center gap-2.5 shrink-0">
               {seasons.length > 0 && (
                 <select
                   aria-label="Välj säsong"
                   value={selectedSeasonId}
                   onChange={(e) => onSelectSeason(e.target.value)}
-                  className="md:hidden max-w-[118px] h-9 rounded-lg border border-[#244075] bg-[#0e1f40] px-2 text-xs font-semibold text-white focus:border-amber-400 focus:outline-none"
+                  className="md:hidden max-w-[116px] h-9 rounded-lg border border-[#244075] bg-[#0e1f40] px-2 text-xs font-semibold text-white focus:border-amber-400 focus:outline-none"
                 >
                   {seasons.map((s) => (
                     <option key={s.id} value={s.id} className="bg-[#0a1730]">
@@ -232,12 +234,16 @@ export function Layout({
               )}
               <button
                 type="button"
-                onClick={onReload}
-                disabled={loading}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  if (!loading) onReload();
+                }}
                 aria-label="Ladda om data"
-                className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#244075] bg-[#0e1f40] text-blue-100 hover:text-amber-300 active:scale-95 transition-transform"
+                aria-busy={loading}
+                className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#244075] bg-[#0e1f40] text-blue-100 hover:text-amber-300 active:scale-95 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
               >
-                <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+                <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin text-amber-400' : ''}`} />
               </button>
             </div>
           </div>

@@ -83,7 +83,12 @@ export function useFantasyData(): FantasyDataState {
       }
 
       if (index && Array.isArray(index.seasons) && index.seasons.length > 0) {
-        setSeasons(index.seasons);
+        setSeasons((prev) => {
+          const same =
+            prev.length === index.seasons.length &&
+            prev.every((p, i) => p.id === index.seasons[i].id && p.updatedAt === index.seasons[i].updatedAt);
+          return same ? prev : index.seasons;
+        });
         const saved = readSavedSeason();
         const validSaved = saved && index.seasons.some((s) => s.id === saved) ? saved : null;
         setSelectedSeasonId((prev) => {
