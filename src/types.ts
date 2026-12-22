@@ -6,6 +6,15 @@ export type PositionId = 1 | 2 | 3 | 4;
 
 export type MomentumDirection = 'rise' | 'fall' | 'stable';
 
+export type PredictedPriceAction =
+  | 'rise_tonight'
+  | 'rise_soon'
+  | 'fall_tonight'
+  | 'fall_soon'
+  | 'stable';
+
+export type PredictionConfidence = 'high' | 'medium' | 'low';
+
 export interface DataMeta {
   updatedAt: string;
   source: DataSource;
@@ -69,6 +78,12 @@ export interface Player {
   momentumScore: number;
   momentumDirection: MomentumDirection;
   momentumProgress: number;
+  predictedAction?: PredictedPriceAction;
+  predictedDelta?: number;
+  predictionConfidence?: PredictionConfidence;
+  netTransfersPerHour?: number | null;
+  estimatedTimeframe?: string | null;
+  predictionReason?: string;
 }
 
 export interface LatestData {
@@ -298,4 +313,7 @@ export interface TeamFixtureCell {
   isHome: boolean;
   difficulty: number;
   kickoffTime: string | null;
+  finished: boolean;
+  goalsFor: number | null;
+  goalsAgainst: number | null;
 }

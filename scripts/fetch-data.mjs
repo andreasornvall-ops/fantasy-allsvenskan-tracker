@@ -93,30 +93,113 @@ function toNum(value, fallback = 0) {
   return Number.isFinite(n) ? n : fallback;
 }
 
-function calculateMomentum(transfersInEvent, transfersOutEvent, selectedByPercent) {
+function calculateMomentum(
+  transfersInEvent,
+  transfersOutEvent,
+  selectedByPercent,
+  status = 'a',
+  netTransfersPerHour = null,
+) {
   const net = transfersInEvent - transfersOutEvent;
   if (net === 0) {
     return {
       momentumScore: 0,
       momentumDirection: 'stable',
       momentumProgress: 0,
+      predictedAction: 'stable',
+      predictedDelta: 0,
+      predictionConfidence: 'low',
+      netTransfersPerHour,
+      estimatedTimeframe: null,
+      predictionReason: 'Inga aktiva övergångar denna omgång.',
     };
   }
 
   const ownership = Math.max(selectedByPercent, 1.0);
-  const thresholdWeight =
-    net > 0 ? 250 + ownership * 35 : 220 + ownership * 28;
+  // Ownership-adjusted threshold model:
+  // - Rises require heavier net inflows for high-ownership templates.
+  // - Falls accelerate when a large share of existing owners sell (especially on injury/suspension).
+  let thresholdWeight =
+    net > 0 ? 480 + ownership * 62 : 420 + ownership * 46;
 
-  const rawScore = (net / thresholdWeight) * 50;
-  const momentumScore = Math.max(-100, Math.min(100, Math.round(rawScore)));
-  const momentumProgress = Math.min(125, Math.abs(Math.round(rawScore)));
+  // Injured / suspended / doubtful players face faster sell-offs; red-flagged players rarely rise.
+  if (net < 0 && (status === 'i' || status === 's' || status === 'd')) {
+    thresholdWeight *= 0.88;
+  } else if (net > 0 && (status === 'i' || status === 's')) {
+    thresholdWeight *= 1.25;
+  }
+
+  // Boost progress slightly when 6h velocity confirms accelerating trend
+  let velocityBoost = 1.0;
+  if (typeof netTransfersPerHour === 'number' && Number.isFinite(netTransfersPerHour)) {
+    if (net > 0 && netTransfersPerHour > 20) velocityBoost = 1.12;
+    else if (net < 0 && netTransfersPerHour < -20) velocityBoost = 1.12;
+  }
+
+  const rawProgress = (Math.abs(net) / thresholdWeight) * 100 * velocityBoost;
+  const momentumProgress = Math.min(135, Math.round(rawProgress));
+  const signedProgress = net > 0 ? momentumProgress : -momentumProgress;
+  const momentumScore = Math.max(-100, Math.min(100, signedProgress));
   const momentumDirection =
-    momentumScore >= 35 ? 'rise' : momentumScore <= -35 ? 'fall' : 'stable';
+    momentumProgress >= 35 ? (net > 0 ? 'rise' : 'fall') : 'stable';
+
+  let predictedAction = 'stable';
+  let predictedDelta = 0;
+  let predictionConfidence = 'low';
+  let estimatedTimeframe = null;
+
+  if (net > 0) {
+    if (momentumProgress >= 95) {
+      predictedAction = 'rise_tonight';
+      predictedDelta = 1;
+      predictionConfidence = momentumProgress >= 110 ? 'high' : 'medium';
+      estimatedTimeframe = 'Troligen inatt';
+    } else if (momentumProgress >= 60) {
+      predictedAction = 'rise_soon';
+      predictedDelta = 1;
+      predictionConfidence = momentumProgress >= 80 ? 'medium' : 'low';
+      estimatedTimeframe = '1–2 dagar';
+    }
+  } else {
+    if (momentumProgress >= 95) {
+      predictedAction = 'fall_tonight';
+      predictedDelta = -1;
+      predictionConfidence = momentumProgress >= 110 ? 'high' : 'medium';
+      estimatedTimeframe = 'Troligen inatt';
+    } else if (momentumProgress >= 60) {
+      predictedAction = 'fall_soon';
+      predictedDelta = -1;
+      predictionConfidence = momentumProgress >= 80 ? 'medium' : 'low';
+      estimatedTimeframe = '1–2 dagar';
+    }
+  }
+
+  const sign = net > 0 ? '+' : '';
+  const statusTag =
+    status === 'i'
+      ? ' • Skadad'
+      : status === 's'
+        ? ' • Avstängd'
+        : status === 'd'
+          ? ' • Tveksam'
+          : '';
+  const velTag =
+    typeof netTransfersPerHour === 'number' && Math.abs(netTransfersPerHour) >= 5
+      ? ` • ${netTransfersPerHour > 0 ? '+' : ''}${Math.round(netTransfersPerHour)}/tim`
+      : '';
+
+  const predictionReason = `${sign}${net.toLocaleString('sv-SE')} netto vid ${selectedByPercent.toFixed(1).replace('.', ',')}% äg${statusTag}${velTag}`;
 
   return {
     momentumScore,
     momentumDirection,
     momentumProgress,
+    predictedAction,
+    predictedDelta,
+    predictionConfidence,
+    netTransfersPerHour,
+    estimatedTimeframe,
+    predictionReason,
   };
 }
 
@@ -131,7 +214,7 @@ function inferSeason(events) {
   return String(new Date().getUTCFullYear());
 }
 
-function transformBootstrap(bootstrap, updatedAt, seasonOverride) {
+function transformBootstrap(bootstrap, updatedAt, seasonOverride, previousLatest = null) {
   const rawEvents = Array.isArray(bootstrap?.events) ? bootstrap.events : [];
   const rawTeams = Array.isArray(bootstrap?.teams) ? bootstrap.teams : [];
   const rawElements = Array.isArray(bootstrap?.elements) ? bootstrap.elements : [];
@@ -168,6 +251,22 @@ function transformBootstrap(bootstrap, updatedAt, seasonOverride) {
     strengthOverallAway: toNum(t.strength_overall_away, 1100),
   }));
 
+  const prevPlayersById = new Map();
+  let hoursSincePrev = null;
+  if (
+    previousLatest?.meta?.source === 'live' &&
+    previousLatest?.meta?.updatedAt &&
+    Array.isArray(previousLatest.players)
+  ) {
+    const dtMs = new Date(updatedAt).getTime() - new Date(previousLatest.meta.updatedAt).getTime();
+    if (dtMs > 15 * 60 * 1000 && dtMs < 72 * 60 * 60 * 1000) {
+      hoursSincePrev = dtMs / (60 * 60 * 1000);
+      for (const prev of previousLatest.players) {
+        prevPlayersById.set(prev.id, prev);
+      }
+    }
+  }
+
   const players = rawElements.map((p) => {
     const nowCost = toNum(p.now_cost, 50);
     const totalPoints = toNum(p.total_points, 0);
@@ -177,10 +276,22 @@ function transformBootstrap(bootstrap, updatedAt, seasonOverride) {
     const netTransfersEvent = transfersInEvent - transfersOutEvent;
     const priceMkr = nowCost / 10;
     const valueSeason = priceMkr > 0 ? Number((totalPoints / priceMkr).toFixed(2)) : 0;
+    const status = String(p.status || 'a');
+
+    let netTransfersPerHour = null;
+    const prevP = prevPlayersById.get(toNum(p.id));
+    if (prevP && hoursSincePrev !== null) {
+      netTransfersPerHour = Number(
+        ((netTransfersEvent - toNum(prevP.netTransfersEvent, 0)) / hoursSincePrev).toFixed(1),
+      );
+    }
+
     const momentum = calculateMomentum(
       transfersInEvent,
       transfersOutEvent,
       selectedByPercent,
+      status,
+      netTransfersPerHour,
     );
 
     return {
@@ -210,7 +321,7 @@ function transformBootstrap(bootstrap, updatedAt, seasonOverride) {
       transfersInEvent,
       transfersOutEvent,
       netTransfersEvent,
-      status: String(p.status || 'a'),
+      status,
       chanceOfPlayingNextRound:
         p.chance_of_playing_next_round === null || p.chance_of_playing_next_round === undefined
           ? null
@@ -720,8 +831,22 @@ async function ensureDemoSeasonArchive(updatedAt) {
   if (!fallback?.latest || !fallback?.fixtures) return null;
 
   const demoId = 'demo-2027';
+  const demoPlayers = (fallback.latest.players || []).map((p) => {
+    const net = toNum(p.transfersInEvent, 0) - toNum(p.transfersOutEvent, 0);
+    const estPerHour = net !== 0 ? Number((net / 36).toFixed(1)) : 0;
+    const mom = calculateMomentum(
+      toNum(p.transfersInEvent, 0),
+      toNum(p.transfersOutEvent, 0),
+      toNum(p.selectedByPercent, 0),
+      String(p.status || 'a'),
+      estPerHour,
+    );
+    return { ...p, ...mom };
+  });
+
   const demoLatest = {
     ...fallback.latest,
+    players: demoPlayers,
     meta: {
       ...fallback.latest.meta,
       updatedAt,
@@ -729,7 +854,7 @@ async function ensureDemoSeasonArchive(updatedAt) {
       source: 'mock-fallback',
       status: 'offseason_fallback',
       statusMessage:
-        'Förhandsvisning / demo inför 2027 (aktiv omgång 12→13 med prismomentum, prishistorik och kommande 5 matcher).',
+        'Förhandsvisning / demo inför 2027 (aktiv omgång 12→13 med prisprognoser, prishistorik och kommande 5 matcher).',
     },
   };
   const demoFixtures = {
@@ -866,7 +991,13 @@ async function main() {
   try {
     console.log(`[fetch-data] Hämtar ${BOOTSTRAP_URL} ...`);
     const bootstrap = await fetchJson(BOOTSTRAP_URL);
-    const transformedLatest = transformBootstrap(bootstrap, updatedAt, seasonOverride);
+    const rootPrevLatest = await readJsonSafe(LATEST_PATH);
+    const transformedLatest = transformBootstrap(
+      bootstrap,
+      updatedAt,
+      seasonOverride,
+      rootPrevLatest,
+    );
 
     if (!transformedLatest) {
       await applyFallback(

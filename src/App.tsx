@@ -98,6 +98,8 @@ export function App() {
               squadIds={squadIds}
               watchlistIds={watchlistIds}
               trackedIds={trackedIds}
+              hasDemoSeason={availableSeasonIds.has('demo-2027')}
+              onSwitchToDemo={() => onSelectSeason('demo-2027')}
               onToggleSquad={toggleSquad}
               onToggleWatchlist={toggleWatchlist}
             />

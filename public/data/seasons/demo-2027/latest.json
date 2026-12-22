@@ -1,9 +1,9 @@
 {
   "meta": {
-    "updatedAt": "2026-12-22T16:32:48.971Z",
+    "updatedAt": "2026-12-22T16:39:24.641Z",
     "source": "mock-fallback",
     "status": "offseason_fallback",
-    "statusMessage": "Förhandsvisning / demo inför 2027 (aktiv omgång 12→13 med prismomentum, prishistorik och kommande 5 matcher).",
+    "statusMessage": "Förhandsvisning / demo inför 2027 (aktiv omgång 12→13 med prisprognoser, prishistorik och kommande 5 matcher).",
     "season": "demo-2027",
     "currentEvent": 12,
     "nextEvent": 13,
@@ -317,9 +317,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 7.41,
-      "momentumScore": 89,
+      "momentumScore": 100,
       "momentumDirection": "rise",
-      "momentumProgress": 89
+      "momentumProgress": 111,
+      "predictedAction": "rise_tonight",
+      "predictedDelta": 1,
+      "predictionConfidence": "high",
+      "netTransfersPerHour": 83.6,
+      "estimatedTimeframe": "Troligen inatt",
+      "predictionReason": "+3 010 netto vid 41,2% äg • +84/tim"
     },
     {
       "id": 102,
@@ -352,9 +358,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 8.09,
-      "momentumScore": 94,
+      "momentumScore": 100,
       "momentumDirection": "rise",
-      "momentumProgress": 94
+      "momentumProgress": 116,
+      "predictedAction": "rise_tonight",
+      "predictedDelta": 1,
+      "predictionConfidence": "high",
+      "netTransfersPerHour": 70.8,
+      "estimatedTimeframe": "Troligen inatt",
+      "predictionReason": "+2 550 netto vid 31,8% äg • +71/tim"
     },
     {
       "id": 103,
@@ -387,9 +399,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 9.71,
-      "momentumScore": 46,
+      "momentumScore": 57,
       "momentumDirection": "rise",
-      "momentumProgress": 46
+      "momentumProgress": 57,
+      "predictedAction": "stable",
+      "predictedDelta": 0,
+      "predictionConfidence": "low",
+      "netTransfersPerHour": 32.5,
+      "estimatedTimeframe": null,
+      "predictionReason": "+1 170 netto vid 29,4% äg • +33/tim"
     },
     {
       "id": 104,
@@ -422,9 +440,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 9.49,
-      "momentumScore": 24,
+      "momentumScore": 26,
       "momentumDirection": "stable",
-      "momentumProgress": 24
+      "momentumProgress": 26,
+      "predictedAction": "stable",
+      "predictedDelta": 0,
+      "predictionConfidence": "low",
+      "netTransfersPerHour": 11.9,
+      "estimatedTimeframe": null,
+      "predictionReason": "+430 netto vid 18,6% äg • +12/tim"
     },
     {
       "id": 201,
@@ -457,9 +481,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 8.17,
-      "momentumScore": 97,
+      "momentumScore": 100,
       "momentumDirection": "rise",
-      "momentumProgress": 97
+      "momentumProgress": 121,
+      "predictedAction": "rise_tonight",
+      "predictedDelta": 1,
+      "predictionConfidence": "high",
+      "netTransfersPerHour": 97.2,
+      "estimatedTimeframe": "Troligen inatt",
+      "predictionReason": "+3 500 netto vid 44,5% äg • +97/tim"
     },
     {
       "id": 202,
@@ -492,9 +522,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 7.73,
-      "momentumScore": 72,
+      "momentumScore": 89,
       "momentumDirection": "rise",
-      "momentumProgress": 72
+      "momentumProgress": 89,
+      "predictedAction": "rise_soon",
+      "predictedDelta": 1,
+      "predictionConfidence": "medium",
+      "netTransfersPerHour": 41.1,
+      "estimatedTimeframe": "1–2 dagar",
+      "predictionReason": "+1 480 netto vid 22,3% äg • +41/tim"
     },
     {
       "id": 203,
@@ -527,9 +563,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 9.67,
-      "momentumScore": 37,
+      "momentumScore": 40,
       "momentumDirection": "rise",
-      "momentumProgress": 37
+      "momentumProgress": 40,
+      "predictedAction": "stable",
+      "predictedDelta": 0,
+      "predictionConfidence": "low",
+      "netTransfersPerHour": 19.2,
+      "estimatedTimeframe": null,
+      "predictionReason": "+690 netto vid 19,8% äg • +19/tim"
     },
     {
       "id": 204,
@@ -562,9 +604,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 10,
-      "momentumScore": 32,
-      "momentumDirection": "stable",
-      "momentumProgress": 32
+      "momentumScore": 36,
+      "momentumDirection": "rise",
+      "momentumProgress": 36,
+      "predictedAction": "stable",
+      "predictedDelta": 0,
+      "predictionConfidence": "low",
+      "netTransfersPerHour": 14.7,
+      "estimatedTimeframe": null,
+      "predictionReason": "+530 netto vid 16,2% äg • +15/tim"
     },
     {
       "id": 301,
@@ -599,7 +647,13 @@
       "valueSeason": 6.44,
       "momentumScore": -100,
       "momentumDirection": "fall",
-      "momentumProgress": 101
+      "momentumProgress": 133,
+      "predictedAction": "fall_tonight",
+      "predictedDelta": -1,
+      "predictionConfidence": "high",
+      "netTransfersPerHour": -56.4,
+      "estimatedTimeframe": "Troligen inatt",
+      "predictionReason": "−2 030 netto vid 28,1% äg • -56/tim"
     },
     {
       "id": 302,
@@ -632,9 +686,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 8.48,
-      "momentumScore": 73,
+      "momentumScore": 91,
       "momentumDirection": "rise",
-      "momentumProgress": 73
+      "momentumProgress": 91,
+      "predictedAction": "rise_soon",
+      "predictedDelta": 1,
+      "predictionConfidence": "medium",
+      "netTransfersPerHour": 45.3,
+      "estimatedTimeframe": "1–2 dagar",
+      "predictionReason": "+1 630 netto vid 24,6% äg • +45/tim"
     },
     {
       "id": 303,
@@ -667,9 +727,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 10.36,
-      "momentumScore": 45,
+      "momentumScore": 56,
       "momentumDirection": "rise",
-      "momentumProgress": 45
+      "momentumProgress": 56,
+      "predictedAction": "stable",
+      "predictedDelta": 0,
+      "predictionConfidence": "low",
+      "netTransfersPerHour": 25,
+      "estimatedTimeframe": null,
+      "predictionReason": "+900 netto vid 21,4% äg • +25/tim"
     },
     {
       "id": 401,
@@ -704,7 +770,13 @@
       "valueSeason": 8.26,
       "momentumScore": 100,
       "momentumDirection": "rise",
-      "momentumProgress": 110
+      "momentumProgress": 135,
+      "predictedAction": "rise_tonight",
+      "predictedDelta": 1,
+      "predictionConfidence": "high",
+      "netTransfersPerHour": 59.2,
+      "estimatedTimeframe": "Troligen inatt",
+      "predictionReason": "+2 130 netto vid 20,5% äg • +59/tim"
     },
     {
       "id": 402,
@@ -739,7 +811,13 @@
       "valueSeason": 6.3,
       "momentumScore": -100,
       "momentumDirection": "fall",
-      "momentumProgress": 118
+      "momentumProgress": 135,
+      "predictedAction": "fall_tonight",
+      "predictedDelta": -1,
+      "predictionConfidence": "high",
+      "netTransfersPerHour": -63.6,
+      "estimatedTimeframe": "Troligen inatt",
+      "predictionReason": "−2 290 netto vid 26,7% äg • Tveksam • -64/tim"
     },
     {
       "id": 403,
@@ -774,7 +852,13 @@
       "valueSeason": 10.88,
       "momentumScore": 100,
       "momentumDirection": "rise",
-      "momentumProgress": 110
+      "momentumProgress": 135,
+      "predictedAction": "rise_tonight",
+      "predictedDelta": 1,
+      "predictionConfidence": "high",
+      "netTransfersPerHour": 47.2,
+      "estimatedTimeframe": "Troligen inatt",
+      "predictionReason": "+1 700 netto vid 14,9% äg • +47/tim"
     },
     {
       "id": 501,
@@ -807,9 +891,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 7.86,
-      "momentumScore": 71,
+      "momentumScore": 87,
       "momentumDirection": "rise",
-      "momentumProgress": 71
+      "momentumProgress": 87,
+      "predictedAction": "rise_soon",
+      "predictedDelta": 1,
+      "predictionConfidence": "medium",
+      "netTransfersPerHour": 31.1,
+      "estimatedTimeframe": "1–2 dagar",
+      "predictionReason": "+1 120 netto vid 15,4% äg • +31/tim"
     },
     {
       "id": 502,
@@ -844,7 +934,13 @@
       "valueSeason": 5.66,
       "momentumScore": -100,
       "momentumDirection": "fall",
-      "momentumProgress": 116
+      "momentumProgress": 135,
+      "predictedAction": "fall_tonight",
+      "predictedDelta": -1,
+      "predictionConfidence": "high",
+      "netTransfersPerHour": -39.7,
+      "estimatedTimeframe": "Troligen inatt",
+      "predictionReason": "−1 430 netto vid 14,2% äg • Skadad • -40/tim"
     },
     {
       "id": 503,
@@ -877,9 +973,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 8.93,
-      "momentumScore": 13,
+      "momentumScore": 14,
       "momentumDirection": "stable",
-      "momentumProgress": 13
+      "momentumProgress": 14,
+      "predictedAction": "stable",
+      "predictedDelta": 0,
+      "predictionConfidence": "low",
+      "netTransfersPerHour": 3.9,
+      "estimatedTimeframe": null,
+      "predictionReason": "+140 netto vid 8,7% äg"
     },
     {
       "id": 601,
@@ -914,7 +1016,13 @@
       "valueSeason": 7.68,
       "momentumScore": 100,
       "momentumDirection": "rise",
-      "momentumProgress": 109
+      "momentumProgress": 134,
+      "predictedAction": "rise_tonight",
+      "predictedDelta": 1,
+      "predictionConfidence": "high",
+      "netTransfersPerHour": 43.1,
+      "estimatedTimeframe": "Troligen inatt",
+      "predictionReason": "+1 550 netto vid 13,1% äg • +43/tim"
     },
     {
       "id": 602,
@@ -947,9 +1055,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 7.82,
-      "momentumScore": 52,
+      "momentumScore": 57,
       "momentumDirection": "rise",
-      "momentumProgress": 52
+      "momentumProgress": 57,
+      "predictedAction": "stable",
+      "predictedDelta": 0,
+      "predictionConfidence": "low",
+      "netTransfersPerHour": 18.9,
+      "estimatedTimeframe": null,
+      "predictionReason": "+680 netto vid 11,4% äg • +19/tim"
     },
     {
       "id": 603,
@@ -982,9 +1096,15 @@
       "chanceOfPlayingNextRound": 0,
       "news": "Avstängd 1 match efter 3 gula kort.",
       "valueSeason": 9.31,
-      "momentumScore": -51,
+      "momentumScore": -66,
       "momentumDirection": "fall",
-      "momentumProgress": 51
+      "momentumProgress": 66,
+      "predictedAction": "fall_soon",
+      "predictedDelta": -1,
+      "predictionConfidence": "low",
+      "netTransfersPerHour": -16.1,
+      "estimatedTimeframe": "1–2 dagar",
+      "predictionReason": "−580 netto vid 12,6% äg • Avstängd • -16/tim"
     },
     {
       "id": 701,
@@ -1019,7 +1139,13 @@
       "valueSeason": 10,
       "momentumScore": 100,
       "momentumDirection": "rise",
-      "momentumProgress": 114
+      "momentumProgress": 135,
+      "predictedAction": "rise_tonight",
+      "predictedDelta": 1,
+      "predictionConfidence": "high",
+      "netTransfersPerHour": 67.8,
+      "estimatedTimeframe": "Troligen inatt",
+      "predictionReason": "+2 440 netto vid 23,4% äg • +68/tim"
     },
     {
       "id": 702,
@@ -1052,9 +1178,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 8.73,
-      "momentumScore": 66,
+      "momentumScore": 81,
       "momentumDirection": "rise",
-      "momentumProgress": 66
+      "momentumProgress": 81,
+      "predictedAction": "rise_soon",
+      "predictedDelta": 1,
+      "predictionConfidence": "medium",
+      "netTransfersPerHour": 26.9,
+      "estimatedTimeframe": "1–2 dagar",
+      "predictionReason": "+970 netto vid 13,8% äg • +27/tim"
     },
     {
       "id": 703,
@@ -1087,9 +1219,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 11.32,
-      "momentumScore": 50,
+      "momentumScore": 62,
       "momentumDirection": "rise",
-      "momentumProgress": 50
+      "momentumProgress": 62,
+      "predictedAction": "rise_soon",
+      "predictedDelta": 1,
+      "predictionConfidence": "low",
+      "netTransfersPerHour": 29.4,
+      "estimatedTimeframe": "1–2 dagar",
+      "predictionReason": "+1 060 netto vid 22,9% äg • +29/tim"
     },
     {
       "id": 801,
@@ -1122,9 +1260,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 8.65,
-      "momentumScore": 74,
+      "momentumScore": 92,
       "momentumDirection": "rise",
-      "momentumProgress": 74
+      "momentumProgress": 92,
+      "predictedAction": "rise_soon",
+      "predictedDelta": 1,
+      "predictionConfidence": "medium",
+      "netTransfersPerHour": 34.2,
+      "estimatedTimeframe": "1–2 dagar",
+      "predictionReason": "+1 230 netto vid 16,5% äg • +34/tim"
     },
     {
       "id": 802,
@@ -1159,7 +1303,13 @@
       "valueSeason": 10.14,
       "momentumScore": 100,
       "momentumDirection": "rise",
-      "momentumProgress": 110
+      "momentumProgress": 135,
+      "predictedAction": "rise_tonight",
+      "predictedDelta": 1,
+      "predictionConfidence": "high",
+      "netTransfersPerHour": 56.1,
+      "estimatedTimeframe": "Troligen inatt",
+      "predictionReason": "+2 020 netto vid 19,2% äg • +56/tim"
     },
     {
       "id": 803,
@@ -1192,9 +1342,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 10.19,
-      "momentumScore": 35,
+      "momentumScore": 39,
       "momentumDirection": "rise",
-      "momentumProgress": 35
+      "momentumProgress": 39,
+      "predictedAction": "stable",
+      "predictedDelta": 0,
+      "predictionConfidence": "low",
+      "netTransfersPerHour": 11.7,
+      "estimatedTimeframe": null,
+      "predictionReason": "+420 netto vid 9,8% äg • +12/tim"
     },
     {
       "id": 901,
@@ -1227,9 +1383,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 6.53,
-      "momentumScore": -98,
+      "momentumScore": -100,
       "momentumDirection": "fall",
-      "momentumProgress": 98
+      "momentumProgress": 126,
+      "predictedAction": "fall_tonight",
+      "predictedDelta": -1,
+      "predictionConfidence": "high",
+      "netTransfersPerHour": -29.2,
+      "estimatedTimeframe": "Troligen inatt",
+      "predictionReason": "−1 050 netto vid 11,2% äg • -29/tim"
     },
     {
       "id": 902,
@@ -1262,9 +1424,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 7.87,
-      "momentumScore": 46,
+      "momentumScore": 50,
       "momentumDirection": "rise",
-      "momentumProgress": 46
+      "momentumProgress": 50,
+      "predictedAction": "stable",
+      "predictedDelta": 0,
+      "predictionConfidence": "low",
+      "netTransfersPerHour": 15.8,
+      "estimatedTimeframe": null,
+      "predictionReason": "+570 netto vid 10,6% äg • +16/tim"
     },
     {
       "id": 903,
@@ -1297,9 +1465,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 9.63,
-      "momentumScore": 6,
+      "momentumScore": 7,
       "momentumDirection": "stable",
-      "momentumProgress": 6
+      "momentumProgress": 7,
+      "predictedAction": "stable",
+      "predictedDelta": 0,
+      "predictionConfidence": "low",
+      "netTransfersPerHour": 2.2,
+      "estimatedTimeframe": null,
+      "predictionReason": "+80 netto vid 11,9% äg"
     },
     {
       "id": 1001,
@@ -1332,9 +1506,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 8.55,
-      "momentumScore": 98,
+      "momentumScore": 100,
       "momentumDirection": "rise",
-      "momentumProgress": 98
+      "momentumProgress": 122,
+      "predictedAction": "rise_tonight",
+      "predictedDelta": 1,
+      "predictionConfidence": "high",
+      "netTransfersPerHour": 48.9,
+      "estimatedTimeframe": "Troligen inatt",
+      "predictionReason": "+1 760 netto vid 18,4% äg • +49/tim"
     },
     {
       "id": 1002,
@@ -1367,9 +1547,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 8.17,
-      "momentumScore": 33,
-      "momentumDirection": "stable",
-      "momentumProgress": 33
+      "momentumScore": 37,
+      "momentumDirection": "rise",
+      "momentumProgress": 37,
+      "predictedAction": "stable",
+      "predictedDelta": 0,
+      "predictionConfidence": "low",
+      "netTransfersPerHour": 12.5,
+      "estimatedTimeframe": null,
+      "predictionReason": "+450 netto vid 12,1% äg • +13/tim"
     },
     {
       "id": 1003,
@@ -1404,7 +1590,13 @@
       "valueSeason": 6.06,
       "momentumScore": -100,
       "momentumDirection": "fall",
-      "momentumProgress": 108
+      "momentumProgress": 135,
+      "predictedAction": "fall_tonight",
+      "predictedDelta": -1,
+      "predictionConfidence": "high",
+      "netTransfersPerHour": -28.9,
+      "estimatedTimeframe": "Troligen inatt",
+      "predictionReason": "−1 040 netto vid 9,4% äg • Tveksam • -29/tim"
     },
     {
       "id": 1101,
@@ -1437,9 +1629,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 7.74,
-      "momentumScore": 45,
+      "momentumScore": 56,
       "momentumDirection": "rise",
-      "momentumProgress": 45
+      "momentumProgress": 56,
+      "predictedAction": "stable",
+      "predictedDelta": 0,
+      "predictionConfidence": "low",
+      "netTransfersPerHour": 21.7,
+      "estimatedTimeframe": null,
+      "predictionReason": "+780 netto vid 17,6% äg • +22/tim"
     },
     {
       "id": 1102,
@@ -1472,9 +1670,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 7.71,
-      "momentumScore": -14,
+      "momentumScore": -16,
       "momentumDirection": "stable",
-      "momentumProgress": 14
+      "momentumProgress": 16,
+      "predictedAction": "stable",
+      "predictedDelta": 0,
+      "predictionConfidence": "low",
+      "netTransfersPerHour": -3.6,
+      "estimatedTimeframe": null,
+      "predictionReason": "−130 netto vid 8,9% äg"
     },
     {
       "id": 1103,
@@ -1509,7 +1713,13 @@
       "valueSeason": 7.08,
       "momentumScore": -100,
       "momentumDirection": "fall",
-      "momentumProgress": 103
+      "momentumProgress": 129,
+      "predictedAction": "fall_tonight",
+      "predictedDelta": -1,
+      "predictionConfidence": "high",
+      "netTransfersPerHour": -22.9,
+      "estimatedTimeframe": "Troligen inatt",
+      "predictionReason": "−825 netto vid 6,4% äg • -23/tim"
     },
     {
       "id": 1201,
@@ -1542,9 +1752,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 8.48,
-      "momentumScore": 70,
+      "momentumScore": 86,
       "momentumDirection": "rise",
-      "momentumProgress": 70
+      "momentumProgress": 86,
+      "predictedAction": "rise_soon",
+      "predictedDelta": 1,
+      "predictionConfidence": "medium",
+      "netTransfersPerHour": 32.5,
+      "estimatedTimeframe": "1–2 dagar",
+      "predictionReason": "+1 170 netto vid 16,8% äg • +33/tim"
     },
     {
       "id": 1202,
@@ -1577,9 +1793,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 8.03,
-      "momentumScore": 9,
+      "momentumScore": 10,
       "momentumDirection": "stable",
-      "momentumProgress": 9
+      "momentumProgress": 10,
+      "predictedAction": "stable",
+      "predictedDelta": 0,
+      "predictionConfidence": "low",
+      "netTransfersPerHour": 2.2,
+      "estimatedTimeframe": null,
+      "predictionReason": "+80 netto vid 5,8% äg"
     },
     {
       "id": 1203,
@@ -1612,9 +1834,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 8.94,
-      "momentumScore": -19,
+      "momentumScore": -21,
       "momentumDirection": "stable",
-      "momentumProgress": 19
+      "momentumProgress": 21,
+      "predictedAction": "stable",
+      "predictedDelta": 0,
+      "predictionConfidence": "low",
+      "netTransfersPerHour": -3.6,
+      "estimatedTimeframe": null,
+      "predictionReason": "−130 netto vid 4,3% äg"
     },
     {
       "id": 1301,
@@ -1649,7 +1877,13 @@
       "valueSeason": 7.58,
       "momentumScore": 2,
       "momentumDirection": "stable",
-      "momentumProgress": 2
+      "momentumProgress": 2,
+      "predictedAction": "stable",
+      "predictedDelta": 0,
+      "predictionConfidence": "low",
+      "netTransfersPerHour": 0.6,
+      "estimatedTimeframe": null,
+      "predictionReason": "+20 netto vid 7,2% äg"
     },
     {
       "id": 1302,
@@ -1684,7 +1918,13 @@
       "valueSeason": 7.14,
       "momentumScore": -100,
       "momentumDirection": "fall",
-      "momentumProgress": 100
+      "momentumProgress": 125,
+      "predictedAction": "fall_tonight",
+      "predictedDelta": -1,
+      "predictionConfidence": "high",
+      "netTransfersPerHour": -21.7,
+      "estimatedTimeframe": "Troligen inatt",
+      "predictionReason": "−780 netto vid 6,1% äg • -22/tim"
     },
     {
       "id": 1303,
@@ -1717,9 +1957,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 10.65,
-      "momentumScore": 29,
+      "momentumScore": 31,
       "momentumDirection": "stable",
-      "momentumProgress": 29
+      "momentumProgress": 31,
+      "predictedAction": "stable",
+      "predictedDelta": 0,
+      "predictionConfidence": "low",
+      "netTransfersPerHour": 8.6,
+      "estimatedTimeframe": null,
+      "predictionReason": "+310 netto vid 8,3% äg • +9/tim"
     },
     {
       "id": 1401,
@@ -1754,7 +2000,13 @@
       "valueSeason": 9.03,
       "momentumScore": 100,
       "momentumDirection": "rise",
-      "momentumProgress": 111
+      "momentumProgress": 135,
+      "predictedAction": "rise_tonight",
+      "predictedDelta": 1,
+      "predictionConfidence": "high",
+      "netTransfersPerHour": 31.4,
+      "estimatedTimeframe": "Troligen inatt",
+      "predictionReason": "+1 130 netto vid 7,4% äg • +31/tim"
     },
     {
       "id": 1402,
@@ -1787,9 +2039,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 9.31,
-      "momentumScore": 67,
+      "momentumScore": 73,
       "momentumDirection": "rise",
-      "momentumProgress": 67
+      "momentumProgress": 73,
+      "predictedAction": "rise_soon",
+      "predictedDelta": 1,
+      "predictionConfidence": "low",
+      "netTransfersPerHour": 17.5,
+      "estimatedTimeframe": "1–2 dagar",
+      "predictionReason": "+630 netto vid 6,2% äg • +18/tim"
     },
     {
       "id": 1403,
@@ -1822,9 +2080,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 10.44,
-      "momentumScore": 14,
+      "momentumScore": 15,
       "momentumDirection": "stable",
-      "momentumProgress": 14
+      "momentumProgress": 15,
+      "predictedAction": "stable",
+      "predictedDelta": 0,
+      "predictionConfidence": "low",
+      "netTransfersPerHour": 4.4,
+      "estimatedTimeframe": null,
+      "predictionReason": "+160 netto vid 9,1% äg"
     },
     {
       "id": 1501,
@@ -1857,9 +2121,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 8.73,
-      "momentumScore": 72,
+      "momentumScore": 78,
       "momentumDirection": "rise",
-      "momentumProgress": 72
+      "momentumProgress": 78,
+      "predictedAction": "rise_soon",
+      "predictedDelta": 1,
+      "predictionConfidence": "low",
+      "netTransfersPerHour": 19.4,
+      "estimatedTimeframe": "1–2 dagar",
+      "predictionReason": "+700 netto vid 6,8% äg • +19/tim"
     },
     {
       "id": 1502,
@@ -1892,9 +2162,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 8.55,
-      "momentumScore": -8,
+      "momentumScore": -9,
       "momentumDirection": "stable",
-      "momentumProgress": 8
+      "momentumProgress": 9,
+      "predictedAction": "stable",
+      "predictedDelta": 0,
+      "predictionConfidence": "low",
+      "netTransfersPerHour": -1.7,
+      "estimatedTimeframe": null,
+      "predictionReason": "−60 netto vid 4,9% äg"
     },
     {
       "id": 1503,
@@ -1927,9 +2203,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 9.09,
-      "momentumScore": -73,
+      "momentumScore": -93,
       "momentumDirection": "fall",
-      "momentumProgress": 73
+      "momentumProgress": 93,
+      "predictedAction": "fall_soon",
+      "predictedDelta": -1,
+      "predictionConfidence": "medium",
+      "netTransfersPerHour": -20.8,
+      "estimatedTimeframe": "1–2 dagar",
+      "predictionReason": "−750 netto vid 10,4% äg • -21/tim"
     },
     {
       "id": 1601,
@@ -1964,7 +2246,13 @@
       "valueSeason": 6.76,
       "momentumScore": -100,
       "momentumDirection": "fall",
-      "momentumProgress": 116
+      "momentumProgress": 135,
+      "predictedAction": "fall_tonight",
+      "predictedDelta": -1,
+      "predictionConfidence": "high",
+      "netTransfersPerHour": -35,
+      "estimatedTimeframe": "Troligen inatt",
+      "predictionReason": "−1 260 netto vid 11,5% äg • -35/tim"
     },
     {
       "id": 1602,
@@ -1999,7 +2287,13 @@
       "valueSeason": 7.91,
       "momentumScore": 8,
       "momentumDirection": "stable",
-      "momentumProgress": 8
+      "momentumProgress": 8,
+      "predictedAction": "stable",
+      "predictedDelta": 0,
+      "predictionConfidence": "low",
+      "netTransfersPerHour": 2.2,
+      "estimatedTimeframe": null,
+      "predictionReason": "+80 netto vid 7,9% äg"
     },
     {
       "id": 1603,
@@ -2032,9 +2326,15 @@
       "chanceOfPlayingNextRound": 100,
       "news": "",
       "valueSeason": 9.17,
-      "momentumScore": -7,
+      "momentumScore": -8,
       "momentumDirection": "stable",
-      "momentumProgress": 7
+      "momentumProgress": 8,
+      "predictedAction": "stable",
+      "predictedDelta": 0,
+      "predictionConfidence": "low",
+      "netTransfersPerHour": -1.4,
+      "estimatedTimeframe": null,
+      "predictionReason": "−50 netto vid 5,2% äg"
     }
   ]
 }

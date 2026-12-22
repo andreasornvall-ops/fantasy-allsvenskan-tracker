@@ -111,64 +111,67 @@ export function normalizeName(value: string): string {
     .trim();
 }
 
-export function buildUpcomingFixturesByTeam(
+export function buildSeasonFixturesMatrix(
   teams: Team[],
   fixtures: Fixture[],
-  startEvent: number | null,
-  count = 5,
-): { events: number[]; byTeam: Map<number, TeamFixtureCell[]>; showingPastFixtures: boolean } {
+  nextEvent: number | null,
+): {
+  allEvents: number[];
+  firstUnfinishedEvent: number | null;
+  allFinished: boolean;
+  byTeam: Map<number, TeamFixtureCell[]>;
+} {
   const teamById = new Map(teams.map((t) => [t.id, t]));
-  const unfinished = fixtures.filter(
-    (f) =>
-      !f.finished &&
-      f.event !== null &&
-      (startEvent === null || f.event >= startEvent),
-  );
-
-  const showingPastFixtures = unfinished.length === 0 && fixtures.length > 0;
-  const pool =
-    unfinished.length > 0
-      ? unfinished
-      : fixtures.filter((f) => f.event !== null);
-
-  const sortedEvents = Array.from(new Set(pool.map((f) => f.event as number))).sort(
+  const withEvent = fixtures.filter((f) => f.event !== null);
+  const allEvents = Array.from(new Set(withEvent.map((f) => f.event as number))).sort(
     (a, b) => a - b,
   );
-  const uniqueEvents = showingPastFixtures
-    ? sortedEvents.slice(-count)
-    : sortedEvents.slice(0, count);
 
-  const eventSet = new Set(uniqueEvents);
+  const unfinished = withEvent.filter((f) => !f.finished);
+  const allFinished = unfinished.length === 0 && withEvent.length > 0;
+  const firstUnfinishedEvent =
+    nextEvent !== null && allEvents.includes(nextEvent)
+      ? nextEvent
+      : unfinished.length > 0
+        ? Math.min(...unfinished.map((f) => f.event as number))
+        : null;
+
   const byTeam = new Map<number, TeamFixtureCell[]>();
   for (const team of teams) {
     byTeam.set(team.id, []);
   }
 
-  for (const fix of pool) {
-    if (fix.event === null || !eventSet.has(fix.event)) continue;
+  for (const fix of withEvent) {
+    const ev = fix.event as number;
     const homeTeam = teamById.get(fix.teamH);
     const awayTeam = teamById.get(fix.teamA);
 
     if (homeTeam && awayTeam) {
       byTeam.get(fix.teamH)?.push({
         fixtureId: fix.id,
-        event: fix.event,
+        event: ev,
         opponentId: awayTeam.id,
         opponentShort: awayTeam.shortName,
         opponentName: awayTeam.name,
         isHome: true,
         difficulty: fix.teamHDifficulty,
         kickoffTime: fix.kickoffTime,
+        finished: fix.finished,
+        goalsFor: fix.teamHScore,
+        goalsAgainst: fix.teamAScore,
       });
       byTeam.get(fix.teamA)?.push({
         fixtureId: fix.id,
-        event: fix.event,
+        event: ev,
         opponentId: homeTeam.id,
         opponentShort: homeTeam.shortName,
         opponentName: homeTeam.name,
         isHome: false,
         difficulty: fix.teamADifficulty,
         kickoffTime: fix.kickoffTime,
+        finished: fix.finished,
+        goalsFor: fix.teamAScore,
+        goalsAgainst: fix.teamHScore,
       });
     }
   }
@@ -177,5 +180,41 @@ export function buildUpcomingFixturesByTeam(
     list.sort((a, b) => a.event - b.event);
   }
 
-  return { events: uniqueEvents, byTeam, showingPastFixtures };
+  return { allEvents, firstUnfinishedEvent, allFinished, byTeam };
+}
+
+export function buildUpcomingFixturesByTeam(
+  teams: Team[],
+  fixtures: Fixture[],
+  startEvent: number | null,
+  count = 5,
+): { events: number[]; byTeam: Map<number, TeamFixtureCell[]>; showingPastFixtures: boolean } {
+  const { allEvents, firstUnfinishedEvent, allFinished, byTeam } = buildSeasonFixturesMatrix(
+    teams,
+    fixtures,
+    startEvent,
+  );
+
+  let selectedEvents: number[];
+  if (allFinished) {
+    selectedEvents = allEvents.slice(-count);
+  } else {
+    const start = firstUnfinishedEvent ?? allEvents[0] ?? 1;
+    selectedEvents = allEvents.filter((e) => e >= start).slice(0, count);
+  }
+
+  const eventSet = new Set(selectedEvents);
+  const filteredByTeam = new Map<number, TeamFixtureCell[]>();
+  for (const [teamId, list] of byTeam) {
+    filteredByTeam.set(
+      teamId,
+      list.filter((c) => eventSet.has(c.event)),
+    );
+  }
+
+  return {
+    events: selectedEvents,
+    byTeam: filteredByTeam,
+    showingPastFixtures: allFinished,
+  };
 }
