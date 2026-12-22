@@ -13,6 +13,7 @@ const FIXTURES_PATH = path.join(DATA_DIR, 'fixtures.json');
 const PRICE_HISTORY_PATH = path.join(DATA_DIR, 'price-history.json');
 const PRICE_STATE_PATH = path.join(DATA_DIR, 'price-tracker-state.json');
 const MANAGER_PATH = path.join(DATA_DIR, 'manager.json');
+const MANAGER_EVENTS_PATH = path.join(DATA_DIR, 'manager-events.json');
 const MILESTONES_PATH = path.join(DATA_DIR, 'milestones.json');
 const MOCK_FALLBACK_PATH = path.join(DATA_DIR, 'mock-fallback.json');
 const SEASONS_INDEX_PATH = path.join(DATA_DIR, 'seasons.json');
@@ -789,6 +790,189 @@ function diffPriceChanges(previousLatest, nextLatest, updatedAt) {
   return changes;
 }
 
+function mapRawPicksWithLiveStats(rawPicks, liveByPlayerId) {
+  if (!Array.isArray(rawPicks)) return [];
+  return rawPicks.map((p) => {
+    const playerId = toNum(p.element);
+    const multiplier = toNum(p.multiplier, 1);
+    const st = liveByPlayerId.get(playerId);
+    const rawPts = st ? toNum(st.total_points, 0) : 0;
+    return {
+      playerId,
+      slot: toNum(p.position),
+      multiplier,
+      isCaptain: Boolean(p.is_captain),
+      isViceCaptain: Boolean(p.is_vice_captain),
+      role: toNum(p.position) <= 11 ? 'starter' : 'bench',
+      ...(st
+        ? {
+            eventStats: {
+              minutes: toNum(st.minutes, 0),
+              goalsScored: toNum(st.goals_scored, 0),
+              assists: toNum(st.assists, 0),
+              cleanSheets: toNum(st.clean_sheets, 0),
+              goalsConceded: toNum(st.goals_conceded, 0),
+              saves: toNum(st.saves, 0),
+              attackingBonus: toNum(st.attacking_bonus, 0),
+              defendingBonus: toNum(st.defending_bonus, 0),
+              yellowCards: toNum(st.yellow_cards, 0),
+              redCards: toNum(st.red_cards, 0),
+              penaltiesSaved: toNum(st.penalties_saved, 0),
+              penaltiesMissed: toNum(st.penalties_missed, 0),
+              ownGoals: toNum(st.own_goals, 0),
+              totalPoints: rawPts,
+              appliedPoints: rawPts * (multiplier > 0 ? multiplier : 1),
+              played: Boolean(st.played || toNum(st.minutes, 0) > 0),
+            },
+          }
+        : {}),
+    };
+  });
+}
+
+function mapAutomaticSubs(rawSubs) {
+  if (!Array.isArray(rawSubs)) return [];
+  return rawSubs
+    .filter((s) => s && s.element_in && s.element_out)
+    .map((s) => ({
+      elementIn: toNum(s.element_in),
+      elementOut: toNum(s.element_out),
+    }));
+}
+
+async function fetchManagerEventsArchive(managerId, seasonId, managerData, eventsList, updatedAt) {
+  if (!managerData || !managerId || managerId === 'none') return null;
+
+  const seasonEventsPath = path.join(SEASONS_DIR, seasonId, 'manager-events.json');
+  const existing =
+    (await readJsonSafe(seasonEventsPath)) ||
+    (await readJsonSafe(MANAGER_EVENTS_PATH));
+
+  const finishedEventIds = new Set(
+    (Array.isArray(eventsList) ? eventsList : []).filter((e) => e.finished).map((e) => toNum(e.id)),
+  );
+
+  const eventsByKey = {};
+  if (
+    existing &&
+    toNum(existing.managerId) === toNum(managerData.id) &&
+    String(existing.season) === String(seasonId) &&
+    existing.events &&
+    typeof existing.events === 'object'
+  ) {
+    for (const [k, snap] of Object.entries(existing.events)) {
+      if (snap && Array.isArray(snap.picks) && snap.picks.length > 0) {
+        eventsByKey[String(k)] = snap;
+      }
+    }
+  }
+
+  const historyByEvent = new Map((managerData.history || []).map((h) => [toNum(h.event), h]));
+  const allEventNums = Array.from(
+    new Set([
+      ...(managerData.history || []).map((h) => toNum(h.event)).filter((e) => e > 0),
+      ...(managerData.currentEvent ? [toNum(managerData.currentEvent)] : []),
+    ]),
+  ).sort((a, b) => a - b);
+
+  // Always refresh the currentEvent snapshot from already-fetched managerData
+  if (managerData.currentEvent && Array.isArray(managerData.picks) && managerData.picks.length > 0) {
+    const curEv = toNum(managerData.currentEvent);
+    const h = historyByEvent.get(curEv);
+    eventsByKey[String(curEv)] = {
+      event: curEv,
+      points: h?.points ?? managerData.eventPoints,
+      totalPoints: h?.totalPoints ?? managerData.overallPoints,
+      eventRank: h?.eventRank ?? null,
+      overallRank: h?.overallRank ?? managerData.overallRank ?? null,
+      pointsOnBench: h?.pointsOnBench ?? managerData.pointsOnBench ?? 0,
+      eventTransfers: h?.eventTransfers ?? 0,
+      eventTransfersCost: h?.eventTransfersCost ?? 0,
+      bank: h?.bank ?? managerData.bank ?? 0,
+      value: h?.value ?? managerData.teamValue ?? 1000,
+      activeChip: managerData.activeChip ?? null,
+      automaticSubs: managerData.currentAutomaticSubs ?? [],
+      picks: managerData.picks,
+    };
+  }
+
+  // Only fetch events that are missing or not yet finished
+  const eventsToFetch = allEventNums.filter((ev) => {
+    if (ev === toNum(managerData.currentEvent) && eventsByKey[String(ev)]?.picks?.length > 0) {
+      return false;
+    }
+    const cached = eventsByKey[String(ev)];
+    if (cached && cached.picks.length > 0 && finishedEventIds.has(ev)) {
+      return false;
+    }
+    return true;
+  });
+
+  if (eventsToFetch.length > 0) {
+    console.log(
+      `[fetch-data] Hämtar omgångshistorik (${eventsToFetch.length} omgångar) för Lag-ID ${managerId} ...`,
+    );
+    const BATCH_SIZE = 5;
+    for (let i = 0; i < eventsToFetch.length; i += BATCH_SIZE) {
+      const batch = eventsToFetch.slice(i, i + BATCH_SIZE);
+      await Promise.all(
+        batch.map(async (ev) => {
+          try {
+            const [picksRaw, liveEv] = await Promise.all([
+              fetchJson(`${API_BASE}/entry/${managerId}/event/${ev}/picks/`),
+              fetchJson(`${API_BASE}/event/${ev}/live/`).catch(() => null),
+            ]);
+            const liveByPlayerId = new Map();
+            const liveEls = Array.isArray(liveEv?.elements) ? liveEv.elements : [];
+            for (const el of liveEls) {
+              if (el?.id && el?.stats) {
+                liveByPlayerId.set(toNum(el.id), el.stats);
+              }
+            }
+            const picks = mapRawPicksWithLiveStats(picksRaw?.picks, liveByPlayerId);
+            if (picks.length === 0) return;
+
+            const eh = picksRaw?.entry_history || null;
+            const h = historyByEvent.get(ev);
+            eventsByKey[String(ev)] = {
+              event: ev,
+              points: h?.points ?? toNum(eh?.points, 0),
+              totalPoints: h?.totalPoints ?? toNum(eh?.total_points, 0),
+              eventRank:
+                h?.eventRank ??
+                (eh?.rank === null || eh?.rank === undefined ? null : toNum(eh.rank)),
+              overallRank:
+                h?.overallRank ??
+                (eh?.overall_rank === null || eh?.overall_rank === undefined
+                  ? null
+                  : toNum(eh.overall_rank)),
+              pointsOnBench: h?.pointsOnBench ?? toNum(eh?.points_on_bench, 0),
+              eventTransfers: h?.eventTransfers ?? toNum(eh?.event_transfers, 0),
+              eventTransfersCost: h?.eventTransfersCost ?? toNum(eh?.event_transfers_cost, 0),
+              bank: h?.bank ?? toNum(eh?.bank, 0),
+              value: h?.value ?? toNum(eh?.value, 1000),
+              activeChip: picksRaw?.active_chip || null,
+              automaticSubs: mapAutomaticSubs(picksRaw?.automatic_subs),
+              picks,
+            };
+          } catch (err) {
+            console.warn(
+              `[fetch-data] Kunde inte hämta omgång ${ev} för Lag-ID ${managerId}: ${err.message}`,
+            );
+          }
+        }),
+      );
+    }
+  }
+
+  return {
+    updatedAt,
+    season: seasonId,
+    managerId: managerData.id,
+    events: eventsByKey,
+  };
+}
+
 async function fetchManagerBundle(managerId, currentEvent, updatedAt) {
   if (!managerId || managerId === 'none') return null;
 
@@ -877,44 +1061,8 @@ async function fetchManagerBundle(managerId, currentEvent, updatedAt) {
     lg.standings = standingsByLeagueId.get(lg.id) || [];
   }
 
-  const picks = Array.isArray(picksRaw?.picks)
-    ? picksRaw.picks.map((p) => {
-        const playerId = toNum(p.element);
-        const multiplier = toNum(p.multiplier, 1);
-        const st = eventLiveByPlayerId.get(playerId);
-        const rawPts = st ? toNum(st.total_points, 0) : 0;
-        return {
-          playerId,
-          slot: toNum(p.position),
-          multiplier,
-          isCaptain: Boolean(p.is_captain),
-          isViceCaptain: Boolean(p.is_vice_captain),
-          role: toNum(p.position) <= 11 ? 'starter' : 'bench',
-          ...(st
-            ? {
-                eventStats: {
-                  minutes: toNum(st.minutes, 0),
-                  goalsScored: toNum(st.goals_scored, 0),
-                  assists: toNum(st.assists, 0),
-                  cleanSheets: toNum(st.clean_sheets, 0),
-                  goalsConceded: toNum(st.goals_conceded, 0),
-                  saves: toNum(st.saves, 0),
-                  attackingBonus: toNum(st.attacking_bonus, 0),
-                  defendingBonus: toNum(st.defending_bonus, 0),
-                  yellowCards: toNum(st.yellow_cards, 0),
-                  redCards: toNum(st.red_cards, 0),
-                  penaltiesSaved: toNum(st.penalties_saved, 0),
-                  penaltiesMissed: toNum(st.penalties_missed, 0),
-                  ownGoals: toNum(st.own_goals, 0),
-                  totalPoints: rawPts,
-                  appliedPoints: rawPts * (multiplier > 0 ? multiplier : 1),
-                  played: Boolean(st.played || toNum(st.minutes, 0) > 0),
-                },
-              }
-            : {}),
-        };
-      })
-    : [];
+  const picks = mapRawPicksWithLiveStats(picksRaw?.picks, eventLiveByPlayerId);
+  const currentAutomaticSubs = mapAutomaticSubs(picksRaw?.automatic_subs);
 
   const history = Array.isArray(historyRaw?.current)
     ? historyRaw.current.map((h) => ({
@@ -974,6 +1122,7 @@ async function fetchManagerBundle(managerId, currentEvent, updatedAt) {
     bank: toNum(entryHistory?.bank, latestHist?.bank ?? 0),
     teamValue: toNum(entryHistory?.value, latestHist?.value ?? 1000),
     pointsOnBench: toNum(entryHistory?.points_on_bench, latestHist?.pointsOnBench ?? 0),
+    currentAutomaticSubs,
     picks,
     chips,
     history,
@@ -1154,7 +1303,14 @@ async function updateMilestonesArchive(seasonId, latestData, managerData, update
   await writeFile(MILESTONES_PATH, JSON.stringify(payload), 'utf8');
 }
 
-async function writeSeasonArchive(seasonId, latestData, fixturesData, historyData, managerData = null) {
+async function writeSeasonArchive(
+  seasonId,
+  latestData,
+  fixturesData,
+  historyData,
+  managerData = null,
+  managerEventsData = null,
+) {
   const dir = path.join(SEASONS_DIR, seasonId);
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, 'latest.json'), JSON.stringify(latestData), 'utf8');
@@ -1162,6 +1318,13 @@ async function writeSeasonArchive(seasonId, latestData, fixturesData, historyDat
   await writeFile(path.join(dir, 'price-history.json'), JSON.stringify(historyData), 'utf8');
   if (managerData) {
     await writeFile(path.join(dir, 'manager.json'), JSON.stringify(managerData), 'utf8');
+  }
+  if (managerEventsData) {
+    await writeFile(
+      path.join(dir, 'manager-events.json'),
+      JSON.stringify(managerEventsData),
+      'utf8',
+    );
   }
 }
 
@@ -1432,9 +1595,10 @@ async function main() {
       entries: mergedEntries,
     };
 
-    // Optionally fetch configured manager's squad, history & leagues
+    // Optionally fetch configured manager's squad, history, all gameweek picks & leagues
     const managerId = getManagerId();
     let managerData = null;
+    let managerEventsData = null;
     if (managerId && managerId !== 'none') {
       try {
         managerData = await fetchManagerBundle(
@@ -1442,6 +1606,15 @@ async function main() {
           transformedLatest.meta.currentEvent,
           updatedAt,
         );
+        if (managerData) {
+          managerEventsData = await fetchManagerEventsArchive(
+            managerId,
+            seasonId,
+            managerData,
+            transformedLatest.events,
+            updatedAt,
+          );
+        }
       } catch (managerErr) {
         console.warn(`[fetch-data] Kunde inte hämta lagdata för ID ${managerId}: ${managerErr.message}`);
       }
@@ -1456,12 +1629,16 @@ async function main() {
       await writeFile(MANAGER_PATH, JSON.stringify(managerData), 'utf8');
       await updateMilestonesArchive(seasonId, transformedLatest, managerData, updatedAt);
     }
+    if (managerEventsData) {
+      await writeFile(MANAGER_EVENTS_PATH, JSON.stringify(managerEventsData), 'utf8');
+    }
     await writeSeasonArchive(
       seasonId,
       transformedLatest,
       transformedFixtures,
       priceHistory,
       managerData,
+      managerEventsData,
     );
 
     const liveEntry = {
@@ -1477,11 +1654,17 @@ async function main() {
       fixturesPath: `data/seasons/${seasonId}/fixtures.json`,
       priceHistoryPath: `data/seasons/${seasonId}/price-history.json`,
       ...(managerData ? { managerPath: `data/seasons/${seasonId}/manager.json` } : {}),
+      ...(managerEventsData
+        ? { managerEventsPath: `data/seasons/${seasonId}/manager-events.json` }
+        : {}),
     };
     await updateSeasonsIndex(liveEntry, updatedAt);
 
+    const archivedEventCount = managerEventsData
+      ? Object.keys(managerEventsData.events || {}).length
+      : 0;
     console.log(
-      `[fetch-data] Klart! Säsong ${seasonId}: ${transformedLatest.players.length} spelare, ${transformedFixtures.fixtures.length} matcher, ${newChanges.length} nya prisändringar${managerData ? `, lag "${managerData.teamName}" (${managerData.leagues.length} ligor)` : ''}.`,
+      `[fetch-data] Klart! Säsong ${seasonId}: ${transformedLatest.players.length} spelare, ${transformedFixtures.fixtures.length} matcher, ${newChanges.length} nya prisändringar${managerData ? `, lag "${managerData.teamName}" (${managerData.leagues.length} ligor, ${archivedEventCount} sparade omgångar)` : ''}.`,
     );
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);

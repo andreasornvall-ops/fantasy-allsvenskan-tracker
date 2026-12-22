@@ -70,6 +70,10 @@ export function App() {
   }, [latest, trackedIds]);
 
   const availableSeasonIds = useMemo(() => new Set(seasons.map((s) => s.id)), [seasons]);
+  const selectedSeasonOpt = useMemo(
+    () => seasons.find((s) => s.id === selectedSeasonId) ?? null,
+    [seasons, selectedSeasonId],
+  );
 
   const handleOpenSeasonFromMilestone = (seasonId: string) => {
     onSelectSeason(seasonId);
@@ -157,6 +161,7 @@ export function App() {
               currentEvent={latest.meta.currentEvent}
               nextEvent={latest.meta.nextEvent}
               manager={manager}
+              managerEventsPath={selectedSeasonOpt?.managerEventsPath}
               squad={squad}
               watchlist={watchlist}
               squadIds={squadIds}

@@ -41,6 +41,7 @@ import {
   ManagerLeaguesSection,
 } from '../components/ManagerLeaguesSection';
 import { SquadPitchView } from '../components/SquadPitchView';
+import { useManagerEvents } from '../hooks/useManagerEvents';
 
 interface Props {
   seasonId: string;
@@ -51,6 +52,7 @@ interface Props {
   currentEvent: number | null;
   nextEvent: number | null;
   manager: ManagerData | null;
+  managerEventsPath?: string;
   squad: SquadEntry[];
   watchlist: number[];
   squadIds: Set<number>;
@@ -76,6 +78,7 @@ export function MySquadView({
   currentEvent,
   nextEvent,
   manager,
+  managerEventsPath,
   squad,
   watchlist,
   squadIds,
@@ -91,7 +94,22 @@ export function MySquadView({
 }: Props) {
   const [subTab, setSubTab] = useState<SubTab>('squad');
   const [quickSearch, setQuickSearch] = useState('');
+  const [selectedEvent, setSelectedEvent] = useState<number | null>(
+    () => manager?.currentEvent ?? currentEvent ?? null,
+  );
   const autoSyncedManagerKey = useRef<string | null>(null);
+  const { managerEvents, loadingEvents } = useManagerEvents(managerEventsPath, manager?.updatedAt);
+
+  // Reset selected gameweek when season or latest manager round changes
+  useEffect(() => {
+    setSelectedEvent(manager?.currentEvent ?? currentEvent ?? null);
+  }, [seasonId, manager?.currentEvent, currentEvent]);
+
+  const handleInspectEvent = (ev: number) => {
+    setSelectedEvent(ev);
+    setSubTab('squad');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   // Auto-sync real Fantasy Allsvenskan squad once when squad is empty for a synced manager
   useEffect(() => {
@@ -492,12 +510,14 @@ export function MySquadView({
       {manager && subTab === 'leagues' && <ManagerLeaguesSection manager={manager} />}
 
       {/* Sub-tab: Season History */}
-      {manager && subTab === 'history' && <ManagerHistorySection manager={manager} />}
+      {manager && subTab === 'history' && (
+        <ManagerHistorySection manager={manager} onInspectEvent={handleInspectEvent} />
+      )}
 
       {/* Sub-tab: Squad & Watchlist */}
       {subTab === 'squad' && (
         <>
-          {/* Fantasy Allsvenskan Pitch View (Past Round Performance + Next Round Planner) */}
+          {/* Fantasy Allsvenskan Pitch View (All Past Rounds + Next Round Planner) */}
           <SquadPitchView
             seasonId={seasonId}
             players={players}
@@ -507,6 +527,10 @@ export function MySquadView({
             currentEvent={currentEvent}
             nextEvent={nextEvent}
             manager={manager}
+            managerEvents={managerEvents}
+            loadingEvents={loadingEvents}
+            selectedEvent={selectedEvent}
+            onSelectEvent={setSelectedEvent}
             squad={squad}
             onToggleBench={onToggleBench}
           />

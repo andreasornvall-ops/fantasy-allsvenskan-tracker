@@ -4,6 +4,7 @@ import {
   ArrowUp,
   Award,
   ChevronDown,
+  ChevronRight,
   ChevronUp,
   History,
   Minus,
@@ -267,8 +268,20 @@ export function ManagerLeaguesSection({ manager }: LeaguesProps) {
   );
 }
 
-export function ManagerHistorySection({ manager }: LeaguesProps) {
+interface HistoryProps {
+  manager: ManagerData;
+  onInspectEvent?: (event: number) => void;
+}
+
+export function ManagerHistorySection({ manager, onInspectEvent }: HistoryProps) {
   const history = manager.history;
+  const chipByEvent = useMemo(() => {
+    const map = new Map<number, string>();
+    for (const c of manager.chips) {
+      map.set(c.event, c.name);
+    }
+    return map;
+  }, [manager.chips]);
   const rankPoints = useMemo(() => {
     const valid = history.filter((h) => h.overallRank !== null && h.overallRank > 0);
     if (valid.length < 2) return null;
@@ -390,8 +403,11 @@ export function ManagerHistorySection({ manager }: LeaguesProps) {
 
       {/* Gameweek-by-gameweek table */}
       <section className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] overflow-hidden">
-        <div className="border-b border-[#1b325c] px-4 py-3">
+        <div className="border-b border-[#1b325c] px-4 py-3 flex items-center justify-between gap-2">
           <h3 className="text-sm font-bold text-white">Omgång för omgång ({history.length})</h3>
+          {onInspectEvent && (
+            <span className="text-[11px] text-slate-400">Tryck på en omgång för att se laget</span>
+          )}
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
@@ -404,35 +420,71 @@ export function ManagerHistorySection({ manager }: LeaguesProps) {
                 <th className="px-2.5 py-2.5 text-right">Bänk</th>
                 <th className="px-2.5 py-2.5 text-right">Byten</th>
                 <th className="px-3.5 py-2.5 text-right">Lagvärde</th>
+                {onInspectEvent && <th className="px-2.5 py-2.5 text-right">Elva</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-800/70">
-              {[...history].reverse().map((row) => (
-                <tr key={row.event} className="hover:bg-slate-800/35">
-                  <td className="px-3.5 py-2 font-semibold text-white">Omg {row.event}</td>
-                  <td className="px-2.5 py-2 text-right font-bold text-emerald-300 tabular-nums">
-                    {row.points}
-                  </td>
-                  <td className="px-2.5 py-2 text-right font-semibold text-white tabular-nums">
-                    {formatNumber(row.totalPoints)}
-                  </td>
-                  <td className="px-2.5 py-2 text-right text-slate-200 tabular-nums">
-                    {row.overallRank ? `#${formatNumber(row.overallRank)}` : '–'}
-                  </td>
-                  <td className="px-2.5 py-2 text-right text-slate-400 tabular-nums">
-                    {row.pointsOnBench}
-                  </td>
-                  <td className="px-2.5 py-2 text-right text-slate-300 tabular-nums">
-                    {row.eventTransfers}
-                    {row.eventTransfersCost > 0 && (
-                      <span className="text-rose-400 ml-1">(-{row.eventTransfersCost})</span>
+              {[...history].reverse().map((row) => {
+                const chip = chipByEvent.get(row.event);
+                return (
+                  <tr
+                    key={row.event}
+                    onClick={onInspectEvent ? () => onInspectEvent(row.event) : undefined}
+                    className={
+                      onInspectEvent
+                        ? 'cursor-pointer hover:bg-[#132952]/70 transition-colors'
+                        : 'hover:bg-slate-800/35'
+                    }
+                  >
+                    <td className="px-3.5 py-2 font-semibold text-white whitespace-nowrap">
+                      <div className="inline-flex items-center gap-1.5">
+                        <span>Omg {row.event}</span>
+                        {chip && (
+                          <span className="rounded bg-amber-400/20 border border-amber-400/40 px-1.5 py-0.5 text-[9px] font-bold text-amber-300">
+                            {getChipLabel(chip)}
+                          </span>
+                        )}
+                      </div>
+                    </td>
+                    <td className="px-2.5 py-2 text-right font-bold text-emerald-300 tabular-nums">
+                      {row.points}
+                    </td>
+                    <td className="px-2.5 py-2 text-right font-semibold text-white tabular-nums">
+                      {formatNumber(row.totalPoints)}
+                    </td>
+                    <td className="px-2.5 py-2 text-right text-slate-200 tabular-nums">
+                      {row.overallRank ? `#${formatNumber(row.overallRank)}` : '–'}
+                    </td>
+                    <td className="px-2.5 py-2 text-right text-slate-400 tabular-nums">
+                      {row.pointsOnBench}
+                    </td>
+                    <td className="px-2.5 py-2 text-right text-slate-300 tabular-nums">
+                      {row.eventTransfers}
+                      {row.eventTransfersCost > 0 && (
+                        <span className="text-rose-400 ml-1">(-{row.eventTransfersCost})</span>
+                      )}
+                    </td>
+                    <td className="px-3.5 py-2 text-right text-slate-300 tabular-nums">
+                      {formatPrice(row.value)}
+                    </td>
+                    {onInspectEvent && (
+                      <td className="px-2.5 py-2 text-right">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onInspectEvent(row.event);
+                          }}
+                          className="inline-flex items-center gap-0.5 rounded-lg border border-amber-400/35 bg-amber-400/10 px-2 py-1 text-[10px] font-bold text-amber-300 hover:bg-amber-400/20"
+                        >
+                          <span>Visa</span>
+                          <ChevronRight className="h-3 w-3" />
+                        </button>
+                      </td>
                     )}
-                  </td>
-                  <td className="px-3.5 py-2 text-right text-slate-300 tabular-nums">
-                    {formatPrice(row.value)}
-                  </td>
-                </tr>
-              ))}
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

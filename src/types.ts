@@ -198,6 +198,7 @@ export interface SeasonOption {
   fixturesPath: string;
   priceHistoryPath: string;
   managerPath?: string;
+  managerEventsPath?: string;
 }
 
 export interface SeasonsIndex {
@@ -275,6 +276,34 @@ export interface ManagerLeague {
   standings: LeagueStandingRow[];
 }
 
+export interface ManagerAutomaticSub {
+  elementIn: number;
+  elementOut: number;
+}
+
+export interface ManagerEventSnapshot {
+  event: number;
+  points: number;
+  totalPoints: number;
+  eventRank: number | null;
+  overallRank: number | null;
+  pointsOnBench: number;
+  eventTransfers: number;
+  eventTransfersCost: number;
+  bank: number;
+  value: number;
+  activeChip: string | null;
+  automaticSubs: ManagerAutomaticSub[];
+  picks: ManagerPick[];
+}
+
+export interface ManagerEventsData {
+  updatedAt: string;
+  season: string;
+  managerId: number;
+  events: Record<string, ManagerEventSnapshot>;
+}
+
 export interface ManagerData {
   updatedAt: string;
   id: number;
@@ -290,6 +319,7 @@ export interface ManagerData {
   bank: number;
   teamValue: number;
   pointsOnBench: number;
+  currentAutomaticSubs?: ManagerAutomaticSub[];
   picks: ManagerPick[];
   chips: ManagerChip[];
   history: ManagerHistoryRow[];

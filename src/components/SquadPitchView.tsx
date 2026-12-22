@@ -2,8 +2,12 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowDownUp,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Crown,
+  Loader2,
   Lock,
+  Repeat,
   Sparkles,
   Shield,
   Trophy,
@@ -13,6 +17,8 @@ import type {
   Fixture,
   GameweekEvent,
   ManagerData,
+  ManagerEventSnapshot,
+  ManagerEventsData,
   ManagerPick,
   Player,
   PositionId,
@@ -72,6 +78,10 @@ interface Props {
   currentEvent: number | null;
   nextEvent: number | null;
   manager: ManagerData | null;
+  managerEvents: ManagerEventsData | null;
+  loadingEvents?: boolean;
+  selectedEvent: number | null;
+  onSelectEvent: (event: number) => void;
   squad: SquadEntry[];
   onToggleBench: (playerId: number) => void;
 }
@@ -85,6 +95,10 @@ export function SquadPitchView({
   currentEvent,
   nextEvent,
   manager,
+  managerEvents,
+  loadingEvents = false,
+  selectedEvent,
+  onSelectEvent,
   squad,
   onToggleBench,
 }: Props) {
@@ -112,8 +126,73 @@ export function SquadPitchView({
     }
   }, [canPlanNextRound, mode]);
 
+  // Clear selected player details whenever user switches to another gameweek
+  useEffect(() => {
+    setSelectedPastPlayerId(null);
+  }, [selectedEvent]);
+
   const playerById = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
   const teamById = useMemo(() => new Map(teams.map((t) => [t.id, t])), [teams]);
+
+  // All available played gameweeks sorted ascending (e.g. [1, 2, ..., 30])
+  const availableEvents = useMemo(() => {
+    const nums = new Set<number>();
+    if (managerEvents?.events) {
+      for (const snap of Object.values(managerEvents.events)) {
+        if (snap && snap.event > 0 && snap.picks.length > 0) {
+          nums.add(snap.event);
+        }
+      }
+    }
+    if (manager?.currentEvent && manager.picks.length > 0) {
+      nums.add(manager.currentEvent);
+    }
+    return Array.from(nums).sort((a, b) => a - b);
+  }, [managerEvents, manager]);
+
+  const latestAvailableEvent =
+    availableEvents.length > 0
+      ? availableEvents[availableEvents.length - 1]
+      : (manager?.currentEvent ?? currentEvent ?? null);
+
+  const activePastEvent = useMemo(() => {
+    if (selectedEvent !== null && availableEvents.includes(selectedEvent)) {
+      return selectedEvent;
+    }
+    return latestAvailableEvent;
+  }, [selectedEvent, availableEvents, latestAvailableEvent]);
+
+  const activeEventIndex =
+    activePastEvent !== null ? availableEvents.indexOf(activePastEvent) : -1;
+
+  const activeSnapshot = useMemo<ManagerEventSnapshot | null>(() => {
+    if (activePastEvent !== null && managerEvents?.events) {
+      const fromArchive = managerEvents.events[String(activePastEvent)];
+      if (fromArchive && fromArchive.picks.length > 0) {
+        return fromArchive;
+      }
+    }
+    if (manager && manager.picks.length > 0) {
+      const evNum = manager.currentEvent ?? currentEvent ?? 0;
+      const histRow = manager.history.find((h) => h.event === evNum);
+      return {
+        event: evNum,
+        points: histRow?.points ?? manager.eventPoints,
+        totalPoints: histRow?.totalPoints ?? manager.overallPoints,
+        eventRank: histRow?.eventRank ?? null,
+        overallRank: histRow?.overallRank ?? manager.overallRank ?? null,
+        pointsOnBench: histRow?.pointsOnBench ?? manager.pointsOnBench ?? 0,
+        eventTransfers: histRow?.eventTransfers ?? 0,
+        eventTransfersCost: histRow?.eventTransfersCost ?? 0,
+        bank: histRow?.bank ?? manager.bank ?? 0,
+        value: histRow?.value ?? manager.teamValue ?? 1000,
+        activeChip: manager.activeChip ?? null,
+        automaticSubs: manager.currentAutomaticSubs ?? [],
+        picks: manager.picks,
+      };
+    }
+    return null;
+  }, [activePastEvent, managerEvents, manager, currentEvent]);
 
   // Fixtures for the upcoming round (used in Planner mode)
   const nextRoundFixtureByTeam = useMemo(() => {
@@ -216,16 +295,58 @@ export function SquadPitchView({
     });
   };
 
-  // ---------- Build Past-Round Lineup (Read-only) ----------
+  // ---------- Build Past-Round Lineup (Read-only, supports any archived gameweek) ----------
   const pastLineup = useMemo(() => {
-    // Prefer real synced Fantasy Allsvenskan picks for the passed round
-    if (manager && manager.picks.length > 0) {
-      return manager.picks
-        .map((pick) => {
-          const player = playerById.get(pick.playerId);
-          return player ? { player, pick } : null;
-        })
-        .filter((x): x is { player: Player; pick: ManagerPick } => x !== null);
+    if (activeSnapshot && activeSnapshot.picks.length > 0) {
+      return activeSnapshot.picks.map((pick) => {
+        const found = playerById.get(pick.playerId);
+        if (found) return { player: found, pick };
+        // Graceful fallback if a historical player is no longer in the bootstrap list
+        const fallbackPos: PositionId =
+          pick.slot === 1 || pick.slot === 12
+            ? 1
+            : pick.slot <= 5
+              ? 2
+              : pick.slot <= 9
+                ? 3
+                : 4;
+        const placeholder: Player = {
+          id: pick.playerId,
+          webName: `#${pick.playerId}`,
+          firstName: 'Spelare',
+          secondName: `#${pick.playerId}`,
+          teamId: 0,
+          position: fallbackPos,
+          nowCost: 0,
+          costChangeStart: 0,
+          costChangeEvent: 0,
+          form: 0,
+          pointsPerGame: 0,
+          totalPoints: pick.eventStats?.totalPoints ?? 0,
+          eventPoints: pick.eventStats?.totalPoints ?? 0,
+          selectedByPercent: 0,
+          minutes: pick.eventStats?.minutes ?? 0,
+          goalsScored: pick.eventStats?.goalsScored ?? 0,
+          assists: pick.eventStats?.assists ?? 0,
+          cleanSheets: pick.eventStats?.cleanSheets ?? 0,
+          goalsConceded: pick.eventStats?.goalsConceded ?? 0,
+          saves: pick.eventStats?.saves ?? 0,
+          bonus: 0,
+          yellowCards: pick.eventStats?.yellowCards ?? 0,
+          redCards: pick.eventStats?.redCards ?? 0,
+          transfersInEvent: 0,
+          transfersOutEvent: 0,
+          netTransfersEvent: 0,
+          status: 'u',
+          chanceOfPlayingNextRound: null,
+          news: '',
+          valueSeason: 0,
+          momentumScore: 0,
+          momentumDirection: 'stable',
+          momentumProgress: 0,
+        };
+        return { player: placeholder, pick };
+      });
     }
     // Fallback to user's squad with player.eventPoints (e.g. Demo season)
     return squad
@@ -264,7 +385,7 @@ export function SquadPitchView({
         return { player, pick };
       })
       .filter((x): x is { player: Player; pick: ManagerPick } => x !== null);
-  }, [manager, squad, playerById, defaultCaptainId, defaultViceCaptainId]);
+  }, [activeSnapshot, squad, playerById, defaultCaptainId, defaultViceCaptainId]);
 
   const pastStarters = useMemo(
     () => pastLineup.filter((x) => x.pick.role === 'starter'),
@@ -275,18 +396,28 @@ export function SquadPitchView({
     [pastLineup],
   );
 
+  const subbedInIds = useMemo(
+    () => new Set((activeSnapshot?.automaticSubs ?? []).map((s) => s.elementIn)),
+    [activeSnapshot],
+  );
+  const subbedOutIds = useMemo(
+    () => new Set((activeSnapshot?.automaticSubs ?? []).map((s) => s.elementOut)),
+    [activeSnapshot],
+  );
+
   const pastTotalPoints =
-    manager?.eventPoints ??
+    activeSnapshot?.points ??
     pastStarters.reduce(
       (sum, x) => sum + (x.pick.eventStats?.appliedPoints ?? x.player.eventPoints),
       0,
     );
   const pastBenchPoints =
-    manager?.pointsOnBench ??
+    activeSnapshot?.pointsOnBench ??
     pastBench.reduce(
       (sum, x) => sum + (x.pick.eventStats?.totalPoints ?? x.player.eventPoints),
       0,
     );
+  const pastActiveChip = activeSnapshot?.activeChip ?? null;
 
   // ---------- Build Planned Next-Round Lineup ----------
   const plannedLineup = useMemo(() => {
@@ -376,7 +507,16 @@ export function SquadPitchView({
     [plannedLineup, selectedPlanPlayerId],
   );
 
-  const pastEventLabel = manager?.currentEvent ?? currentEvent;
+  const pastEventLabel = activePastEvent ?? manager?.currentEvent ?? currentEvent;
+
+  const canGoPrev = activeEventIndex > 0;
+  const canGoNext = activeEventIndex !== -1 && activeEventIndex < availableEvents.length - 1;
+  const handlePrevEvent = () => {
+    if (canGoPrev) onSelectEvent(availableEvents[activeEventIndex - 1]);
+  };
+  const handleNextEvent = () => {
+    if (canGoNext) onSelectEvent(availableEvents[activeEventIndex + 1]);
+  };
 
   return (
     <section className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] overflow-hidden">
@@ -438,12 +578,17 @@ export function SquadPitchView({
             <span className="rounded-full bg-emerald-500/20 border border-emerald-500/40 px-2.5 py-1 font-extrabold text-emerald-300 tabular-nums">
               {pastTotalPoints} p
             </span>
+            {activeSnapshot && activeSnapshot.eventTransfersCost > 0 && (
+              <span className="rounded-full bg-rose-500/20 border border-rose-500/40 px-2 py-0.5 text-[11px] font-bold text-rose-300 tabular-nums">
+                −{activeSnapshot.eventTransfersCost} p byten
+              </span>
+            )}
             <span className="text-[11px] text-slate-400 tabular-nums">
               Bänk: {pastBenchPoints} p
             </span>
-            {manager?.activeChip && (
+            {pastActiveChip && (
               <span className="rounded-full bg-amber-500/20 border border-amber-500/40 px-2.5 py-1 text-[11px] font-bold text-amber-300">
-                Chip: {CHIP_NAME_SV[manager.activeChip.toLowerCase()] ?? manager.activeChip}
+                Chip: {CHIP_NAME_SV[pastActiveChip.toLowerCase()] ?? pastActiveChip}
               </span>
             )}
           </div>
@@ -475,6 +620,113 @@ export function SquadPitchView({
       {/* ==================== MODE 1: PAST ROUND (READ-ONLY PERFORMANCE PITCH) ==================== */}
       {mode === 'past' && (
         <div className="p-3 sm:p-4 space-y-4">
+          {/* Gameweek Navigator (browse back across all played gameweeks) */}
+          {(availableEvents.length > 1 || loadingEvents) && (
+            <div className="rounded-xl border border-[#1b325c] bg-[#0a1730] p-2.5 sm:px-3.5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={handlePrevEvent}
+                  disabled={!canGoPrev}
+                  aria-label="Föregående omgång"
+                  title="Föregående omgång"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#1b325c] bg-[#060f21] text-slate-200 hover:border-amber-400/50 hover:text-white disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+
+                <select
+                  aria-label="Välj omgång"
+                  value={activePastEvent ?? ''}
+                  onChange={(e) => {
+                    const num = Number(e.target.value);
+                    if (Number.isFinite(num) && num > 0) onSelectEvent(num);
+                  }}
+                  className="flex-1 sm:flex-none sm:min-w-[230px] h-9 rounded-lg border border-[#1b325c] bg-[#060f21] px-2.5 text-xs font-bold text-white focus:border-amber-400 focus:outline-none"
+                >
+                  {[...availableEvents].reverse().map((ev) => {
+                    const snap = managerEvents?.events[String(ev)];
+                    const chipLabel = snap?.activeChip
+                      ? ` • ${CHIP_NAME_SV[snap.activeChip.toLowerCase()] ?? snap.activeChip}`
+                      : '';
+                    const ptsLabel = snap ? ` • ${snap.points} p` : '';
+                    return (
+                      <option key={ev} value={ev}>
+                        Omgång {ev}
+                        {ptsLabel}
+                        {chipLabel}
+                      </option>
+                    );
+                  })}
+                </select>
+
+                <button
+                  type="button"
+                  onClick={handleNextEvent}
+                  disabled={!canGoNext}
+                  aria-label="Nästa omgång"
+                  title="Nästa omgång"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#1b325c] bg-[#060f21] text-slate-200 hover:border-amber-400/50 hover:text-white disabled:opacity-35 disabled:cursor-not-allowed transition-colors"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+
+                {latestAvailableEvent !== null && activePastEvent !== latestAvailableEvent && (
+                  <button
+                    type="button"
+                    onClick={() => onSelectEvent(latestAvailableEvent)}
+                    className="h-9 shrink-0 rounded-lg border border-amber-400/40 bg-amber-400/15 px-2.5 text-[11px] font-bold text-amber-300 hover:bg-amber-400/25 transition-colors"
+                  >
+                    Senaste
+                  </button>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-300 tabular-nums">
+                {loadingEvents ? (
+                  <span className="inline-flex items-center gap-1.5 text-amber-300">
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    Laddar alla omgångar...
+                  </span>
+                ) : (
+                  activeSnapshot && (
+                    <>
+                      {activeSnapshot.eventRank && (
+                        <span>
+                          Omg.rank:{' '}
+                          <strong className="text-white">
+                            #{formatNumber(activeSnapshot.eventRank)}
+                          </strong>
+                        </span>
+                      )}
+                      {activeSnapshot.overallRank && (
+                        <span>
+                          Totalt:{' '}
+                          <strong className="text-emerald-300">
+                            #{formatNumber(activeSnapshot.overallRank)}
+                          </strong>
+                        </span>
+                      )}
+                      <span>
+                        Byten:{' '}
+                        <strong className="text-white">{activeSnapshot.eventTransfers}</strong>
+                        {activeSnapshot.eventTransfersCost > 0 && (
+                          <span className="text-rose-400 ml-0.5">
+                            (−{activeSnapshot.eventTransfersCost})
+                          </span>
+                        )}
+                      </span>
+                      <span>
+                        Lagvärde:{' '}
+                        <strong className="text-white">{formatPrice(activeSnapshot.value)}</strong>
+                      </span>
+                    </>
+                  )
+                )}
+              </div>
+            </div>
+          )}
+
           {pastLineup.length === 0 ? (
             <div className="rounded-xl border border-dashed border-slate-700 p-8 text-center text-sm text-slate-400">
               Ingen spelad trupp att visa ännu. Lägg till spelare eller synka ditt lag nedan.
@@ -516,18 +768,32 @@ export function SquadPitchView({
                             {/* Captain / Vice-captain pill */}
                             {pick.isCaptain && (
                               <span
-                                title="Kapten (×2)"
-                                className="absolute -top-1.5 -right-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-amber-400 text-[10px] font-black text-slate-950 shadow"
+                                title={`Kapten (×${pick.multiplier})`}
+                                className="absolute -top-1.5 -right-1.5 flex h-5 min-w-[20px] px-1 items-center justify-center rounded-full bg-amber-400 text-[10px] font-black text-slate-950 shadow"
                               >
-                                C
+                                {pick.multiplier > 2 ? `C×${pick.multiplier}` : 'C'}
                               </span>
                             )}
                             {pick.isViceCaptain && (
                               <span
-                                title="Vicekapten"
-                                className="absolute -top-1.5 -right-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-slate-300 text-[9px] font-black text-slate-950 shadow"
+                                title={
+                                  pick.multiplier > 1
+                                    ? `Vicekapten aktiv (×${pick.multiplier})`
+                                    : 'Vicekapten'
+                                }
+                                className={`absolute -top-1.5 -right-1.5 flex h-5 min-w-[20px] px-1 items-center justify-center rounded-full text-[9px] font-black text-slate-950 shadow ${
+                                  pick.multiplier > 1 ? 'bg-amber-400' : 'bg-slate-300'
+                                }`}
                               >
-                                VC
+                                {pick.multiplier > 1 ? `VC×${pick.multiplier}` : 'VC'}
+                              </span>
+                            )}
+                            {subbedInIds.has(player.id) && (
+                              <span
+                                title="Inbytt automatiskt från bänken"
+                                className="absolute -top-1.5 -left-1.5 flex h-4 px-1 items-center justify-center rounded-full bg-emerald-400 text-[8px] font-black text-slate-950 shadow"
+                              >
+                                IN
                               </span>
                             )}
 
@@ -628,6 +894,28 @@ export function SquadPitchView({
                 </div>
               )}
 
+              {/* Automatic Substitutions Notice */}
+              {activeSnapshot && activeSnapshot.automaticSubs.length > 0 && (
+                <div className="rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-3 py-2 text-[11px] text-emerald-200 flex items-center gap-2 flex-wrap">
+                  <Repeat className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                  <span className="font-bold">Auto-byten:</span>
+                  {activeSnapshot.automaticSubs.map((sub, idx) => {
+                    const pIn = playerById.get(sub.elementIn)?.webName ?? `#${sub.elementIn}`;
+                    const pOut = playerById.get(sub.elementOut)?.webName ?? `#${sub.elementOut}`;
+                    return (
+                      <span
+                        key={`${sub.elementIn}-${sub.elementOut}-${idx}`}
+                        className="rounded-md bg-slate-950/70 border border-emerald-500/30 px-2 py-0.5 font-semibold"
+                      >
+                        <span className="text-emerald-300">↑ {pIn}</span>
+                        <span className="text-slate-400 mx-1">för</span>
+                        <span className="text-rose-300">↓ {pOut}</span>
+                      </span>
+                    );
+                  })}
+                </div>
+              )}
+
               {/* Bench Row (Past Round) */}
               {pastBench.length > 0 && (
                 <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3 space-y-2">
@@ -645,17 +933,26 @@ export function SquadPitchView({
                       const pts = pick.eventStats?.totalPoints ?? player.eventPoints;
                       const played = pick.eventStats?.played ?? player.eventPoints > 0;
                       const isSelected = selectedPastPlayerId === player.id;
+                      const wasSubbedOut = subbedOutIds.has(player.id);
                       return (
                         <button
                           key={player.id}
                           type="button"
                           onClick={() => setSelectedPastPlayerId(isSelected ? null : player.id)}
-                          className={`flex flex-col items-center rounded-xl border p-1.5 sm:p-2 text-center transition-colors ${
+                          className={`relative flex flex-col items-center rounded-xl border p-1.5 sm:p-2 text-center transition-colors ${
                             isSelected
                               ? 'border-amber-400 bg-slate-900'
                               : 'border-slate-800 bg-slate-950/70 hover:border-slate-700'
                           }`}
                         >
+                          {wasSubbedOut && (
+                            <span
+                              title="Utbytt automatiskt"
+                              className="absolute -top-1.5 -right-1 flex h-4 px-1 items-center justify-center rounded-full bg-rose-500/90 text-[8px] font-black text-white shadow"
+                            >
+                              UT
+                            </span>
+                          )}
                           <span className="text-[9px] font-bold text-slate-400">
                             {POSITION_SHORT[player.position]} • {team?.shortName}
                           </span>
