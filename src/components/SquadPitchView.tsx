@@ -433,7 +433,7 @@ export function SquadPitchView({
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="inline-flex items-center gap-1 rounded-full border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-slate-300">
               <Lock className="h-3 w-3 text-slate-400" />
-              Spelad omgång (skrivskyddad)
+              Spelad omgång
             </span>
             <span className="rounded-full bg-emerald-500/20 border border-emerald-500/40 px-2.5 py-1 font-extrabold text-emerald-300 tabular-nums">
               {pastTotalPoints} p
