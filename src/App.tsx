@@ -1,14 +1,33 @@
-import { useMemo, useState } from 'react';
+import { Suspense, lazy, useMemo, useState } from 'react';
 import { AlertCircle, Loader2 } from 'lucide-react';
 import type { TabId } from './types';
 import { useFantasyData } from './hooks/useFantasyData';
 import { useUserLists } from './hooks/useUserLists';
 import { Layout } from './components/Layout';
 import { PriceMovementsView } from './views/PriceMovementsView';
-import { FormStatsView } from './views/FormStatsView';
-import { FixturesView } from './views/FixturesView';
-import { MySquadView } from './views/MySquadView';
-import { MilestonesView } from './views/MilestonesView';
+
+// Code-split secondary views so initial mobile bundle loads faster
+const FormStatsView = lazy(() =>
+  import('./views/FormStatsView').then((m) => ({ default: m.FormStatsView })),
+);
+const FixturesView = lazy(() =>
+  import('./views/FixturesView').then((m) => ({ default: m.FixturesView })),
+);
+const MySquadView = lazy(() =>
+  import('./views/MySquadView').then((m) => ({ default: m.MySquadView })),
+);
+const MilestonesView = lazy(() =>
+  import('./views/MilestonesView').then((m) => ({ default: m.MilestonesView })),
+);
+
+function ViewFallback() {
+  return (
+    <div className="flex flex-col items-center justify-center py-20 text-blue-200/70 gap-2.5">
+      <Loader2 className="h-6 w-6 animate-spin text-amber-400" />
+      <p className="text-xs">Laddar vy...</p>
+    </div>
+  );
+}
 
 export function App() {
   const [activeTab, setActiveTab] = useState<TabId>('prices');
@@ -90,7 +109,7 @@ export function App() {
           </button>
         </div>
       ) : latest ? (
-        <>
+        <Suspense fallback={<ViewFallback />}>
           {activeTab === 'prices' && (
             <PriceMovementsView
               players={latest.players}
@@ -160,7 +179,7 @@ export function App() {
               onOpenSeason={handleOpenSeasonFromMilestone}
             />
           )}
-        </>
+        </Suspense>
       ) : null}
     </Layout>
   );

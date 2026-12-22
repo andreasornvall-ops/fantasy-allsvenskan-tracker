@@ -1151,25 +1151,17 @@ async function updateMilestonesArchive(seasonId, latestData, managerData, update
     seasons: sortedSeasons,
   };
 
-  await writeFile(MILESTONES_PATH, JSON.stringify(payload, null, 2) + '\n', 'utf8');
+  await writeFile(MILESTONES_PATH, JSON.stringify(payload), 'utf8');
 }
 
 async function writeSeasonArchive(seasonId, latestData, fixturesData, historyData, managerData = null) {
   const dir = path.join(SEASONS_DIR, seasonId);
   await mkdir(dir, { recursive: true });
-  await writeFile(path.join(dir, 'latest.json'), JSON.stringify(latestData, null, 2) + '\n', 'utf8');
-  await writeFile(path.join(dir, 'fixtures.json'), JSON.stringify(fixturesData, null, 2) + '\n', 'utf8');
-  await writeFile(
-    path.join(dir, 'price-history.json'),
-    JSON.stringify(historyData, null, 2) + '\n',
-    'utf8',
-  );
+  await writeFile(path.join(dir, 'latest.json'), JSON.stringify(latestData), 'utf8');
+  await writeFile(path.join(dir, 'fixtures.json'), JSON.stringify(fixturesData), 'utf8');
+  await writeFile(path.join(dir, 'price-history.json'), JSON.stringify(historyData), 'utf8');
   if (managerData) {
-    await writeFile(
-      path.join(dir, 'manager.json'),
-      JSON.stringify(managerData, null, 2) + '\n',
-      'utf8',
-    );
+    await writeFile(path.join(dir, 'manager.json'), JSON.stringify(managerData), 'utf8');
   }
 }
 
@@ -1307,7 +1299,7 @@ async function updateSeasonsIndex(activeEntry, updatedAt) {
     seasons: sorted,
   };
 
-  await writeFile(SEASONS_INDEX_PATH, JSON.stringify(indexPayload, null, 2) + '\n', 'utf8');
+  await writeFile(SEASONS_INDEX_PATH, JSON.stringify(indexPayload), 'utf8');
 }
 
 async function applyFallback(reason, statusCode, updatedAt) {
@@ -1455,13 +1447,13 @@ async function main() {
       }
     }
 
-    // Write root files (backwards-compatible) + archived season files
-    await writeFile(LATEST_PATH, JSON.stringify(transformedLatest, null, 2) + '\n', 'utf8');
-    await writeFile(FIXTURES_PATH, JSON.stringify(transformedFixtures, null, 2) + '\n', 'utf8');
-    await writeFile(PRICE_HISTORY_PATH, JSON.stringify(priceHistory, null, 2) + '\n', 'utf8');
-    await writeFile(PRICE_STATE_PATH, JSON.stringify(nextPriceState, null, 2) + '\n', 'utf8');
+    // Write root files (compact minified JSON) + archived season files
+    await writeFile(LATEST_PATH, JSON.stringify(transformedLatest), 'utf8');
+    await writeFile(FIXTURES_PATH, JSON.stringify(transformedFixtures), 'utf8');
+    await writeFile(PRICE_HISTORY_PATH, JSON.stringify(priceHistory), 'utf8');
+    await writeFile(PRICE_STATE_PATH, JSON.stringify(nextPriceState), 'utf8');
     if (managerData) {
-      await writeFile(MANAGER_PATH, JSON.stringify(managerData, null, 2) + '\n', 'utf8');
+      await writeFile(MANAGER_PATH, JSON.stringify(managerData), 'utf8');
       await updateMilestonesArchive(seasonId, transformedLatest, managerData, updatedAt);
     }
     await writeSeasonArchive(

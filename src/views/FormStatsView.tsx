@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowUp,
@@ -78,11 +78,21 @@ export function FormStatsView({
   const [sortDir, setSortDir] = useState<SortDir>('desc');
 
   const [showMobileFilters, setShowMobileFilters] = useState(false);
+  const [visibleLimit, setVisibleLimit] = useState(60);
   const [showImport, setShowImport] = useState(false);
   const [pasteText, setPasteText] = useState('');
   const [importError, setImportError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const tableScrollRef = useRef<HTMLDivElement | null>(null);
+
+  // Defer high-frequency inputs so typing and slider dragging stay 60fps on mobile
+  const deferredSearch = useDeferredValue(search);
+  const deferredMaxPriceMkr = useDeferredValue(maxPriceMkr);
+
+  // Reset rendered row window whenever filters or sort change
+  useEffect(() => {
+    setVisibleLimit(60);
+  }, [deferredSearch, position, teamFilter, deferredMaxPriceMkr, minMinutes, onlyAvailable, sortKey, sortDir]);
 
   const teamById = useMemo(() => new Map(teams.map((t) => [t.id, t])), [teams]);
 
@@ -355,8 +365,8 @@ export function FormStatsView({
   const activeColumns = columnsByCategory[statCategory];
 
   const filteredPlayers = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    const maxCostInt = Math.round(maxPriceMkr * 10);
+    const q = deferredSearch.trim().toLowerCase();
+    const maxCostInt = Math.round(deferredMaxPriceMkr * 10);
 
     const list = players.filter((p) => {
       if (position !== 'all' && p.position !== position) return false;
@@ -445,10 +455,10 @@ export function FormStatsView({
     });
   }, [
     players,
-    search,
+    deferredSearch,
     position,
     teamFilter,
-    maxPriceMkr,
+    deferredMaxPriceMkr,
     minMinutes,
     onlyAvailable,
     sortKey,
@@ -456,6 +466,11 @@ export function FormStatsView({
     teamById,
     customMetrics,
   ]);
+
+  const visiblePlayers = useMemo(
+    () => filteredPlayers.slice(0, visibleLimit),
+    [filteredPlayers, visibleLimit],
+  );
 
   const SortIcon = ({ col }: { col: string }) => {
     if (sortKey !== col) return <ArrowUpDown className="h-3 w-3 opacity-35 shrink-0" />;
@@ -829,7 +844,7 @@ export function FormStatsView({
                   </td>
                 </tr>
               ) : (
-                filteredPlayers.map((p) => {
+                visiblePlayers.map((p) => {
                   const team = teamById.get(p.teamId);
                   const customRow = customMetrics?.byPlayerId[p.id];
                   return (
@@ -892,6 +907,30 @@ export function FormStatsView({
             </tbody>
           </table>
         </div>
+
+        {filteredPlayers.length > visibleLimit && (
+          <div className="border-t border-[#1b325c] bg-[#0a1730] px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
+            <span className="text-blue-200/70">
+              Visar {visiblePlayers.length} av {filteredPlayers.length}
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setVisibleLimit((n) => n + 80)}
+                className="rounded-lg bg-amber-400 px-3 py-1.5 font-bold text-slate-950 hover:bg-amber-300 active:scale-95 transition-transform"
+              >
+                Visa fler (+80)
+              </button>
+              <button
+                type="button"
+                onClick={() => setVisibleLimit(filteredPlayers.length)}
+                className="rounded-lg border border-[#244075] bg-[#0e1f40] px-3 py-1.5 font-semibold text-slate-200 hover:text-white"
+              >
+                Visa alla
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
