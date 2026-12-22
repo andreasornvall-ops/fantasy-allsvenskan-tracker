@@ -386,8 +386,8 @@ export function FixturesView({
           </div>
         ) : (
           <div
-            className="overflow-x-auto overscroll-x-contain touch-pan-x"
-            style={{ WebkitOverflowScrolling: 'touch' }}
+            className="overflow-x-auto overscroll-x-contain"
+            style={{ WebkitOverflowScrolling: 'touch', touchAction: 'pan-x pan-y' }}
           >
             <table className="w-full text-left border-collapse">
               <thead>

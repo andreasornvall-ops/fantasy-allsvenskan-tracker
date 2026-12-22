@@ -765,8 +765,8 @@ export function FormStatsView({
       <div className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] overflow-hidden">
         <div
           ref={tableScrollRef}
-          className="overflow-x-auto overscroll-x-contain touch-pan-x"
-          style={{ WebkitOverflowScrolling: 'touch' }}
+          className="overflow-x-auto overscroll-x-contain"
+          style={{ WebkitOverflowScrolling: 'touch', touchAction: 'pan-x pan-y' }}
         >
           <table className="w-full text-left border-collapse">
             <thead>
