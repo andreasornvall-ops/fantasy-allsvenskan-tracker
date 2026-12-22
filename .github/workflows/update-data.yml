@@ -10,6 +10,10 @@ on:
         description: 'Valfri säsongsetikett (lämna tomt för automatisk detektering)'
         required: false
         default: ''
+      manager_id:
+        description: 'Valfritt Lag-ID i Fantasy Allsvenskan (t.ex. 624)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -35,6 +39,7 @@ jobs:
       - name: Hämta aktuell data & logga prisrörelser
         env:
           TARGET_SEASON: ${{ github.event.inputs.season || '' }}
+          MANAGER_ID: ${{ github.event.inputs.manager_id || vars.MANAGER_ID || '624' }}
         run: node scripts/fetch-data.mjs
 
       - name: Committa uppdaterad data vid ändringar

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type {
   FixturesData,
   LatestData,
+  ManagerData,
   PriceHistoryData,
   SeasonOption,
   SeasonsIndex,
@@ -16,6 +17,7 @@ interface FantasyDataState {
   latest: LatestData | null;
   fixtures: FixturesData | null;
   priceHistory: PriceHistoryData | null;
+  manager: ManagerData | null;
   loading: boolean;
   error: string | null;
   reload: () => void;
@@ -45,6 +47,7 @@ export function useFantasyData(): FantasyDataState {
   const [latest, setLatest] = useState<LatestData | null>(null);
   const [fixtures, setFixtures] = useState<FixturesData | null>(null);
   const [priceHistory, setPriceHistory] = useState<PriceHistoryData | null>(null);
+  const [manager, setManager] = useState<ManagerData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [nonce, setNonce] = useState(0);
@@ -115,12 +118,14 @@ export function useFantasyData(): FantasyDataState {
     const latestUrl = `${base}${seasonOpt?.latestPath ?? 'data/latest.json'}`;
     const fixturesUrl = `${base}${seasonOpt?.fixturesPath ?? 'data/fixtures.json'}`;
     const historyUrl = `${base}${seasonOpt?.priceHistoryPath ?? 'data/price-history.json'}`;
+    const managerUrl = seasonOpt?.managerPath ? `${base}${seasonOpt.managerPath}` : null;
 
     (async () => {
-      const [latestRes, fixturesRes, historyRes] = await Promise.all([
+      const [latestRes, fixturesRes, historyRes, managerRes] = await Promise.all([
         fetchJsonOrNull<LatestData>(latestUrl),
         fetchJsonOrNull<FixturesData>(fixturesUrl),
         fetchJsonOrNull<PriceHistoryData>(historyUrl),
+        managerUrl ? fetchJsonOrNull<ManagerData>(managerUrl) : Promise.resolve(null),
       ]);
 
       if (!active) return;
@@ -141,6 +146,7 @@ export function useFantasyData(): FantasyDataState {
             entries: [],
           },
         );
+        setManager(managerRes);
         setLoading(false);
         return;
       }
@@ -158,6 +164,7 @@ export function useFantasyData(): FantasyDataState {
         setLatest(fallback.latest);
         setFixtures(fallback.fixtures);
         setPriceHistory(fallback.priceHistory);
+        setManager(null);
       } else {
         setError('Kunde inte läsa in spelardata för vald säsong.');
       }
@@ -176,6 +183,7 @@ export function useFantasyData(): FantasyDataState {
     latest,
     fixtures,
     priceHistory,
+    manager,
     loading,
     error,
     reload,

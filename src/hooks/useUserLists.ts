@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { CustomMetricsState, Player, SquadEntry } from '../types';
+import type { CustomMetricsState, ManagerPick, Player, SquadEntry } from '../types';
 
 const LEGACY_SQUAD_KEY = 'fa_tracker_squad_v1';
 const LEGACY_WATCHLIST_KEY = 'fa_tracker_watchlist_v1';
@@ -225,6 +225,19 @@ export function useUserLists(seasonId: string) {
     [persistSquad, persistWatchlist],
   );
 
+  const syncSquadFromPicks = useCallback(
+    (picks: ManagerPick[]) => {
+      if (!picks || picks.length === 0) return;
+      const nextSquad: SquadEntry[] = picks.map((p) => ({
+        playerId: p.playerId,
+        role: p.role,
+      }));
+      setSquad(nextSquad);
+      persistSquad(nextSquad);
+    },
+    [persistSquad],
+  );
+
   const clearSquadAndWatchlist = useCallback(() => {
     setSquad([]);
     setWatchlist([]);
@@ -245,6 +258,7 @@ export function useUserLists(seasonId: string) {
     toggleBench,
     moveWatchlistToSquad,
     seedSampleSquad,
+    syncSquadFromPicks,
     clearSquadAndWatchlist,
   };
 }

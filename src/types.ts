@@ -147,12 +147,83 @@ export interface SeasonOption {
   latestPath: string;
   fixturesPath: string;
   priceHistoryPath: string;
+  managerPath?: string;
 }
 
 export interface SeasonsIndex {
   defaultSeason: string;
   updatedAt: string;
   seasons: SeasonOption[];
+}
+
+export interface ManagerPick {
+  playerId: number;
+  slot: number;
+  multiplier: number;
+  isCaptain: boolean;
+  isViceCaptain: boolean;
+  role: 'starter' | 'bench';
+}
+
+export interface ManagerChip {
+  name: string;
+  event: number;
+  time: string | null;
+}
+
+export interface ManagerHistoryRow {
+  event: number;
+  points: number;
+  totalPoints: number;
+  eventRank: number | null;
+  overallRank: number | null;
+  overallRankPercentage: string | null;
+  bank: number;
+  value: number;
+  eventTransfers: number;
+  eventTransfersCost: number;
+  pointsOnBench: number;
+}
+
+export interface LeagueStandingRow {
+  entryId: number;
+  entryName: string;
+  playerName: string;
+  rank: number;
+  lastRank: number;
+  eventTotal: number;
+  total: number;
+}
+
+export interface ManagerLeague {
+  id: number;
+  name: string;
+  leagueType: string;
+  entryRank: number | null;
+  entryLastRank: number | null;
+  rankCount: number | null;
+  standings: LeagueStandingRow[];
+}
+
+export interface ManagerData {
+  updatedAt: string;
+  id: number;
+  teamName: string;
+  managerName: string;
+  favouriteTeamId: number | null;
+  overallPoints: number;
+  overallRank: number | null;
+  overallRankPercentage: string | null;
+  eventPoints: number;
+  currentEvent: number | null;
+  activeChip: string | null;
+  bank: number;
+  teamValue: number;
+  pointsOnBench: number;
+  picks: ManagerPick[];
+  chips: ManagerChip[];
+  history: ManagerHistoryRow[];
+  leagues: ManagerLeague[];
 }
 
 export interface TeamFixtureCell {

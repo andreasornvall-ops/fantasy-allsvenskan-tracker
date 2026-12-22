@@ -18,6 +18,7 @@ export function App() {
     latest,
     fixtures,
     priceHistory,
+    manager,
     loading,
     error,
     reload,
@@ -35,6 +36,7 @@ export function App() {
     toggleBench,
     moveWatchlistToSquad,
     seedSampleSquad,
+    syncSquadFromPicks,
     clearSquadAndWatchlist,
   } = useUserLists(selectedSeasonId);
 
@@ -120,6 +122,7 @@ export function App() {
               teams={latest.teams}
               fixtures={fixtures?.fixtures ?? []}
               nextEvent={latest.meta.nextEvent}
+              manager={manager}
               squad={squad}
               watchlist={watchlist}
               squadIds={squadIds}
@@ -129,6 +132,7 @@ export function App() {
               onToggleBench={toggleBench}
               onMoveWatchlistToSquad={moveWatchlistToSquad}
               onSeedSampleSquad={seedSampleSquad}
+              onSyncFromManager={syncSquadFromPicks}
               onClearAll={clearSquadAndWatchlist}
             />
           )}
