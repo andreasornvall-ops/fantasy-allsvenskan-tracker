@@ -153,15 +153,6 @@ export function PriceMovementsView({
       .slice(0, 20);
   }, [priceHistory.length, scopedPlayers, historyFilter]);
 
-  const risesCount =
-    priceHistory.length > 0
-      ? priceHistory.filter((e) => e.change > 0).length
-      : players.filter((p) => p.costChangeStart > 0).length;
-  const fallsCount =
-    priceHistory.length > 0
-      ? priceHistory.filter((e) => e.change < 0).length
-      : players.filter((p) => p.costChangeStart < 0).length;
-
   const renderPredictionRow = (p: Player, direction: 'rise' | 'fall') => {
     const team = teamById.get(p.teamId);
     const isRise = direction === 'rise';
@@ -400,7 +391,7 @@ export function PriceMovementsView({
       )}
 
       {/* Summary KPI Cards */}
-      <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
         <div className="rounded-2xl border border-emerald-500/25 bg-[#0e1f40] p-3 sm:p-3.5">
           <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-400">
             <span>Troliga +0,1 inatt</span>
@@ -421,28 +412,6 @@ export function PriceMovementsView({
             {fallTonightCount}
           </p>
           <p className="text-[11px] text-slate-400">≥ 95% framsteg</p>
-        </div>
-
-        <div className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] p-3 sm:p-3.5">
-          <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-400">
-            <span>Höjningar</span>
-            <ArrowUpRight className="h-4 w-4 text-emerald-400 shrink-0" />
-          </div>
-          <p className="mt-1 text-xl sm:text-2xl font-bold text-white tabular-nums">{risesCount}</p>
-          <p className="text-[11px] text-slate-400">
-            {priceHistory.length > 0 ? 'Loggade' : 'Under säsongen'}
-          </p>
-        </div>
-
-        <div className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] p-3 sm:p-3.5">
-          <div className="flex items-center justify-between text-[11px] sm:text-xs text-slate-400">
-            <span>Sänkningar</span>
-            <ArrowDownRight className="h-4 w-4 text-rose-400 shrink-0" />
-          </div>
-          <p className="mt-1 text-xl sm:text-2xl font-bold text-white tabular-nums">{fallsCount}</p>
-          <p className="text-[11px] text-slate-400">
-            {priceHistory.length > 0 ? 'Loggade' : 'Under säsongen'}
-          </p>
         </div>
       </div>
 
