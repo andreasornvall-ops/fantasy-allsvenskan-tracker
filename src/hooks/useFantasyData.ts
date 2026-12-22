@@ -3,6 +3,7 @@ import type {
   FixturesData,
   LatestData,
   ManagerData,
+  MilestonesData,
   PriceHistoryData,
   SeasonOption,
   SeasonsIndex,
@@ -18,6 +19,7 @@ interface FantasyDataState {
   fixtures: FixturesData | null;
   priceHistory: PriceHistoryData | null;
   manager: ManagerData | null;
+  milestones: MilestonesData | null;
   loading: boolean;
   error: string | null;
   reload: () => void;
@@ -48,6 +50,7 @@ export function useFantasyData(): FantasyDataState {
   const [fixtures, setFixtures] = useState<FixturesData | null>(null);
   const [priceHistory, setPriceHistory] = useState<PriceHistoryData | null>(null);
   const [manager, setManager] = useState<ManagerData | null>(null);
+  const [milestones, setMilestones] = useState<MilestonesData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [nonce, setNonce] = useState(0);
@@ -63,14 +66,21 @@ export function useFantasyData(): FantasyDataState {
     }
   }, []);
 
-  // 1. Load available seasons index
+  // 1. Load available seasons index and career milestones
   useEffect(() => {
     let active = true;
     const base = import.meta.env.BASE_URL;
 
     (async () => {
-      const index = await fetchJsonOrNull<SeasonsIndex>(`${base}data/seasons.json`);
+      const [index, milestonesRes] = await Promise.all([
+        fetchJsonOrNull<SeasonsIndex>(`${base}data/seasons.json`),
+        fetchJsonOrNull<MilestonesData>(`${base}data/milestones.json`),
+      ]);
       if (!active) return;
+
+      if (milestonesRes && Array.isArray(milestonesRes.seasons)) {
+        setMilestones(milestonesRes);
+      }
 
       if (index && Array.isArray(index.seasons) && index.seasons.length > 0) {
         setSeasons(index.seasons);
@@ -184,6 +194,7 @@ export function useFantasyData(): FantasyDataState {
     fixtures,
     priceHistory,
     manager,
+    milestones,
     loading,
     error,
     reload,

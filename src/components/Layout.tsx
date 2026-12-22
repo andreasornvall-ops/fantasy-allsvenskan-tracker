@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import {
   Activity,
   AlertCircle,
+  Award,
   BarChart3,
   Calendar,
   CalendarDays,
@@ -22,6 +23,7 @@ interface LayoutProps {
   squadCount: number;
   watchlistCount: number;
   alertCount: number;
+  milestonesCount: number;
   loading: boolean;
   onReload: () => void;
   children: ReactNode;
@@ -31,7 +33,8 @@ const NAV_ITEMS: { id: TabId; label: string; shortLabel: string; Icon: typeof Tr
   { id: 'prices', label: 'Prisrörelser', shortLabel: 'Priser', Icon: TrendingUp },
   { id: 'stats', label: 'Form & Stats', shortLabel: 'Form', Icon: BarChart3 },
   { id: 'fixtures', label: 'Spelschema', shortLabel: 'Schema', Icon: CalendarDays },
-  { id: 'squad', label: 'Min Trupp & Bevakning', shortLabel: 'Trupp', Icon: Shield },
+  { id: 'squad', label: 'Min Trupp & Ligor', shortLabel: 'Trupp', Icon: Shield },
+  { id: 'milestones', label: 'Milstolpar', shortLabel: 'Milstolpar', Icon: Award },
 ];
 
 export function Layout({
@@ -44,6 +47,7 @@ export function Layout({
   squadCount,
   watchlistCount,
   alertCount,
+  milestonesCount,
   loading,
   onReload,
   children,
@@ -98,7 +102,9 @@ export function Layout({
                 ? `${squadCount}/${watchlistCount}`
                 : id === 'prices' && alertCount > 0
                   ? String(alertCount)
-                  : null;
+                  : id === 'milestones' && milestonesCount > 0
+                    ? String(milestonesCount)
+                    : null;
 
             return (
               <button
@@ -249,7 +255,7 @@ export function Layout({
         aria-label="Mobilnavigering"
         className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-800 bg-[#0f172a]/95 backdrop-blur-lg pb-[env(safe-area-inset-bottom)]"
       >
-        <div className="grid grid-cols-4 h-16">
+        <div className="grid grid-cols-5 h-16">
           {NAV_ITEMS.map(({ id, shortLabel, Icon }) => {
             const active = activeTab === id;
             const showDot =
@@ -260,12 +266,12 @@ export function Layout({
                 key={id}
                 type="button"
                 onClick={() => onChangeTab(id)}
-                className={`relative flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors ${
+                className={`relative flex flex-col items-center justify-center gap-1 text-[10px] font-medium transition-colors ${
                   active ? 'text-emerald-400' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 {active && (
-                  <span className="absolute top-0 inset-x-4 h-0.5 rounded-full bg-emerald-400" />
+                  <span className="absolute top-0 inset-x-3 h-0.5 rounded-full bg-emerald-400" />
                 )}
                 <div className="relative">
                   <Icon className="h-5 w-5" />
@@ -273,7 +279,7 @@ export function Layout({
                     <span className="absolute -top-1 -right-1.5 h-2 w-2 rounded-full bg-amber-400" />
                   )}
                 </div>
-                <span>{shortLabel}</span>
+                <span className="truncate max-w-full px-0.5">{shortLabel}</span>
               </button>
             );
           })}

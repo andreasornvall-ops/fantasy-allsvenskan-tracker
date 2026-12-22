@@ -12,6 +12,7 @@ const LATEST_PATH = path.join(DATA_DIR, 'latest.json');
 const FIXTURES_PATH = path.join(DATA_DIR, 'fixtures.json');
 const PRICE_HISTORY_PATH = path.join(DATA_DIR, 'price-history.json');
 const MANAGER_PATH = path.join(DATA_DIR, 'manager.json');
+const MILESTONES_PATH = path.join(DATA_DIR, 'milestones.json');
 const MOCK_FALLBACK_PATH = path.join(DATA_DIR, 'mock-fallback.json');
 const SEASONS_INDEX_PATH = path.join(DATA_DIR, 'seasons.json');
 
@@ -482,6 +483,15 @@ async function fetchManagerBundle(managerId, currentEvent, updatedAt) {
       }))
     : [];
 
+  const pastSeasons = Array.isArray(historyRaw?.past)
+    ? historyRaw.past.map((ps) => ({
+        season: String(ps.season_name || '').trim(),
+        totalPoints: toNum(ps.total_points),
+        finalRank: ps.rank === null || ps.rank === undefined ? null : toNum(ps.rank),
+        rankPercentage: ps.rank_percentage ? String(ps.rank_percentage) : null,
+      }))
+    : [];
+
   const entryHistory = picksRaw?.entry_history || null;
   const latestHist = history.length > 0 ? history[history.length - 1] : null;
 
@@ -509,8 +519,181 @@ async function fetchManagerBundle(managerId, currentEvent, updatedAt) {
     picks,
     chips,
     history,
+    pastSeasons,
     leagues,
   };
+}
+
+function buildMilestoneFromSeason(seasonId, latestData, managerData, updatedAt) {
+  const history = managerData.history || [];
+  const validRanks = history.filter((h) => h.overallRank !== null && h.overallRank > 0);
+  const bestRankRow =
+    validRanks.length > 0
+      ? validRanks.reduce((best, cur) =>
+          cur.overallRank < best.overallRank ? cur : best,
+        )
+      : null;
+
+  const bestEventRow =
+    history.length > 0
+      ? history.reduce((best, cur) => (cur.points > best.points ? cur : best))
+      : null;
+
+  const worstEventRow =
+    history.length > 0
+      ? history.reduce((worst, cur) => (cur.points < worst.points ? cur : worst))
+      : null;
+
+  const avgEventPoints =
+    history.length > 0
+      ? Number(
+          (history.reduce((sum, h) => sum + h.points, 0) / history.length).toFixed(1),
+        )
+      : 0;
+
+  const totalTransfers = history.reduce((sum, h) => sum + h.eventTransfers, 0);
+  const totalTransferHits = history.reduce((sum, h) => sum + h.eventTransfersCost, 0);
+  const totalBenchPoints = history.reduce((sum, h) => sum + h.pointsOnBench, 0);
+
+  const playerById = new Map((latestData.players || []).map((p) => [p.id, p]));
+  const teamById = new Map((latestData.teams || []).map((t) => [t.id, t]));
+
+  const finalSquad = (managerData.picks || []).map((pick) => {
+    const pl = playerById.get(pick.playerId);
+    const tm = pl ? teamById.get(pl.teamId) : null;
+    return {
+      playerId: pick.playerId,
+      webName: pl?.webName || `#${pick.playerId}`,
+      teamShort: tm?.shortName || 'LAG',
+      position: pl?.position || 3,
+      role: pick.role,
+      isCaptain: pick.isCaptain,
+      isViceCaptain: pick.isViceCaptain,
+      totalPoints: pl?.totalPoints || 0,
+    };
+  });
+
+  const topLeagues = (managerData.leagues || [])
+    .filter((l) => l.leagueType === 'x' && l.entryRank !== null)
+    .sort((a, b) => (a.entryRank ?? 999999) - (b.entryRank ?? 999999))
+    .slice(0, 8)
+    .map((l) => ({
+      id: l.id,
+      name: l.name,
+      rank: l.entryRank,
+      rankCount: l.rankCount,
+      leagueType: l.leagueType,
+    }));
+
+  const finished =
+    Array.isArray(latestData.events) &&
+    latestData.events.length > 0 &&
+    latestData.events.every((e) => e.finished);
+
+  return {
+    season: seasonId,
+    detailLevel: 'full',
+    finished,
+    managerId: managerData.id,
+    teamName: managerData.teamName,
+    managerName: managerData.managerName,
+    totalPoints: managerData.overallPoints,
+    finalRank: managerData.overallRank,
+    rankPercentage: managerData.overallRankPercentage,
+    bestOverallRank: bestRankRow?.overallRank ?? managerData.overallRank,
+    bestOverallRankEvent: bestRankRow?.event ?? managerData.currentEvent,
+    bestEventPoints: bestEventRow?.points ?? managerData.eventPoints,
+    bestEvent: bestEventRow?.event ?? managerData.currentEvent,
+    worstEventPoints: worstEventRow?.points ?? null,
+    worstEvent: worstEventRow?.event ?? null,
+    avgEventPoints,
+    finalTeamValue: managerData.teamValue,
+    finalBank: managerData.bank,
+    totalTransfers,
+    totalTransferHits,
+    totalBenchPoints,
+    eventsPlayed: history.length,
+    chips: managerData.chips || [],
+    topLeagues,
+    finalSquad,
+    rankCurve: history
+      .filter((h) => h.overallRank !== null && h.overallRank > 0)
+      .map((h) => ({
+        event: h.event,
+        rank: h.overallRank,
+        points: h.points,
+      })),
+    hasSeasonArchive: true,
+    updatedAt,
+  };
+}
+
+async function updateMilestonesArchive(seasonId, latestData, managerData, updatedAt) {
+  if (!managerData) return;
+
+  const existing = await readJsonSafe(MILESTONES_PATH);
+  const bySeason = new Map();
+
+  // Preserve all previously archived seasons (never lose 2026 when 2027 gets a new Lag-ID!)
+  if (existing && Array.isArray(existing.seasons)) {
+    for (const s of existing.seasons) {
+      if (s?.season) bySeason.set(String(s.season), s);
+    }
+  }
+
+  // Merge historical seasons from API history.past (only when no full archive exists yet)
+  for (const ps of managerData.pastSeasons || []) {
+    if (!ps.season) continue;
+    const prev = bySeason.get(ps.season);
+    if (prev && prev.detailLevel === 'full') continue;
+    bySeason.set(ps.season, {
+      season: ps.season,
+      detailLevel: 'summary',
+      finished: true,
+      managerId: null,
+      teamName: prev?.teamName || managerData.teamName,
+      managerName: managerData.managerName,
+      totalPoints: ps.totalPoints,
+      finalRank: ps.finalRank,
+      rankPercentage: ps.rankPercentage,
+      bestOverallRank: null,
+      bestOverallRankEvent: null,
+      bestEventPoints: null,
+      bestEvent: null,
+      worstEventPoints: null,
+      worstEvent: null,
+      avgEventPoints: null,
+      finalTeamValue: null,
+      finalBank: null,
+      totalTransfers: null,
+      totalTransferHits: null,
+      totalBenchPoints: null,
+      eventsPlayed: null,
+      chips: [],
+      topLeagues: [],
+      finalSquad: [],
+      rankCurve: [],
+      hasSeasonArchive: false,
+      updatedAt,
+    });
+  }
+
+  // Upsert rich full snapshot for the current live season
+  const fullEntry = buildMilestoneFromSeason(seasonId, latestData, managerData, updatedAt);
+  bySeason.set(seasonId, fullEntry);
+
+  const sortedSeasons = Array.from(bySeason.values()).sort((a, b) =>
+    String(b.season).localeCompare(String(a.season), 'sv', { numeric: true }),
+  );
+
+  const payload = {
+    updatedAt,
+    managerName: managerData.managerName || existing?.managerName || '',
+    latestTeamName: managerData.teamName || existing?.latestTeamName || '',
+    seasons: sortedSeasons,
+  };
+
+  await writeFile(MILESTONES_PATH, JSON.stringify(payload, null, 2) + '\n', 'utf8');
 }
 
 async function writeSeasonArchive(seasonId, latestData, fixturesData, historyData, managerData = null) {
@@ -750,6 +933,7 @@ async function main() {
     await writeFile(PRICE_HISTORY_PATH, JSON.stringify(priceHistory, null, 2) + '\n', 'utf8');
     if (managerData) {
       await writeFile(MANAGER_PATH, JSON.stringify(managerData, null, 2) + '\n', 'utf8');
+      await updateMilestonesArchive(seasonId, transformedLatest, managerData, updatedAt);
     }
     await writeSeasonArchive(
       seasonId,

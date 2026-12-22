@@ -123,7 +123,7 @@ export interface SquadEntry {
   role: 'starter' | 'bench';
 }
 
-export type TabId = 'prices' | 'stats' | 'fixtures' | 'squad';
+export type TabId = 'prices' | 'stats' | 'fixtures' | 'squad' | 'milestones';
 
 export interface CustomMetricsState {
   columns: string[];
@@ -224,6 +224,69 @@ export interface ManagerData {
   chips: ManagerChip[];
   history: ManagerHistoryRow[];
   leagues: ManagerLeague[];
+}
+
+export interface MilestoneSquadPlayer {
+  playerId: number;
+  webName: string;
+  teamShort: string;
+  position: PositionId;
+  role: 'starter' | 'bench';
+  isCaptain: boolean;
+  isViceCaptain: boolean;
+  totalPoints: number;
+}
+
+export interface MilestoneTopLeague {
+  id: number;
+  name: string;
+  rank: number | null;
+  rankCount: number | null;
+  leagueType: string;
+}
+
+export interface MilestoneRankPoint {
+  event: number;
+  rank: number;
+  points: number;
+}
+
+export interface SeasonMilestone {
+  season: string;
+  detailLevel: 'full' | 'summary';
+  finished: boolean;
+  managerId: number | null;
+  teamName: string;
+  managerName: string;
+  totalPoints: number;
+  finalRank: number | null;
+  rankPercentage: string | null;
+  bestOverallRank: number | null;
+  bestOverallRankEvent: number | null;
+  bestEventPoints: number | null;
+  bestEvent: number | null;
+  worstEventPoints: number | null;
+  worstEvent: number | null;
+  avgEventPoints: number | null;
+  finalTeamValue: number | null;
+  finalBank: number | null;
+  totalTransfers: number | null;
+  totalTransferHits: number | null;
+  totalBenchPoints: number | null;
+  eventsPlayed: number | null;
+  chips: ManagerChip[];
+  topLeagues: MilestoneTopLeague[];
+  finalSquad: MilestoneSquadPlayer[];
+  rankCurve: MilestoneRankPoint[];
+  hasSeasonArchive: boolean;
+  updatedAt: string;
+}
+
+export interface MilestonesData {
+  updatedAt: string;
+  managerName: string;
+  latestTeamName: string;
+  seasons: SeasonMilestone[];
 }
 
 export interface TeamFixtureCell {

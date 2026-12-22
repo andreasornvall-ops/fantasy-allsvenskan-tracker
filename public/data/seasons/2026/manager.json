@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T16:25:36.489Z",
+  "updatedAt": "2026-12-22T16:32:48.971Z",
   "id": 624,
   "teamName": "Kaknäs BK",
   "managerName": "Andreas Örnvall",
@@ -552,6 +552,56 @@
       "eventTransfers": 1,
       "eventTransfersCost": 0,
       "pointsOnBench": 20
+    }
+  ],
+  "pastSeasons": [
+    {
+      "season": "2018",
+      "totalPoints": 1209,
+      "finalRank": 11033,
+      "rankPercentage": null
+    },
+    {
+      "season": "2019",
+      "totalPoints": 1670,
+      "finalRank": 5420,
+      "rankPercentage": null
+    },
+    {
+      "season": "2020",
+      "totalPoints": 1614,
+      "finalRank": 3857,
+      "rankPercentage": null
+    },
+    {
+      "season": "2021",
+      "totalPoints": 1889,
+      "finalRank": 805,
+      "rankPercentage": null
+    },
+    {
+      "season": "2022",
+      "totalPoints": 1629,
+      "finalRank": 8362,
+      "rankPercentage": null
+    },
+    {
+      "season": "2023",
+      "totalPoints": 1712,
+      "finalRank": 5163,
+      "rankPercentage": null
+    },
+    {
+      "season": "2024",
+      "totalPoints": 1724,
+      "finalRank": 5534,
+      "rankPercentage": null
+    },
+    {
+      "season": "2025",
+      "totalPoints": 1977,
+      "finalRank": 6429,
+      "rankPercentage": "9"
     }
   ],
   "leagues": [

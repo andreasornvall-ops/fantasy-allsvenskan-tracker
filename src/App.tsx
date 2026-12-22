@@ -8,6 +8,7 @@ import { PriceMovementsView } from './views/PriceMovementsView';
 import { FormStatsView } from './views/FormStatsView';
 import { FixturesView } from './views/FixturesView';
 import { MySquadView } from './views/MySquadView';
+import { MilestonesView } from './views/MilestonesView';
 
 export function App() {
   const [activeTab, setActiveTab] = useState<TabId>('prices');
@@ -19,6 +20,7 @@ export function App() {
     fixtures,
     priceHistory,
     manager,
+    milestones,
     loading,
     error,
     reload,
@@ -47,6 +49,13 @@ export function App() {
     ).length;
   }, [latest, trackedIds]);
 
+  const availableSeasonIds = useMemo(() => new Set(seasons.map((s) => s.id)), [seasons]);
+
+  const handleOpenSeasonFromMilestone = (seasonId: string) => {
+    onSelectSeason(seasonId);
+    setActiveTab('squad');
+  };
+
   return (
     <Layout
       activeTab={activeTab}
@@ -58,6 +67,7 @@ export function App() {
       squadCount={squad.length}
       watchlistCount={watchlist.length}
       alertCount={alertCount}
+      milestonesCount={milestones?.seasons.length ?? 0}
       loading={loading}
       onReload={reload}
     >
@@ -134,6 +144,14 @@ export function App() {
               onSeedSampleSquad={seedSampleSquad}
               onSyncFromManager={syncSquadFromPicks}
               onClearAll={clearSquadAndWatchlist}
+            />
+          )}
+
+          {activeTab === 'milestones' && (
+            <MilestonesView
+              milestones={milestones}
+              availableSeasonIds={availableSeasonIds}
+              onOpenSeason={handleOpenSeasonFromMilestone}
             />
           )}
         </>
