@@ -403,6 +403,25 @@ function transformBootstrap(
       chipActivity,
     });
 
+    const minutes = toNum(p.minutes, 0);
+    const goalsScored = toNum(p.goals_scored, 0);
+    const assists = toNum(p.assists, 0);
+    const attackingBonus = toNum(p.attacking_bonus, 0);
+    const defendingBonus = toNum(p.defending_bonus, 0);
+    const keyPasses = toNum(p.key_passes, 0);
+    const cbi = toNum(p.clearances_blocks_interceptions, 0);
+    const winningGoals = toNum(p.winning_goals, 0);
+    const dreamteamCount = toNum(p.dreamteam_count, 0);
+    const penaltiesSaved = toNum(p.penalties_saved, 0);
+    const penaltiesMissed = toNum(p.penalties_missed, 0);
+    const epNext = toNum(p.ep_next, 0);
+    const priceChangeLockedUntil = p.price_change_locked_until || null;
+    const per90Factor = minutes >= 90 ? 90 / minutes : 0;
+    const pointsPer90 = minutes >= 90 ? Number((totalPoints * per90Factor).toFixed(2)) : 0;
+    const giPer90 = minutes >= 90 ? Number(((goalsScored + assists) * per90Factor).toFixed(2)) : 0;
+    const keyPassesPer90 = minutes >= 90 ? Number((keyPasses * per90Factor).toFixed(2)) : 0;
+    const cbiPer90 = minutes >= 90 ? Number((cbi * per90Factor).toFixed(2)) : 0;
+
     return {
       id,
       webName: String(p.web_name || `${p.first_name || ''} ${p.second_name || ''}`.trim()),
@@ -418,13 +437,27 @@ function transformBootstrap(
       totalPoints,
       eventPoints: toNum(p.event_points, 0),
       selectedByPercent,
-      minutes: toNum(p.minutes, 0),
-      goalsScored: toNum(p.goals_scored, 0),
-      assists: toNum(p.assists, 0),
+      minutes,
+      goalsScored,
+      assists,
       cleanSheets: toNum(p.clean_sheets, 0),
       goalsConceded: toNum(p.goals_conceded, 0),
       saves: toNum(p.saves, 0),
-      bonus: toNum(p.bonus, 0),
+      bonus: attackingBonus + defendingBonus,
+      attackingBonus,
+      defendingBonus,
+      keyPasses,
+      cbi,
+      winningGoals,
+      dreamteamCount,
+      penaltiesSaved,
+      penaltiesMissed,
+      epNext,
+      priceChangeLockedUntil,
+      pointsPer90,
+      giPer90,
+      keyPassesPer90,
+      cbiPer90,
       yellowCards: toNum(p.yellow_cards, 0),
       redCards: toNum(p.red_cards, 0),
       transfersInEvent,
@@ -957,6 +990,16 @@ async function ensureDemoSeasonArchive(updatedAt) {
   const demoPlayers = (fallback.latest.players || []).map((p) => {
     const net = toNum(p.transfersInEvent, 0) - toNum(p.transfersOutEvent, 0);
     const estPerHour = net !== 0 ? Number((net / 36).toFixed(1)) : 0;
+    const minutes = toNum(p.minutes, 0);
+    const goals = toNum(p.goalsScored, 0);
+    const assists = toNum(p.assists, 0);
+    const totalPoints = toNum(p.totalPoints, 0);
+    const pos = toNum(p.position, 3);
+    const attackingBonus = pos >= 3 ? Math.round(toNum(p.bonus, 0) * 0.8) : Math.round(toNum(p.bonus, 0) * 0.3);
+    const defendingBonus = Math.max(0, toNum(p.bonus, 0) - attackingBonus);
+    const keyPasses = pos === 1 ? 1 : Math.round(assists * 4.5 + goals * 1.4 + 6);
+    const cbi = pos === 2 ? Math.round(minutes * 0.085) : pos === 3 ? Math.round(minutes * 0.05) : Math.round(minutes * 0.02);
+    const factor = minutes >= 90 ? 90 / minutes : 0;
     const mom = calculateMomentum({
       netAfterConsumed: net,
       transfersInEvent: toNum(p.transfersInEvent, 0),
@@ -968,7 +1011,23 @@ async function ensureDemoSeasonArchive(updatedAt) {
       totalManagers: demoTotalManagers,
       chipActivity: demoChipActivity,
     });
-    return { ...p, ...mom };
+    return {
+      ...p,
+      attackingBonus,
+      defendingBonus,
+      keyPasses,
+      cbi,
+      winningGoals: Math.max(0, Math.round(goals * 0.35)),
+      dreamteamCount: Math.max(0, Math.round(totalPoints / 35)),
+      penaltiesSaved: 0,
+      penaltiesMissed: 0,
+      epNext: Number((toNum(p.form, 0) * 0.95).toFixed(1)),
+      pointsPer90: minutes >= 90 ? Number((totalPoints * factor).toFixed(2)) : 0,
+      giPer90: minutes >= 90 ? Number(((goals + assists) * factor).toFixed(2)) : 0,
+      keyPassesPer90: minutes >= 90 ? Number((keyPasses * factor).toFixed(2)) : 0,
+      cbiPer90: minutes >= 90 ? Number((cbi * factor).toFixed(2)) : 0,
+      ...mom,
+    };
   });
 
   const demoLatest = {
