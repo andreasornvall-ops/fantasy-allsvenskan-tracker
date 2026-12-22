@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T17:04:43.563Z",
+  "updatedAt": "2026-12-22T17:10:43.958Z",
   "id": 624,
   "teamName": "Kaknäs BK",
   "managerName": "Andreas Örnvall",
@@ -20,7 +20,25 @@
       "multiplier": 1,
       "isCaptain": false,
       "isViceCaptain": false,
-      "role": "starter"
+      "role": "starter",
+      "eventStats": {
+        "minutes": 90,
+        "goalsScored": 0,
+        "assists": 0,
+        "cleanSheets": 0,
+        "goalsConceded": 1,
+        "saves": 1,
+        "attackingBonus": 0,
+        "defendingBonus": 0,
+        "yellowCards": 0,
+        "redCards": 0,
+        "penaltiesSaved": 0,
+        "penaltiesMissed": 0,
+        "ownGoals": 0,
+        "totalPoints": 2,
+        "appliedPoints": 2,
+        "played": true
+      }
     },
     {
       "playerId": 55,
@@ -28,7 +46,25 @@
       "multiplier": 1,
       "isCaptain": false,
       "isViceCaptain": false,
-      "role": "starter"
+      "role": "starter",
+      "eventStats": {
+        "minutes": 90,
+        "goalsScored": 0,
+        "assists": 0,
+        "cleanSheets": 1,
+        "goalsConceded": 0,
+        "saves": 0,
+        "attackingBonus": 0,
+        "defendingBonus": 2,
+        "yellowCards": 0,
+        "redCards": 0,
+        "penaltiesSaved": 0,
+        "penaltiesMissed": 0,
+        "ownGoals": 0,
+        "totalPoints": 8,
+        "appliedPoints": 8,
+        "played": true
+      }
     },
     {
       "playerId": 6,
@@ -36,7 +72,25 @@
       "multiplier": 1,
       "isCaptain": false,
       "isViceCaptain": false,
-      "role": "starter"
+      "role": "starter",
+      "eventStats": {
+        "minutes": 41,
+        "goalsScored": 0,
+        "assists": 0,
+        "cleanSheets": 0,
+        "goalsConceded": 1,
+        "saves": 0,
+        "attackingBonus": 1,
+        "defendingBonus": 0,
+        "yellowCards": 0,
+        "redCards": 1,
+        "penaltiesSaved": 0,
+        "penaltiesMissed": 0,
+        "ownGoals": 0,
+        "totalPoints": -1,
+        "appliedPoints": -1,
+        "played": true
+      }
     },
     {
       "playerId": 31,
@@ -44,7 +98,25 @@
       "multiplier": 1,
       "isCaptain": false,
       "isViceCaptain": false,
-      "role": "starter"
+      "role": "starter",
+      "eventStats": {
+        "minutes": 90,
+        "goalsScored": 0,
+        "assists": 0,
+        "cleanSheets": 0,
+        "goalsConceded": 1,
+        "saves": 0,
+        "attackingBonus": 1,
+        "defendingBonus": 0,
+        "yellowCards": 0,
+        "redCards": 0,
+        "penaltiesSaved": 0,
+        "penaltiesMissed": 0,
+        "ownGoals": 0,
+        "totalPoints": 3,
+        "appliedPoints": 3,
+        "played": true
+      }
     },
     {
       "playerId": 459,
@@ -52,7 +124,25 @@
       "multiplier": 1,
       "isCaptain": false,
       "isViceCaptain": false,
-      "role": "starter"
+      "role": "starter",
+      "eventStats": {
+        "minutes": 90,
+        "goalsScored": 0,
+        "assists": 0,
+        "cleanSheets": 0,
+        "goalsConceded": 1,
+        "saves": 0,
+        "attackingBonus": 0,
+        "defendingBonus": 1,
+        "yellowCards": 0,
+        "redCards": 0,
+        "penaltiesSaved": 0,
+        "penaltiesMissed": 0,
+        "ownGoals": 0,
+        "totalPoints": 3,
+        "appliedPoints": 3,
+        "played": true
+      }
     },
     {
       "playerId": 167,
@@ -60,7 +150,25 @@
       "multiplier": 1,
       "isCaptain": false,
       "isViceCaptain": false,
-      "role": "starter"
+      "role": "starter",
+      "eventStats": {
+        "minutes": 79,
+        "goalsScored": 0,
+        "assists": 0,
+        "cleanSheets": 1,
+        "goalsConceded": 0,
+        "saves": 0,
+        "attackingBonus": 0,
+        "defendingBonus": 1,
+        "yellowCards": 0,
+        "redCards": 0,
+        "penaltiesSaved": 0,
+        "penaltiesMissed": 0,
+        "ownGoals": 0,
+        "totalPoints": 4,
+        "appliedPoints": 4,
+        "played": true
+      }
     },
     {
       "playerId": 61,
@@ -68,7 +176,25 @@
       "multiplier": 2,
       "isCaptain": true,
       "isViceCaptain": false,
-      "role": "starter"
+      "role": "starter",
+      "eventStats": {
+        "minutes": 77,
+        "goalsScored": 0,
+        "assists": 0,
+        "cleanSheets": 1,
+        "goalsConceded": 0,
+        "saves": 0,
+        "attackingBonus": 0,
+        "defendingBonus": 0,
+        "yellowCards": 0,
+        "redCards": 0,
+        "penaltiesSaved": 0,
+        "penaltiesMissed": 0,
+        "ownGoals": 0,
+        "totalPoints": 3,
+        "appliedPoints": 6,
+        "played": true
+      }
     },
     {
       "playerId": 115,
@@ -76,7 +202,25 @@
       "multiplier": 1,
       "isCaptain": false,
       "isViceCaptain": false,
-      "role": "starter"
+      "role": "starter",
+      "eventStats": {
+        "minutes": 65,
+        "goalsScored": 0,
+        "assists": 0,
+        "cleanSheets": 0,
+        "goalsConceded": 1,
+        "saves": 0,
+        "attackingBonus": 0,
+        "defendingBonus": 0,
+        "yellowCards": 0,
+        "redCards": 0,
+        "penaltiesSaved": 0,
+        "penaltiesMissed": 0,
+        "ownGoals": 0,
+        "totalPoints": 2,
+        "appliedPoints": 2,
+        "played": true
+      }
     },
     {
       "playerId": 371,
@@ -84,7 +228,25 @@
       "multiplier": 1,
       "isCaptain": false,
       "isViceCaptain": false,
-      "role": "starter"
+      "role": "starter",
+      "eventStats": {
+        "minutes": 90,
+        "goalsScored": 1,
+        "assists": 0,
+        "cleanSheets": 1,
+        "goalsConceded": 0,
+        "saves": 0,
+        "attackingBonus": 0,
+        "defendingBonus": 0,
+        "yellowCards": 0,
+        "redCards": 0,
+        "penaltiesSaved": 0,
+        "penaltiesMissed": 0,
+        "ownGoals": 0,
+        "totalPoints": 9,
+        "appliedPoints": 9,
+        "played": true
+      }
     },
     {
       "playerId": 49,
@@ -92,7 +254,25 @@
       "multiplier": 1,
       "isCaptain": false,
       "isViceCaptain": false,
-      "role": "starter"
+      "role": "starter",
+      "eventStats": {
+        "minutes": 30,
+        "goalsScored": 0,
+        "assists": 0,
+        "cleanSheets": 0,
+        "goalsConceded": 1,
+        "saves": 0,
+        "attackingBonus": 0,
+        "defendingBonus": 0,
+        "yellowCards": 0,
+        "redCards": 0,
+        "penaltiesSaved": 0,
+        "penaltiesMissed": 0,
+        "ownGoals": 0,
+        "totalPoints": 1,
+        "appliedPoints": 1,
+        "played": true
+      }
     },
     {
       "playerId": 47,
@@ -100,7 +280,25 @@
       "multiplier": 1,
       "isCaptain": false,
       "isViceCaptain": true,
-      "role": "starter"
+      "role": "starter",
+      "eventStats": {
+        "minutes": 90,
+        "goalsScored": 0,
+        "assists": 0,
+        "cleanSheets": 0,
+        "goalsConceded": 1,
+        "saves": 0,
+        "attackingBonus": 0,
+        "defendingBonus": 0,
+        "yellowCards": 0,
+        "redCards": 0,
+        "penaltiesSaved": 0,
+        "penaltiesMissed": 0,
+        "ownGoals": 0,
+        "totalPoints": 2,
+        "appliedPoints": 2,
+        "played": true
+      }
     },
     {
       "playerId": 177,
@@ -108,7 +306,25 @@
       "multiplier": 0,
       "isCaptain": false,
       "isViceCaptain": false,
-      "role": "bench"
+      "role": "bench",
+      "eventStats": {
+        "minutes": 90,
+        "goalsScored": 0,
+        "assists": 0,
+        "cleanSheets": 1,
+        "goalsConceded": 0,
+        "saves": 3,
+        "attackingBonus": 0,
+        "defendingBonus": 0,
+        "yellowCards": 0,
+        "redCards": 0,
+        "penaltiesSaved": 0,
+        "penaltiesMissed": 0,
+        "ownGoals": 0,
+        "totalPoints": 8,
+        "appliedPoints": 8,
+        "played": true
+      }
     },
     {
       "playerId": 150,
@@ -116,7 +332,25 @@
       "multiplier": 0,
       "isCaptain": false,
       "isViceCaptain": false,
-      "role": "bench"
+      "role": "bench",
+      "eventStats": {
+        "minutes": 90,
+        "goalsScored": 0,
+        "assists": 0,
+        "cleanSheets": 0,
+        "goalsConceded": 1,
+        "saves": 0,
+        "attackingBonus": 1,
+        "defendingBonus": 0,
+        "yellowCards": 1,
+        "redCards": 0,
+        "penaltiesSaved": 0,
+        "penaltiesMissed": 0,
+        "ownGoals": 0,
+        "totalPoints": 2,
+        "appliedPoints": 2,
+        "played": true
+      }
     },
     {
       "playerId": 35,
@@ -124,7 +358,25 @@
       "multiplier": 0,
       "isCaptain": false,
       "isViceCaptain": false,
-      "role": "bench"
+      "role": "bench",
+      "eventStats": {
+        "minutes": 90,
+        "goalsScored": 0,
+        "assists": 0,
+        "cleanSheets": 1,
+        "goalsConceded": 0,
+        "saves": 0,
+        "attackingBonus": 0,
+        "defendingBonus": 1,
+        "yellowCards": 0,
+        "redCards": 0,
+        "penaltiesSaved": 0,
+        "penaltiesMissed": 0,
+        "ownGoals": 0,
+        "totalPoints": 7,
+        "appliedPoints": 7,
+        "played": true
+      }
     },
     {
       "playerId": 83,
@@ -132,7 +384,25 @@
       "multiplier": 0,
       "isCaptain": false,
       "isViceCaptain": false,
-      "role": "bench"
+      "role": "bench",
+      "eventStats": {
+        "minutes": 69,
+        "goalsScored": 0,
+        "assists": 0,
+        "cleanSheets": 1,
+        "goalsConceded": 0,
+        "saves": 0,
+        "attackingBonus": 0,
+        "defendingBonus": 0,
+        "yellowCards": 0,
+        "redCards": 0,
+        "penaltiesSaved": 0,
+        "penaltiesMissed": 0,
+        "ownGoals": 0,
+        "totalPoints": 3,
+        "appliedPoints": 3,
+        "played": true
+      }
     }
   ],
   "chips": [

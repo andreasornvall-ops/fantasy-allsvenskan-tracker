@@ -130,9 +130,12 @@ export function App() {
 
           {activeTab === 'squad' && (
             <MySquadView
+              seasonId={selectedSeasonId}
               players={latest.players}
               teams={latest.teams}
               fixtures={fixtures?.fixtures ?? []}
+              events={latest.events}
+              currentEvent={latest.meta.currentEvent}
               nextEvent={latest.meta.nextEvent}
               manager={manager}
               squad={squad}

@@ -199,6 +199,25 @@ export interface SeasonsIndex {
   seasons: SeasonOption[];
 }
 
+export interface PickEventStats {
+  minutes: number;
+  goalsScored: number;
+  assists: number;
+  cleanSheets: number;
+  goalsConceded: number;
+  saves: number;
+  attackingBonus: number;
+  defendingBonus: number;
+  yellowCards: number;
+  redCards: number;
+  penaltiesSaved: number;
+  penaltiesMissed: number;
+  ownGoals: number;
+  totalPoints: number;
+  appliedPoints: number;
+  played: boolean;
+}
+
 export interface ManagerPick {
   playerId: number;
   slot: number;
@@ -206,6 +225,7 @@ export interface ManagerPick {
   isCaptain: boolean;
   isViceCaptain: boolean;
   role: 'starter' | 'bench';
+  eventStats?: PickEventStats;
 }
 
 export interface ManagerChip {

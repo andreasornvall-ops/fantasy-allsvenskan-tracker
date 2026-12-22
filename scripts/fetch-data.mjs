@@ -643,11 +643,25 @@ async function fetchManagerBundle(managerId, currentEvent, updatedAt) {
   const eventToFetch = currentEvent || toNum(entry.current_event, 1);
 
   let picksRaw = null;
+  let eventLiveByPlayerId = new Map();
   if (eventToFetch > 0) {
     try {
       picksRaw = await fetchJson(`${API_BASE}/entry/${managerId}/event/${eventToFetch}/picks/`);
     } catch (err) {
       console.warn(`[fetch-data] Kunde inte hämta picks för omg ${eventToFetch}: ${err.message}`);
+    }
+    try {
+      const liveEv = await fetchJson(`${API_BASE}/event/${eventToFetch}/live/`);
+      const liveEls = Array.isArray(liveEv?.elements) ? liveEv.elements : [];
+      for (const el of liveEls) {
+        if (el?.id && el?.stats) {
+          eventLiveByPlayerId.set(toNum(el.id), el.stats);
+        }
+      }
+    } catch (err) {
+      console.warn(
+        `[fetch-data] Kunde inte hämta omgångsstatistik för omg ${eventToFetch}: ${err.message}`,
+      );
     }
   }
 
@@ -708,14 +722,42 @@ async function fetchManagerBundle(managerId, currentEvent, updatedAt) {
   }
 
   const picks = Array.isArray(picksRaw?.picks)
-    ? picksRaw.picks.map((p) => ({
-        playerId: toNum(p.element),
-        slot: toNum(p.position),
-        multiplier: toNum(p.multiplier, 1),
-        isCaptain: Boolean(p.is_captain),
-        isViceCaptain: Boolean(p.is_vice_captain),
-        role: toNum(p.position) <= 11 ? 'starter' : 'bench',
-      }))
+    ? picksRaw.picks.map((p) => {
+        const playerId = toNum(p.element);
+        const multiplier = toNum(p.multiplier, 1);
+        const st = eventLiveByPlayerId.get(playerId);
+        const rawPts = st ? toNum(st.total_points, 0) : 0;
+        return {
+          playerId,
+          slot: toNum(p.position),
+          multiplier,
+          isCaptain: Boolean(p.is_captain),
+          isViceCaptain: Boolean(p.is_vice_captain),
+          role: toNum(p.position) <= 11 ? 'starter' : 'bench',
+          ...(st
+            ? {
+                eventStats: {
+                  minutes: toNum(st.minutes, 0),
+                  goalsScored: toNum(st.goals_scored, 0),
+                  assists: toNum(st.assists, 0),
+                  cleanSheets: toNum(st.clean_sheets, 0),
+                  goalsConceded: toNum(st.goals_conceded, 0),
+                  saves: toNum(st.saves, 0),
+                  attackingBonus: toNum(st.attacking_bonus, 0),
+                  defendingBonus: toNum(st.defending_bonus, 0),
+                  yellowCards: toNum(st.yellow_cards, 0),
+                  redCards: toNum(st.red_cards, 0),
+                  penaltiesSaved: toNum(st.penalties_saved, 0),
+                  penaltiesMissed: toNum(st.penalties_missed, 0),
+                  ownGoals: toNum(st.own_goals, 0),
+                  totalPoints: rawPts,
+                  appliedPoints: rawPts * (multiplier > 0 ? multiplier : 1),
+                  played: Boolean(st.played || toNum(st.minutes, 0) > 0),
+                },
+              }
+            : {}),
+        };
+      })
     : [];
 
   const history = Array.isArray(historyRaw?.current)

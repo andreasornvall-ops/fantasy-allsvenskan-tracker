@@ -15,7 +15,15 @@ import {
   Trophy,
   X,
 } from 'lucide-react';
-import type { Fixture, ManagerData, Player, PositionId, SquadEntry, Team } from '../types';
+import type {
+  Fixture,
+  GameweekEvent,
+  ManagerData,
+  Player,
+  PositionId,
+  SquadEntry,
+  Team,
+} from '../types';
 import {
   POSITION_BADGE_CLASS,
   POSITION_FULL,
@@ -32,11 +40,15 @@ import {
   ManagerHistorySection,
   ManagerLeaguesSection,
 } from '../components/ManagerLeaguesSection';
+import { SquadPitchView } from '../components/SquadPitchView';
 
 interface Props {
+  seasonId: string;
   players: Player[];
   teams: Team[];
   fixtures: Fixture[];
+  events: GameweekEvent[];
+  currentEvent: number | null;
   nextEvent: number | null;
   manager: ManagerData | null;
   squad: SquadEntry[];
@@ -56,9 +68,12 @@ interface Props {
 type SubTab = 'squad' | 'leagues' | 'history';
 
 export function MySquadView({
+  seasonId,
   players,
   teams,
   fixtures,
+  events,
+  currentEvent,
   nextEvent,
   manager,
   squad,
@@ -244,15 +259,17 @@ export function MySquadView({
 
           <div className="flex items-center gap-1 shrink-0">
             {mode !== 'watchlist' ? (
-              <button
-                type="button"
-                onClick={() => onToggleBench(p.id)}
-                title={mode === 'starter' ? 'Flytta till bänken' : 'Flytta till startelvan'}
-                className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-medium text-slate-200 hover:border-emerald-500/40 hover:text-white"
-              >
-                <ArrowDownUp className="h-3 w-3" />
-                <span>{mode === 'starter' ? 'Bänk' : 'Start'}</span>
-              </button>
+              nextEvent !== null ? (
+                <button
+                  type="button"
+                  onClick={() => onToggleBench(p.id)}
+                  title={mode === 'starter' ? 'Flytta till bänken' : 'Flytta till startelvan'}
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] font-medium text-slate-200 hover:border-emerald-500/40 hover:text-white"
+                >
+                  <ArrowDownUp className="h-3 w-3" />
+                  <span>{mode === 'starter' ? 'Bänk' : 'Start'}</span>
+                </button>
+              ) : null
             ) : (
               <button
                 type="button"
@@ -480,6 +497,20 @@ export function MySquadView({
       {/* Sub-tab: Squad & Watchlist */}
       {subTab === 'squad' && (
         <>
+          {/* Fantasy Allsvenskan Pitch View (Past Round Performance + Next Round Planner) */}
+          <SquadPitchView
+            seasonId={seasonId}
+            players={players}
+            teams={teams}
+            fixtures={fixtures}
+            events={events}
+            currentEvent={currentEvent}
+            nextEvent={nextEvent}
+            manager={manager}
+            squad={squad}
+            onToggleBench={onToggleBench}
+          />
+
           {/* Quick Search & Demo Controls */}
           <div className="rounded-2xl border border-slate-800 bg-[#111a2e] p-4 space-y-3">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
