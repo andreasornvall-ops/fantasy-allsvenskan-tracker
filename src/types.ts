@@ -173,7 +173,7 @@ export interface SquadEntry {
   purchaseCost?: number;
 }
 
-export type TabId = 'prices' | 'stats' | 'fixtures' | 'squad' | 'milestones';
+export type TabId = 'prices' | 'stats' | 'fixtures' | 'squad' | 'tools' | 'milestones';
 
 export interface CustomMetricsState {
   columns: string[];
@@ -199,6 +199,37 @@ export interface SeasonOption {
   priceHistoryPath: string;
   managerPath?: string;
   managerEventsPath?: string;
+  playerGwPath?: string;
+  rivalsPath?: string;
+}
+
+/** byEvent[ev] = [[playerId, points, minutes, goals, assists, cleanSheets, bonus], ...] */
+export interface PlayerGwData {
+  updatedAt: string;
+  season: string;
+  byEvent: Record<string, number[][]>;
+}
+
+export interface RivalEntry {
+  entryId: number;
+  entryName: string;
+  playerName: string;
+  total: number;
+  eventPoints: number;
+  transfersCost: number;
+  bank: number;
+  value: number;
+  activeChip: string | null;
+  /** [playerId, multiplier, slot, isCaptain, isViceCaptain] */
+  picks: number[][];
+}
+
+export interface RivalsData {
+  updatedAt: string;
+  season: string;
+  event: number;
+  managerId: number;
+  entries: Record<string, RivalEntry>;
 }
 
 export interface SeasonsIndex {

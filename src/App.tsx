@@ -5,6 +5,8 @@ import { useFantasyData } from './hooks/useFantasyData';
 import { useUserLists } from './hooks/useUserLists';
 import { Layout } from './components/Layout';
 import { PriceMovementsView } from './views/PriceMovementsView';
+import { PlayerDetailModal } from './components/PlayerDetailModal';
+import type { ToolsSubTab } from './views/ToolsView';
 
 // Code-split secondary views so initial mobile bundle loads faster
 const FormStatsView = lazy(() =>
@@ -15,6 +17,9 @@ const FixturesView = lazy(() =>
 );
 const MySquadView = lazy(() =>
   import('./views/MySquadView').then((m) => ({ default: m.MySquadView })),
+);
+const ToolsView = lazy(() =>
+  import('./views/ToolsView').then((m) => ({ default: m.ToolsView })),
 );
 const MilestonesView = lazy(() =>
   import('./views/MilestonesView').then((m) => ({ default: m.MilestonesView })),
@@ -31,6 +36,9 @@ function ViewFallback() {
 
 export function App() {
   const [activeTab, setActiveTab] = useState<TabId>('prices');
+  const [modalPlayerId, setModalPlayerId] = useState<number | null>(null);
+  const [compareIds, setCompareIds] = useState<number[]>([]);
+  const [toolsInitialSubTab, setToolsInitialSubTab] = useState<ToolsSubTab>('compare');
   const {
     seasons,
     selectedSeasonId,
@@ -80,11 +88,25 @@ export function App() {
     setActiveTab('squad');
   };
 
+  const handleToggleCompare = (id: number) => {
+    setCompareIds((prev) => {
+      if (prev.includes(id)) return prev.filter((x) => x !== id);
+      if (prev.length >= 3) return prev;
+      return [...prev, id];
+    });
+  };
+
+  const modalPlayer = useMemo(
+    () => (modalPlayerId !== null ? latest?.players.find((p) => p.id === modalPlayerId) ?? null : null),
+    [modalPlayerId, latest],
+  );
+
   return (
     <Layout
       activeTab={activeTab}
       onChangeTab={setActiveTab}
       meta={latest?.meta ?? null}
+      events={latest?.events ?? []}
       seasons={seasons}
       selectedSeasonId={selectedSeasonId}
       onSelectSeason={onSelectSeason}
@@ -125,6 +147,7 @@ export function App() {
               trackedIds={trackedIds}
               onToggleSquad={toggleSquad}
               onToggleWatchlist={toggleWatchlist}
+              onOpenPlayer={setModalPlayerId}
             />
           )}
 
@@ -138,6 +161,7 @@ export function App() {
               onSetCustomMetrics={setCustomMetrics}
               onToggleSquad={toggleSquad}
               onToggleWatchlist={toggleWatchlist}
+              onOpenPlayer={setModalPlayerId}
             />
           )}
 
@@ -162,6 +186,7 @@ export function App() {
               nextEvent={latest.meta.nextEvent}
               manager={manager}
               managerEventsPath={selectedSeasonOpt?.managerEventsPath}
+              rivalsPath={selectedSeasonOpt?.rivalsPath}
               squad={squad}
               watchlist={watchlist}
               squadIds={squadIds}
@@ -174,6 +199,33 @@ export function App() {
               onSyncFromManager={syncSquadFromPicks}
               onUpdatePurchaseCost={updatePurchaseCost}
               onClearAll={clearSquadAndWatchlist}
+              onOpenPlayer={setModalPlayerId}
+            />
+          )}
+
+          {activeTab === 'tools' && (
+            <ToolsView
+              seasonId={selectedSeasonId}
+              players={latest.players}
+              teams={latest.teams}
+              fixtures={fixtures?.fixtures ?? []}
+              events={latest.events}
+              currentEvent={latest.meta.currentEvent}
+              nextEvent={latest.meta.nextEvent}
+              manager={manager}
+              squad={squad}
+              squadIds={squadIds}
+              watchlistIds={watchlistIds}
+              compareIds={compareIds}
+              initialSubTab={toolsInitialSubTab}
+              onAddCompare={(id) =>
+                setCompareIds((prev) => (prev.includes(id) || prev.length >= 3 ? prev : [...prev, id]))
+              }
+              onRemoveCompare={(id) => setCompareIds((prev) => prev.filter((x) => x !== id))}
+              onClearCompare={() => setCompareIds([])}
+              onToggleSquad={toggleSquad}
+              onToggleWatchlist={toggleWatchlist}
+              onOpenPlayer={setModalPlayerId}
             />
           )}
 
@@ -186,6 +238,34 @@ export function App() {
           )}
         </Suspense>
       ) : null}
+
+      {modalPlayer && latest && (
+        <PlayerDetailModal
+          player={modalPlayer}
+          teams={latest.teams}
+          fixtures={fixtures?.fixtures ?? []}
+          events={latest.events}
+          nextEvent={latest.meta.nextEvent}
+          priceHistory={priceHistory?.entries ?? []}
+          playerGwPath={selectedSeasonOpt?.playerGwPath}
+          inSquad={squadIds.has(modalPlayer.id)}
+          inWatchlist={watchlistIds.has(modalPlayer.id)}
+          inCompare={compareIds.includes(modalPlayer.id)}
+          compareFull={compareIds.length >= 3}
+          onToggleSquad={() => toggleSquad(modalPlayer.id)}
+          onToggleWatchlist={() => toggleWatchlist(modalPlayer.id)}
+          onToggleCompare={() => {
+            const willAdd = !compareIds.includes(modalPlayer.id);
+            handleToggleCompare(modalPlayer.id);
+            if (willAdd && compareIds.length >= 1) {
+              setToolsInitialSubTab('compare');
+              setActiveTab('tools');
+              setModalPlayerId(null);
+            }
+          }}
+          onClose={() => setModalPlayerId(null)}
+        />
+      )}
     </Layout>
   );
 }

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CalendarDays, Info, Search, ShieldCheck } from 'lucide-react';
+import { CalendarDays, Info, Repeat, Search, ShieldCheck, Zap } from 'lucide-react';
 import type { Fixture, Player, Team, TeamFixtureCell } from '../types';
 import {
   buildSeasonFixturesMatrix,
@@ -52,6 +52,7 @@ export function FixturesView({
   const [onlyTrackedTeams, setOnlyTrackedTeams] = useState(false);
   const [teamSearch, setTeamSearch] = useState('');
   const [showFdrInfo, setShowFdrInfo] = useState(false);
+  const [viewMode, setViewMode] = useState<'matrix' | 'rotation'>('matrix');
 
   useEffect(() => {
     setFromEvent(defaultWindow.from);
@@ -165,6 +166,76 @@ export function FixturesView({
     teamSearch,
     fdrMode,
   ]);
+
+  // DGW / BGW radar across selected events
+  const dgwBgwSummary = useMemo(() => {
+    const dgws: { teamShort: string; event: number; count: number }[] = [];
+    const bgws: { teamShort: string; event: number }[] = [];
+    for (const team of teams) {
+      if (activeTeamIds.size > 0 && !activeTeamIds.has(team.id)) continue;
+      const list = byTeam.get(team.id) ?? [];
+      for (const ev of selectedEvents) {
+        const count = list.filter((c) => c.event === ev).length;
+        if (count >= 2) dgws.push({ teamShort: team.shortName, event: ev, count });
+        else if (count === 0) bgws.push({ teamShort: team.shortName, event: ev });
+      }
+    }
+    return { dgws, bgws };
+  }, [teams, activeTeamIds, byTeam, selectedEvents]);
+
+  // Rotation Pairs: best two-team combos where you play the easier match each GW
+  const rotationPairs = useMemo(() => {
+    const active = teams.filter((t) => activeTeamIds.size === 0 || activeTeamIds.has(t.id));
+    if (active.length < 2 || selectedEvents.length === 0) return [];
+    const pairs: {
+      teamA: Team;
+      teamB: Team;
+      avgBest: number;
+      easyCount: number;
+      picks: { event: number; teamShort: string; cell: TeamFixtureCell | null; diff: number }[];
+    }[] = [];
+
+    for (let i = 0; i < active.length; i++) {
+      for (let j = i + 1; j < active.length; j++) {
+        const a = active[i];
+        const b = active[j];
+        const listA = byTeam.get(a.id) ?? [];
+        const listB = byTeam.get(b.id) ?? [];
+        let sum = 0;
+        let easyCount = 0;
+        const picks: { event: number; teamShort: string; cell: TeamFixtureCell | null; diff: number }[] = [];
+
+        for (const ev of selectedEvents) {
+          const cellA = listA.find((c) => c.event === ev) ?? null;
+          const cellB = listB.find((c) => c.event === ev) ?? null;
+          const diffA = cellA ? getCellDifficulty(cellA) : 5;
+          const diffB = cellB ? getCellDifficulty(cellB) : 5;
+          const chooseA = diffA <= diffB;
+          const chosenCell = chooseA ? cellA : cellB;
+          const chosenDiff = chooseA ? diffA : diffB;
+          sum += chosenDiff;
+          if (chosenDiff <= 2) easyCount++;
+          picks.push({
+            event: ev,
+            teamShort: chooseA ? a.shortName : b.shortName,
+            cell: chosenCell,
+            diff: chosenDiff,
+          });
+        }
+        pairs.push({
+          teamA: a,
+          teamB: b,
+          avgBest: sum / selectedEvents.length,
+          easyCount,
+          picks,
+        });
+      }
+    }
+
+    return pairs
+      .sort((x, y) => x.avgBest - y.avgBest || y.easyCount - x.easyCount)
+      .slice(0, 10);
+  }, [teams, activeTeamIds, byTeam, selectedEvents, fdrMode]);
 
   const isPresetActive = (kind: 3 | 5 | 8 | 'all'): boolean => {
     if (allEvents.length === 0) return false;
@@ -320,7 +391,7 @@ export function FixturesView({
             <button
               type="button"
               onClick={() => setOnlyTrackedTeams((v) => !v)}
-              className={`ml-auto inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
                 onlyTrackedTeams
                   ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-200'
                   : 'border-slate-700 bg-slate-900 text-slate-300 hover:border-slate-600'
@@ -330,7 +401,50 @@ export function FixturesView({
               <span>Mina lag ({trackedTeamCounts.size})</span>
             </button>
           )}
+
+          <div className="ml-auto inline-flex rounded-xl border border-[#244075] bg-[#060f21] p-0.5 text-xs">
+            <button
+              type="button"
+              onClick={() => setViewMode('matrix')}
+              className={`rounded-lg px-2.5 py-1 font-bold transition-colors ${
+                viewMode === 'matrix' ? 'bg-amber-400 text-slate-950' : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              Schema
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('rotation')}
+              className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 font-bold transition-colors ${
+                viewMode === 'rotation' ? 'bg-amber-400 text-slate-950' : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              <Repeat className="h-3 w-3" />
+              Rotationspar
+            </button>
+          </div>
         </div>
+
+        {/* DGW / BGW Radar */}
+        {(dgwBgwSummary.dgws.length > 0 || dgwBgwSummary.bgws.length > 0) && (
+          <div className="flex flex-wrap items-center gap-2 rounded-xl border border-amber-400/30 bg-amber-400/10 px-3 py-2 text-[11px]">
+            <Zap className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+            {dgwBgwSummary.dgws.length > 0 && (
+              <span className="text-amber-200">
+                <strong>Dubbelomgång (DGW):</strong>{' '}
+                {dgwBgwSummary.dgws.slice(0, 6).map((d) => `${d.teamShort} O${d.event}`).join(', ')}
+                {dgwBgwSummary.dgws.length > 6 ? ` +${dgwBgwSummary.dgws.length - 6}` : ''}
+              </span>
+            )}
+            {dgwBgwSummary.bgws.length > 0 && (
+              <span className="text-rose-200">
+                <strong>Blank (BGW):</strong>{' '}
+                {dgwBgwSummary.bgws.slice(0, 6).map((b) => `${b.teamShort} O${b.event}`).join(', ')}
+                {dgwBgwSummary.bgws.length > 6 ? ` +${dgwBgwSummary.bgws.length - 6}` : ''}
+              </span>
+            )}
+          </div>
+        )}
 
         {/* Collapsible FDR Formula Info */}
         {showFdrInfo && (
@@ -378,7 +492,57 @@ export function FixturesView({
         </div>
       </div>
 
-      {/* Fixture Matrix */}
+      {/* Rotation Pairs View */}
+      {viewMode === 'rotation' ? (
+        <div className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] overflow-hidden">
+          <div className="border-b border-[#1b325c] px-4 py-3">
+            <h3 className="text-sm font-bold text-white flex items-center gap-2">
+              <Repeat className="h-4 w-4 text-amber-400" />
+              Bästa rotationspar (Omg {fromEvent}–{toEvent})
+            </h3>
+            <p className="text-xs text-slate-400">
+              Två lag vars matcher kompletterar varandra bäst – perfekt för billiga målvakter och
+              4,5–5,0 Mkr-backar.
+            </p>
+          </div>
+          <div className="divide-y divide-[#1b325c]/70">
+            {rotationPairs.map((pair, idx) => (
+              <div key={`${pair.teamA.id}-${pair.teamB.id}`} className="p-3.5 space-y-2">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <div className="flex items-center gap-2 font-extrabold text-white">
+                    <span className="text-amber-400 tabular-nums">#{idx + 1}</span>
+                    <span>
+                      {pair.teamA.shortName} + {pair.teamB.shortName}
+                    </span>
+                    <span className="hidden sm:inline font-normal text-slate-400">
+                      ({pair.teamA.name} / {pair.teamB.name})
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0 tabular-nums">
+                    <span className="rounded-lg bg-emerald-500/20 px-2 py-0.5 font-bold text-emerald-300">
+                      Snitt FDR {formatNumber(pair.avgBest, 2)}
+                    </span>
+                    <span className="text-[11px] text-slate-400">
+                      {pair.easyCount}/{selectedEvents.length} gröna
+                    </span>
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {pair.picks.slice(0, 10).map((pk) => (
+                    <span
+                      key={pk.event}
+                      className={`rounded-lg border px-2 py-0.5 text-[10px] font-bold ${getDifficultyBadgeClass(pk.diff)}`}
+                    >
+                      O{pk.event}: {pk.teamShort} → {pk.cell ? `${pk.cell.opponentShort}(${pk.cell.isHome ? 'H' : 'B'})` : 'BLANK'}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
+      /* Fixture Matrix */
       <div className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] overflow-hidden">
         {selectedEvents.length === 0 ? (
           <div className="p-8 text-center text-sm text-slate-400">
@@ -474,11 +638,19 @@ export function FixturesView({
                       return (
                         <td key={ev} className="px-0.5 sm:px-1 py-1.5 sm:py-2 text-center">
                           {cellMatches.length === 0 ? (
-                            <span className="inline-block w-full rounded-lg border border-dashed border-slate-700 py-1.5 text-[10px] text-slate-500">
-                              –
+                            <span
+                              title="Blankomgång (0 matcher)"
+                              className="inline-block w-full rounded-lg border border-dashed border-rose-500/40 bg-rose-500/10 py-1.5 text-[9px] font-bold text-rose-300"
+                            >
+                              BLANK
                             </span>
                           ) : (
-                            <div className="flex flex-col gap-1">
+                            <div className="relative flex flex-col gap-1">
+                              {cellMatches.length >= 2 && (
+                                <span className="mx-auto rounded bg-amber-400 px-1 py-0.2 text-[8px] font-black text-slate-950 leading-tight">
+                                  DGW ×{cellMatches.length}
+                                </span>
+                              )}
                               {cellMatches.map((m) => {
                                 const diff = getCellDifficulty(m);
                                 const hasScore =
@@ -522,6 +694,7 @@ export function FixturesView({
           </div>
         )}
       </div>
+      )}
     </div>
   );
 }

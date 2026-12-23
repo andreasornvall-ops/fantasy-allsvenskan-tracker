@@ -53,6 +53,7 @@ interface Props {
   nextEvent: number | null;
   manager: ManagerData | null;
   managerEventsPath?: string;
+  rivalsPath?: string;
   squad: SquadEntry[];
   watchlist: number[];
   squadIds: Set<number>;
@@ -65,6 +66,7 @@ interface Props {
   onSyncFromManager: (picks: ManagerData['picks']) => void;
   onUpdatePurchaseCost: (playerId: number, purchaseCost: number) => void;
   onClearAll: () => void;
+  onOpenPlayer?: (id: number) => void;
 }
 
 type SubTab = 'squad' | 'leagues' | 'history';
@@ -79,6 +81,7 @@ export function MySquadView({
   nextEvent,
   manager,
   managerEventsPath,
+  rivalsPath,
   squad,
   watchlist,
   squadIds,
@@ -91,6 +94,7 @@ export function MySquadView({
   onSyncFromManager,
   onUpdatePurchaseCost,
   onClearAll,
+  onOpenPlayer,
 }: Props) {
   const [subTab, setSubTab] = useState<SubTab>('squad');
   const [quickSearch, setQuickSearch] = useState('');
@@ -507,7 +511,15 @@ export function MySquadView({
       )}
 
       {/* Sub-tab: Leagues */}
-      {manager && subTab === 'leagues' && <ManagerLeaguesSection manager={manager} />}
+      {manager && subTab === 'leagues' && (
+        <ManagerLeaguesSection
+          manager={manager}
+          players={players}
+          teams={teams}
+          rivalsPath={rivalsPath}
+          onOpenPlayer={onOpenPlayer}
+        />
+      )}
 
       {/* Sub-tab: Season History */}
       {manager && subTab === 'history' && (

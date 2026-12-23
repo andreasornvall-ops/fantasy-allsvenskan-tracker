@@ -973,6 +973,140 @@ async function fetchManagerEventsArchive(managerId, seasonId, managerData, event
   };
 }
 
+// Compact per-player per-gameweek archive (used for player cards / match-by-match view)
+// Format: byEvent[ev] = [[playerId, points, minutes, goals, assists, cleanSheets, bonus], ...]
+async function fetchPlayerGwArchive(seasonId, latestData, updatedAt) {
+  const currentEvent = toNum(latestData?.meta?.currentEvent, 0);
+  if (!currentEvent) return null;
+
+  const seasonPath = path.join(SEASONS_DIR, seasonId, 'player-gw.json');
+  const existing = await readJsonSafe(seasonPath);
+  const byEvent = {};
+  if (existing && String(existing.season) === String(seasonId) && existing.byEvent) {
+    for (const [k, rows] of Object.entries(existing.byEvent)) {
+      if (Array.isArray(rows) && rows.length > 0) byEvent[String(k)] = rows;
+    }
+  }
+
+  const finishedIds = new Set(
+    (latestData.events || []).filter((e) => e.finished).map((e) => toNum(e.id)),
+  );
+  const toFetch = [];
+  for (let ev = 1; ev <= currentEvent; ev++) {
+    if (byEvent[String(ev)] && finishedIds.has(ev)) continue;
+    toFetch.push(ev);
+  }
+
+  if (toFetch.length > 0) {
+    console.log(`[fetch-data] Hämtar spelarstatistik per omgång (${toFetch.length} omgångar) ...`);
+    for (let i = 0; i < toFetch.length; i += 5) {
+      const batch = toFetch.slice(i, i + 5);
+      await Promise.all(
+        batch.map(async (ev) => {
+          try {
+            const live = await fetchJson(`${API_BASE}/event/${ev}/live/`);
+            const els = Array.isArray(live?.elements) ? live.elements : [];
+            const rows = [];
+            for (const el of els) {
+              const st = el?.stats;
+              if (!st) continue;
+              const min = toNum(st.minutes, 0);
+              const pts = toNum(st.total_points, 0);
+              if (min === 0 && pts === 0) continue;
+              rows.push([
+                toNum(el.id),
+                pts,
+                min,
+                toNum(st.goals_scored, 0),
+                toNum(st.assists, 0),
+                toNum(st.clean_sheets, 0),
+                toNum(st.attacking_bonus, 0) + toNum(st.defending_bonus, 0) + toNum(st.bonus, 0),
+              ]);
+            }
+            if (rows.length > 0) byEvent[String(ev)] = rows;
+          } catch (err) {
+            console.warn(`[fetch-data] Kunde inte hämta live-statistik för omg ${ev}: ${err.message}`);
+          }
+        }),
+      );
+    }
+  }
+
+  return { updatedAt, season: seasonId, byEvent };
+}
+
+// Rival picks for private mini-league opponents (for rival comparison)
+async function fetchRivalsBundle(seasonId, managerData, updatedAt) {
+  if (!managerData?.currentEvent) return null;
+  const ev = toNum(managerData.currentEvent);
+  const seasonPath = path.join(SEASONS_DIR, seasonId, 'rivals.json');
+  const existing = await readJsonSafe(seasonPath);
+  const cached =
+    existing && toNum(existing.event) === ev && String(existing.season) === String(seasonId)
+      ? existing.entries || {}
+      : {};
+
+  const leagues = (managerData.leagues || [])
+    .filter((l) => l.leagueType === 'x' && Array.isArray(l.standings) && l.standings.length > 0)
+    .sort((a, b) => (a.rankCount ?? 999999) - (b.rankCount ?? 999999));
+
+  const MAX_RIVALS = 60;
+  const wanted = new Map();
+  for (const lg of leagues) {
+    for (const row of lg.standings) {
+      if (row.entryId === managerData.id || wanted.has(row.entryId)) continue;
+      if (wanted.size >= MAX_RIVALS) break;
+      wanted.set(row.entryId, row);
+    }
+    if (wanted.size >= MAX_RIVALS) break;
+  }
+
+  const entries = {};
+  const toFetch = [];
+  for (const [entryId, row] of wanted) {
+    if (cached[String(entryId)]) {
+      entries[String(entryId)] = { ...cached[String(entryId)], entryName: row.entryName, playerName: row.playerName, total: row.total };
+    } else {
+      toFetch.push([entryId, row]);
+    }
+  }
+
+  if (toFetch.length > 0) {
+    console.log(`[fetch-data] Hämtar rivalers lag (${toFetch.length} st) för omg ${ev} ...`);
+    for (let i = 0; i < toFetch.length; i += 6) {
+      const batch = toFetch.slice(i, i + 6);
+      await Promise.all(
+        batch.map(async ([entryId, row]) => {
+          try {
+            const raw = await fetchJson(`${API_BASE}/entry/${entryId}/event/${ev}/picks/`);
+            const picks = Array.isArray(raw?.picks)
+              ? raw.picks.map((p) => [toNum(p.element), toNum(p.multiplier, 1), toNum(p.position), p.is_captain ? 1 : 0, p.is_vice_captain ? 1 : 0])
+              : [];
+            if (picks.length === 0) return;
+            const eh = raw?.entry_history || {};
+            entries[String(entryId)] = {
+              entryId,
+              entryName: row.entryName,
+              playerName: row.playerName,
+              total: row.total,
+              eventPoints: toNum(eh.points, row.eventTotal ?? 0),
+              transfersCost: toNum(eh.event_transfers_cost, 0),
+              bank: toNum(eh.bank, 0),
+              value: toNum(eh.value, 1000),
+              activeChip: raw?.active_chip || null,
+              picks,
+            };
+          } catch (err) {
+            console.warn(`[fetch-data] Kunde inte hämta rival ${entryId}: ${err.message}`);
+          }
+        }),
+      );
+    }
+  }
+
+  return { updatedAt, season: seasonId, event: ev, managerId: managerData.id, entries };
+}
+
 async function fetchManagerBundle(managerId, currentEvent, updatedAt) {
   if (!managerId || managerId === 'none') return null;
 
@@ -1711,8 +1845,13 @@ async function writeSeasonArchive(
   historyData,
   managerData = null,
   managerEventsData = null,
+  extraFiles = {},
 ) {
   const dir = path.join(SEASONS_DIR, seasonId);
+  await mkdir(dir, { recursive: true });
+  for (const [fileName, payload] of Object.entries(extraFiles)) {
+    if (payload) await writeFile(path.join(dir, fileName), JSON.stringify(payload), 'utf8');
+  }
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, 'latest.json'), JSON.stringify(latestData), 'utf8');
   await writeFile(path.join(dir, 'fixtures.json'), JSON.stringify(fixturesData), 'utf8');
@@ -2021,6 +2160,21 @@ async function main() {
       }
     }
 
+    let playerGwData = null;
+    let rivalsData = null;
+    try {
+      playerGwData = await fetchPlayerGwArchive(seasonId, transformedLatest, updatedAt);
+    } catch (err) {
+      console.warn(`[fetch-data] Kunde inte bygga spelararkiv: ${err.message}`);
+    }
+    if (managerData) {
+      try {
+        rivalsData = await fetchRivalsBundle(seasonId, managerData, updatedAt);
+      } catch (err) {
+        console.warn(`[fetch-data] Kunde inte hämta rivaler: ${err.message}`);
+      }
+    }
+
     // Write root files (compact minified JSON) + archived season files
     await writeFile(LATEST_PATH, JSON.stringify(transformedLatest), 'utf8');
     await writeFile(FIXTURES_PATH, JSON.stringify(transformedFixtures), 'utf8');
@@ -2046,6 +2200,7 @@ async function main() {
       priceHistory,
       managerData,
       managerEventsData,
+      { 'player-gw.json': playerGwData, 'rivals.json': rivalsData },
     );
 
     const liveEntry = {
@@ -2064,6 +2219,8 @@ async function main() {
       ...(managerEventsData
         ? { managerEventsPath: `data/seasons/${seasonId}/manager-events.json` }
         : {}),
+      ...(playerGwData ? { playerGwPath: `data/seasons/${seasonId}/player-gw.json` } : {}),
+      ...(rivalsData ? { rivalsPath: `data/seasons/${seasonId}/rivals.json` } : {}),
     };
     await updateSeasonsIndex(liveEntry, updatedAt);
 

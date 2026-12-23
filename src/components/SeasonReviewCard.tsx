@@ -4,6 +4,7 @@ import {
   Award,
   BarChart3,
   Crown,
+  Share2,
   Sparkles,
   ThumbsDown,
   ThumbsUp,
@@ -11,6 +12,7 @@ import {
 } from 'lucide-react';
 import type { PositionId, SeasonMilestone, SeasonReviewSummary } from '../types';
 import { POSITION_BADGE_CLASS, POSITION_FULL, POSITION_SHORT, formatNumber } from '../utils/format';
+import { exportSeasonSummaryAsPng } from '../utils/shareImage';
 
 const CHIP_LABELS: Record<string, string> = {
   wildcard: 'Frikort',
@@ -236,9 +238,19 @@ export function SeasonReviewCard({ season, summary }: Props) {
           </div>
         </div>
 
-        <span className="self-start sm:self-auto rounded-full bg-amber-400/15 border border-amber-400/35 px-2.5 py-1 text-[10px] font-bold text-amber-300">
-          {season.finished ? 'Slutsummering' : 'Pågående säsong'}
-        </span>
+        <div className="flex items-center gap-2 self-start sm:self-auto">
+          <button
+            type="button"
+            onClick={() => void exportSeasonSummaryAsPng(season, summary)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#244075] bg-[#060f21] px-2.5 py-1 text-[10px] font-bold text-slate-200 hover:border-amber-400/50 hover:text-amber-300 transition-colors"
+          >
+            <Share2 className="h-3 w-3" />
+            <span>Dela bild</span>
+          </button>
+          <span className="rounded-full bg-amber-400/15 border border-amber-400/35 px-2.5 py-1 text-[10px] font-bold text-amber-300">
+            {season.finished ? 'Slutsummering' : 'Pågående säsong'}
+          </span>
+        </div>
       </div>
 
       {/* 4 Headline KPI Pills */}

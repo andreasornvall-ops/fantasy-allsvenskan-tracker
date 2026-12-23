@@ -8,6 +8,7 @@ import {
   Loader2,
   Lock,
   Repeat,
+  Share2,
   Sparkles,
   Shield,
   Trophy,
@@ -33,6 +34,7 @@ import {
   getDifficultyBadgeClass,
 } from '../utils/format';
 import { PlayerStatusBadge } from './PlayerStatusBadge';
+import { exportSquadAsPng } from '../utils/shareImage';
 
 type PlannedChip = 'none' | '2capt' | 'pdbus' | 'wildcard' | 'uteam';
 
@@ -590,6 +592,42 @@ export function SquadPitchView({
               <span className="rounded-full bg-amber-500/20 border border-amber-500/40 px-2.5 py-1 text-[11px] font-bold text-amber-300">
                 Chip: {CHIP_NAME_SV[pastActiveChip.toLowerCase()] ?? pastActiveChip}
               </span>
+            )}
+            {pastLineup.length > 0 && (
+              <button
+                type="button"
+                onClick={() =>
+                  void exportSquadAsPng({
+                    teamName: manager?.teamName ?? 'Min Trupp',
+                    event: pastEventLabel,
+                    totalPoints: pastTotalPoints,
+                    benchPoints: pastBenchPoints,
+                    chipLabel: pastActiveChip
+                      ? (CHIP_NAME_SV[pastActiveChip.toLowerCase()] ?? pastActiveChip)
+                      : null,
+                    starters: pastStarters.map(({ player, pick }) => ({
+                      name: player.webName,
+                      teamShort: teamById.get(player.teamId)?.shortName ?? 'LAG',
+                      position: player.position,
+                      points: pick.eventStats?.appliedPoints ?? player.eventPoints,
+                      isCaptain: pick.isCaptain,
+                      isViceCaptain: pick.isViceCaptain,
+                      multiplier: pick.multiplier,
+                    })),
+                    bench: pastBench.map(({ player, pick }) => ({
+                      name: player.webName,
+                      teamShort: teamById.get(player.teamId)?.shortName ?? 'LAG',
+                      position: player.position,
+                      points: pick.eventStats?.totalPoints ?? player.eventPoints,
+                    })),
+                  })
+                }
+                title="Spara eller dela din laguppställning som bild (PNG)"
+                className="inline-flex items-center gap-1 rounded-full border border-[#244075] bg-[#060f21] px-2.5 py-1 text-[11px] font-bold text-slate-200 hover:border-amber-400/50 hover:text-amber-300 transition-colors"
+              >
+                <Share2 className="h-3 w-3" />
+                <span>Dela</span>
+              </button>
             )}
           </div>
         ) : (

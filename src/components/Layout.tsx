@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   Activity,
   AlertCircle,
@@ -6,11 +6,13 @@ import {
   BarChart3,
   Calendar,
   CalendarDays,
+  Clock,
   RefreshCw,
   Shield,
   TrendingUp,
+  Wrench,
 } from 'lucide-react';
-import type { DataMeta, SeasonOption, TabId } from '../types';
+import type { DataMeta, GameweekEvent, SeasonOption, TabId } from '../types';
 import { formatDateTime } from '../utils/format';
 import { AppLogo } from './AppLogo';
 
@@ -18,6 +20,7 @@ interface LayoutProps {
   activeTab: TabId;
   onChangeTab: (tab: TabId) => void;
   meta: DataMeta | null;
+  events?: GameweekEvent[];
   seasons: SeasonOption[];
   selectedSeasonId: string;
   onSelectSeason: (seasonId: string) => void;
@@ -41,13 +44,24 @@ const NAV_ITEMS: {
   { id: 'stats', label: 'Form & Stats', mobileTitle: 'Form & Stats', shortLabel: 'Form', Icon: BarChart3 },
   { id: 'fixtures', label: 'Spelschema', mobileTitle: 'Spelschema', shortLabel: 'Schema', Icon: CalendarDays },
   { id: 'squad', label: 'Min Trupp & Ligor', mobileTitle: 'Min Trupp', shortLabel: 'Trupp', Icon: Shield },
-  { id: 'milestones', label: 'Milstolpar', mobileTitle: 'Milstolpar', shortLabel: 'Milstolpar', Icon: Award },
+  { id: 'tools', label: 'Verktyg & Analys', mobileTitle: 'Verktyg', shortLabel: 'Verktyg', Icon: Wrench },
+  { id: 'milestones', label: 'Milstolpar', mobileTitle: 'Milstolpar', shortLabel: 'Milstolp.', Icon: Award },
 ];
+
+function formatCountdown(ms: number): string {
+  const totalMin = Math.max(0, Math.floor(ms / 60000));
+  const d = Math.floor(totalMin / 1440);
+  const h = Math.floor((totalMin % 1440) / 60);
+  const m = totalMin % 60;
+  if (d > 0) return `${d}d ${h}h ${m}m`;
+  return `${h}h ${m}m`;
+}
 
 export function Layout({
   activeTab,
   onChangeTab,
   meta,
+  events = [],
   seasons,
   selectedSeasonId,
   onSelectSeason,
@@ -60,6 +74,21 @@ export function Layout({
   children,
 }: LayoutProps) {
   const isFallback = meta?.source === 'mock-fallback';
+  const [nowMs, setNowMs] = useState(() => Date.now());
+
+  const nextDeadline = useMemo(() => {
+    const nextEv = events.find((e) => e.id === meta?.nextEvent) ?? events.find((e) => !e.finished && e.deadlineTime);
+    if (!nextEv?.deadlineTime) return null;
+    const t = new Date(nextEv.deadlineTime).getTime();
+    if (Number.isNaN(t) || t <= nowMs) return null;
+    return { eventId: nextEv.id, remainingMs: t - nowMs };
+  }, [events, meta?.nextEvent, nowMs]);
+
+  useEffect(() => {
+    if (!nextDeadline) return;
+    const id = window.setInterval(() => setNowMs(Date.now()), 30000);
+    return () => window.clearInterval(id);
+  }, [Boolean(nextDeadline)]);
 
   return (
     <div className="min-h-screen bg-[#060f21] text-slate-100 md:flex">
@@ -226,11 +255,18 @@ export function Layout({
                   ))}
                 </select>
               )}
-              {meta?.nextEvent && (
-                <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#244075] bg-[#0e1f40] px-3 py-1 text-xs font-semibold text-amber-300">
-                  <Activity className="h-3.5 w-3.5 text-amber-400" />
-                  Nästa: Omg {meta.nextEvent}
+              {nextDeadline ? (
+                <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-400/15 px-3 py-1 text-xs font-bold text-amber-300 tabular-nums">
+                  <Clock className="h-3.5 w-3.5 text-amber-400" />
+                  Deadline O{nextDeadline.eventId}: {formatCountdown(nextDeadline.remainingMs)}
                 </span>
+              ) : (
+                meta?.nextEvent && (
+                  <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#244075] bg-[#0e1f40] px-3 py-1 text-xs font-semibold text-amber-300">
+                    <Activity className="h-3.5 w-3.5 text-amber-400" />
+                    Nästa: Omg {meta.nextEvent}
+                  </span>
+                )
               )}
               <button
                 type="button"
@@ -271,7 +307,7 @@ export function Layout({
         aria-label="Mobilnavigering"
         className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[#1b325c] bg-[#0a1730]/95 backdrop-blur-lg pb-[env(safe-area-inset-bottom)]"
       >
-        <div className="grid grid-cols-5 h-16">
+        <div className="grid grid-cols-6 h-16">
           {NAV_ITEMS.map(({ id, shortLabel, Icon }) => {
             const active = activeTab === id;
             const showDot =

@@ -34,6 +34,7 @@ interface Props {
   trackedIds: Set<number>;
   onToggleSquad: (id: number) => void;
   onToggleWatchlist: (id: number) => void;
+  onOpenPlayer?: (id: number) => void;
 }
 
 const CONFIDENCE_LABEL: Record<PredictionConfidence, { label: string; cls: string }> = {
@@ -52,6 +53,7 @@ export function PriceMovementsView({
   trackedIds,
   onToggleSquad,
   onToggleWatchlist,
+  onOpenPlayer,
 }: Props) {
   const [onlyTracked, setOnlyTracked] = useState(false);
   const [onlyTonight, setOnlyTonight] = useState(false);
@@ -171,7 +173,13 @@ export function PriceMovementsView({
         <div className="flex items-start justify-between gap-2.5">
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="font-semibold text-sm text-white truncate">{p.webName}</span>
+              <button
+                type="button"
+                onClick={() => onOpenPlayer?.(p.id)}
+                className="font-semibold text-sm text-white truncate hover:text-amber-300 hover:underline underline-offset-2 text-left"
+              >
+                {p.webName}
+              </button>
               <span className="text-xs text-slate-400">{team?.shortName}</span>
               <span
                 className={`rounded border px-1.5 py-0.5 text-[10px] font-bold ${POSITION_BADGE_CLASS[p.position]}`}
@@ -586,9 +594,13 @@ export function PriceMovementsView({
 
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="text-sm font-semibold text-white truncate">
+                        <button
+                          type="button"
+                          onClick={() => onOpenPlayer?.(entry.playerId)}
+                          className="text-sm font-semibold text-white truncate hover:text-amber-300 hover:underline underline-offset-2 text-left"
+                        >
                           {entry.webName}
-                        </span>
+                        </button>
                         <span className="text-xs text-slate-400">{entry.teamShortName}</span>
                         <span
                           className={`rounded border px-1.5 py-0.5 text-[10px] font-bold ${POSITION_BADGE_CLASS[entry.position]}`}

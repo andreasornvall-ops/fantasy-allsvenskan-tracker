@@ -33,6 +33,7 @@ interface Props {
   onSetCustomMetrics: (state: CustomMetricsState | null) => void;
   onToggleSquad: (id: number) => void;
   onToggleWatchlist: (id: number) => void;
+  onOpenPlayer?: (id: number) => void;
 }
 
 type SortDir = 'asc' | 'desc';
@@ -66,6 +67,7 @@ export function FormStatsView({
   onSetCustomMetrics,
   onToggleSquad,
   onToggleWatchlist,
+  onOpenPlayer,
 }: Props) {
   const [statCategory, setStatCategory] = useState<StatCategory>('overview');
   const [search, setSearch] = useState('');
@@ -74,6 +76,7 @@ export function FormStatsView({
   const [maxPriceMkr, setMaxPriceMkr] = useState<number>(15);
   const [minMinutes, setMinMinutes] = useState<number>(0);
   const [onlyAvailable, setOnlyAvailable] = useState(false);
+  const [onlyDifferentials, setOnlyDifferentials] = useState(false);
   const [sortKey, setSortKey] = useState<string>('form');
   const [sortDir, setSortDir] = useState<SortDir>('desc');
 
@@ -92,7 +95,7 @@ export function FormStatsView({
   // Reset rendered row window whenever filters or sort change
   useEffect(() => {
     setVisibleLimit(60);
-  }, [deferredSearch, position, teamFilter, deferredMaxPriceMkr, minMinutes, onlyAvailable, sortKey, sortDir]);
+  }, [deferredSearch, position, teamFilter, deferredMaxPriceMkr, minMinutes, onlyAvailable, onlyDifferentials, sortKey, sortDir]);
 
   const teamById = useMemo(() => new Map(teams.map((t) => [t.id, t])), [teams]);
 
@@ -105,7 +108,8 @@ export function FormStatsView({
     (teamFilter !== 'all' ? 1 : 0) +
     (maxPriceMkr < Math.max(12, maxPossiblePrice) ? 1 : 0) +
     (minMinutes > 0 ? 1 : 0) +
-    (onlyAvailable ? 1 : 0);
+    (onlyAvailable ? 1 : 0) +
+    (onlyDifferentials ? 1 : 0);
 
   const scrollTableBy = (deltaX: number) => {
     tableScrollRef.current?.scrollBy({ left: deltaX, behavior: 'smooth' });
@@ -374,6 +378,9 @@ export function FormStatsView({
       if (p.nowCost > maxCostInt) return false;
       if (p.minutes < minMinutes) return false;
       if (onlyAvailable && p.status !== 'a') return false;
+      if (onlyDifferentials && (p.selectedByPercent >= 10 || p.minutes < 180 || p.form < 3)) {
+        return false;
+      }
       if (q) {
         const team = teamById.get(p.teamId);
         const hay = `${p.webName} ${p.firstName} ${p.secondName} ${team?.name ?? ''} ${team?.shortName ?? ''}`.toLowerCase();
@@ -461,6 +468,7 @@ export function FormStatsView({
     deferredMaxPriceMkr,
     minMinutes,
     onlyAvailable,
+    onlyDifferentials,
     sortKey,
     sortDir,
     teamById,
@@ -618,6 +626,19 @@ export function FormStatsView({
             />
             <span>Endast spelklara</span>
           </label>
+
+          <button
+            type="button"
+            onClick={() => setOnlyDifferentials((v) => !v)}
+            title="Formstarka spelare (form ≥ 3) med under 10 % ägarskap"
+            className={`h-9 rounded-xl border px-3 text-xs font-bold transition-colors ${
+              onlyDifferentials
+                ? 'border-amber-400/60 bg-amber-400/20 text-amber-200'
+                : 'border-slate-700/80 bg-slate-900/90 text-slate-300 hover:border-amber-400/40'
+            }`}
+          >
+            💎 Guldkorn (&lt;10 %)
+          </button>
 
           <button
             type="button"
@@ -858,9 +879,19 @@ export function FormStatsView({
                           </span>
                           <div className="min-w-0">
                             <div className="flex items-center gap-1">
-                              <span className="font-semibold text-white truncate">
-                                {p.webName}
-                              </span>
+                              {onOpenPlayer ? (
+                                <button
+                                  type="button"
+                                  onClick={() => onOpenPlayer(p.id)}
+                                  className="font-semibold text-white truncate hover:text-amber-300 underline-offset-2 hover:underline text-left"
+                                >
+                                  {p.webName}
+                                </button>
+                              ) : (
+                                <span className="font-semibold text-white truncate">
+                                  {p.webName}
+                                </span>
+                              )}
                               <PlayerStatusBadge player={p} compact />
                             </div>
                             <div className="text-[10px] sm:text-[11px] text-slate-400">

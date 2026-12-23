@@ -6,13 +6,16 @@ import {
   ChevronDown,
   ChevronRight,
   ChevronUp,
+  GitCompare,
   History,
   Minus,
   Trophy,
   Users,
+  X,
 } from 'lucide-react';
-import type { ManagerData, ManagerLeague } from '../types';
-import { formatNumber, formatPrice } from '../utils/format';
+import type { ManagerData, ManagerLeague, Player, RivalsData, Team } from '../types';
+import { POSITION_BADGE_CLASS, POSITION_SHORT, formatNumber, formatPrice } from '../utils/format';
+import { useLazyJson } from '../hooks/useLazyJson';
 
 const CHIP_LABELS: Record<string, string> = {
   wildcard: 'Frikort',
@@ -54,9 +57,81 @@ function RankDelta({ rank, lastRank }: { rank: number | null; lastRank: number |
 
 interface LeaguesProps {
   manager: ManagerData;
+  players?: Player[];
+  teams?: Team[];
+  rivalsPath?: string;
+  onOpenPlayer?: (id: number) => void;
 }
 
-export function ManagerLeaguesSection({ manager }: LeaguesProps) {
+export function ManagerLeaguesSection({
+  manager,
+  players = [],
+  teams = [],
+  rivalsPath,
+  onOpenPlayer,
+}: LeaguesProps) {
+  const { data: rivalsData } = useLazyJson<RivalsData>(rivalsPath, manager.updatedAt);
+  const [selectedRivalId, setSelectedRivalId] = useState<number | null>(null);
+  const playerById = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
+  const teamById = useMemo(() => new Map(teams.map((t) => [t.id, t])), [teams]);
+
+  const rivalEntries = useMemo(
+    () =>
+      rivalsData?.entries
+        ? Object.values(rivalsData.entries).sort((a, b) => b.total - a.total)
+        : [],
+    [rivalsData],
+  );
+
+  // League Template (EO% across fetched rivals)
+  const templatePlayers = useMemo(() => {
+    if (rivalEntries.length < 3 || players.length === 0) return [];
+    const counts = new Map<number, { owned: number; captained: number }>();
+    for (const r of rivalEntries) {
+      for (const pk of r.picks) {
+        const pid = pk[0];
+        const mult = pk[1];
+        const cur = counts.get(pid) ?? { owned: 0, captained: 0 };
+        cur.owned += 1;
+        if (mult > 1) cur.captained += 1;
+        counts.set(pid, cur);
+      }
+    }
+    const n = rivalEntries.length;
+    return Array.from(counts.entries())
+      .map(([id, c]) => ({
+        player: playerById.get(id),
+        pct: (c.owned / n) * 100,
+        capPct: (c.captained / n) * 100,
+      }))
+      .filter((x): x is { player: Player; pct: number; capPct: number } => Boolean(x.player))
+      .sort((a, b) => b.pct - a.pct)
+      .slice(0, 8);
+  }, [rivalEntries, players.length, playerById]);
+
+  const activeRival = useMemo(
+    () =>
+      selectedRivalId && rivalsData?.entries
+        ? (rivalsData.entries[String(selectedRivalId)] ?? null)
+        : null,
+    [selectedRivalId, rivalsData],
+  );
+
+  const rivalComparison = useMemo(() => {
+    if (!activeRival) return null;
+    const myStarterIds = new Set(manager.picks.filter((p) => p.role === 'starter').map((p) => p.playerId));
+    const myAllIds = new Set(manager.picks.map((p) => p.playerId));
+    const rivalStarterIds = new Set(activeRival.picks.filter((pk) => pk[2] <= 11).map((pk) => pk[0]));
+    const rivalAllIds = new Set(activeRival.picks.map((pk) => pk[0]));
+
+    const shared = [...myAllIds].filter((id) => rivalAllIds.has(id));
+    const onlyMine = [...myStarterIds].filter((id) => !rivalStarterIds.has(id));
+    const onlyRival = [...rivalStarterIds].filter((id) => !myStarterIds.has(id));
+    const myCap = manager.picks.find((p) => p.isCaptain)?.playerId ?? null;
+    const rivalCap = activeRival.picks.find((pk) => pk[3] === 1)?.[0] ?? null;
+
+    return { shared, onlyMine, onlyRival, myCap, rivalCap };
+  }, [activeRival, manager.picks]);
   const privateLeagues = useMemo(
     () =>
       manager.leagues
@@ -140,7 +215,22 @@ export function ManagerLeaguesSection({ manager }: LeaguesProps) {
                     {formatNumber(row.total)}
                   </td>
                   <td className="px-3 py-2 text-right tabular-nums text-slate-400">
-                    {gap === 0 ? 'Ledare' : gap}
+                    <div className="inline-flex items-center justify-end gap-1.5">
+                      <span>{gap === 0 ? 'Ledare' : gap}</span>
+                      {!isMe && rivalsData?.entries?.[String(row.entryId)] && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedRivalId(row.entryId);
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                          }}
+                          title={`Jämför ditt lag mot ${row.entryName}`}
+                          className="rounded-md border border-amber-400/40 bg-amber-400/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300 hover:bg-amber-400/25"
+                        >
+                          VS
+                        </button>
+                      )}
+                    </div>
                   </td>
                 </tr>
               );
@@ -153,6 +243,162 @@ export function ManagerLeaguesSection({ manager }: LeaguesProps) {
 
   return (
     <div className="space-y-6">
+      {/* Rival Comparison + Mini-League Template */}
+      {rivalEntries.length > 0 && (
+        <section className="rounded-2xl border border-amber-400/30 bg-[#0e1f40] p-4 space-y-3.5">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-2">
+              <GitCompare className="h-4 w-4 text-amber-400" />
+              <h3 className="text-sm font-extrabold text-white">
+                Rival-koll (Omg {rivalsData?.event})
+              </h3>
+            </div>
+            <div className="flex items-center gap-2">
+              <select
+                aria-label="Välj rival att jämföra med"
+                value={selectedRivalId ?? ''}
+                onChange={(e) => setSelectedRivalId(e.target.value ? Number(e.target.value) : null)}
+                className="flex-1 sm:w-64 h-9 rounded-xl border border-[#244075] bg-[#060f21] px-2.5 text-xs font-semibold text-white focus:border-amber-400 focus:outline-none"
+              >
+                <option value="">Välj rival från dina kompisligor ({rivalEntries.length})...</option>
+                {rivalEntries.map((r) => (
+                  <option key={r.entryId} value={r.entryId}>
+                    {r.entryName} ({r.playerName}) • {formatNumber(r.total)} p
+                  </option>
+                ))}
+              </select>
+              {activeRival && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedRivalId(null)}
+                  aria-label="Stäng rivaljämförelse"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#244075] bg-[#060f21] text-slate-400 hover:text-white"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
+            </div>
+          </div>
+
+          {activeRival && rivalComparison ? (
+            <div className="space-y-3 pt-1">
+              <div className="grid grid-cols-2 gap-2.5 text-xs tabular-nums">
+                <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3">
+                  <div className="font-extrabold text-emerald-300 truncate">{manager.teamName} (Du)</div>
+                  <div className="mt-1 text-base font-black text-white">
+                    {formatNumber(manager.overallPoints)} p{' '}
+                    <span className="text-xs font-semibold text-emerald-300">
+                      (Omg: {manager.eventPoints} p)
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-slate-300 mt-0.5">
+                    Kapten: <strong>{rivalComparison.myCap ? playerById.get(rivalComparison.myCap)?.webName : '–'}</strong>
+                  </div>
+                </div>
+                <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3">
+                  <div className="font-extrabold text-rose-300 truncate">{activeRival.entryName}</div>
+                  <div className="mt-1 text-base font-black text-white">
+                    {formatNumber(activeRival.total)} p{' '}
+                    <span className="text-xs font-semibold text-rose-300">
+                      (Omg: {activeRival.eventPoints} p)
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-slate-300 mt-0.5">
+                    Kapten: <strong>{rivalComparison.rivalCap ? playerById.get(rivalComparison.rivalCap)?.webName : '–'}</strong>
+                    {activeRival.activeChip ? ` • ${getChipLabel(activeRival.activeChip)}` : ''}
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid gap-2.5 sm:grid-cols-2 text-xs">
+                <div className="rounded-xl border border-emerald-500/25 bg-[#060f21]/80 p-3 space-y-2">
+                  <div className="font-bold text-emerald-300">
+                    Dina differentials ({rivalComparison.onlyMine.length})
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {rivalComparison.onlyMine.map((id) => {
+                      const p = playerById.get(id);
+                      if (!p) return null;
+                      return (
+                        <button
+                          key={id}
+                          type="button"
+                          onClick={() => onOpenPlayer?.(id)}
+                          className="inline-flex items-center gap-1 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 text-[11px] font-semibold text-white hover:border-amber-400"
+                        >
+                          <span className={`rounded px-1 text-[9px] font-bold ${POSITION_BADGE_CLASS[p.position]}`}>
+                            {POSITION_SHORT[p.position]}
+                          </span>
+                          <span>{p.webName}</span>
+                          <span className="text-slate-400">{teamById.get(p.teamId)?.shortName}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-rose-500/25 bg-[#060f21]/80 p-3 space-y-2">
+                  <div className="font-bold text-rose-300">
+                    Rivalens differentials ({rivalComparison.onlyRival.length})
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {rivalComparison.onlyRival.map((id) => {
+                      const p = playerById.get(id);
+                      if (!p) return null;
+                      return (
+                        <button
+                          key={id}
+                          type="button"
+                          onClick={() => onOpenPlayer?.(id)}
+                          className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/10 px-2 py-1 text-[11px] font-semibold text-white hover:border-amber-400"
+                        >
+                          <span className={`rounded px-1 text-[9px] font-bold ${POSITION_BADGE_CLASS[p.position]}`}>
+                            {POSITION_SHORT[p.position]}
+                          </span>
+                          <span>{p.webName}</span>
+                          <span className="text-slate-400">{teamById.get(p.teamId)?.shortName}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              <div className="text-[11px] text-slate-400">
+                Gemensamma spelare ({rivalComparison.shared.length}):{' '}
+                <span className="text-slate-200">
+                  {rivalComparison.shared.map((id) => playerById.get(id)?.webName ?? `#${id}`).join(', ')}
+                </span>
+              </div>
+            </div>
+          ) : (
+            templatePlayers.length > 0 && (
+              <div className="space-y-1.5">
+                <div className="text-[11px] font-semibold text-slate-400">
+                  Mest ägda i dina kompisligor (Template, {rivalEntries.length} lag):
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {templatePlayers.map(({ player: p, pct, capPct }) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => onOpenPlayer?.(p.id)}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#1b325c] bg-[#060f21]/80 px-2.5 py-1 text-[11px] text-slate-200 hover:border-amber-400/50 tabular-nums"
+                    >
+                      <span className="font-bold text-white">{p.webName}</span>
+                      <span className="text-emerald-300 font-bold">{formatNumber(pct, 0)}%</span>
+                      {capPct >= 5 && (
+                        <span className="text-amber-300 text-[10px]">({formatNumber(capPct, 0)}% C)</span>
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )
+          )}
+        </section>
+      )}
+
       {/* Private / Mini-leagues */}
       <section className="space-y-3">
         <div className="flex items-center justify-between">
