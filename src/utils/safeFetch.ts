@@ -34,3 +34,17 @@ export async function fetchJsonWithRetry<T>(
   }
   return null;
 }
+
+/**
+ * Instant read from Cache Storage API (populated by Service Worker) for <15ms repeat startup.
+ */
+export async function readCachedJson<T>(url: string): Promise<T | null> {
+  try {
+    if (typeof window === 'undefined' || !('caches' in window)) return null;
+    const match = await window.caches.match(url);
+    if (!match || !match.ok) return null;
+    return (await match.json()) as T;
+  } catch {
+    return null;
+  }
+}

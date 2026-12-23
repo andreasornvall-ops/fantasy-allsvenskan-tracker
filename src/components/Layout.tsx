@@ -12,6 +12,7 @@ import {
   Search,
   Shield,
   TrendingUp,
+  WifiOff,
   Wrench,
 } from 'lucide-react';
 import type { DataMeta, GameweekEvent, SeasonOption, TabId } from '../types';
@@ -34,6 +35,7 @@ interface LayoutProps {
   loading: boolean;
   onReload: () => void;
   onOpenSearch?: () => void;
+  onPrefetchTab?: (tab: TabId) => void;
   children: ReactNode;
 }
 
@@ -61,6 +63,49 @@ function formatCountdown(ms: number): string {
   return `${h}h ${m}m`;
 }
 
+/** Isolated countdown component so 30s ticks never re-render Layout or main views. */
+function DeadlineBadge({
+  events,
+  nextEvent,
+}: {
+  events: GameweekEvent[];
+  nextEvent: number | null | undefined;
+}) {
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  const nextDeadline = useMemo(() => {
+    const nextEv =
+      events.find((e) => e.id === nextEvent) ?? events.find((e) => !e.finished && e.deadlineTime);
+    if (!nextEv?.deadlineTime) return null;
+    const t = new Date(nextEv.deadlineTime).getTime();
+    if (Number.isNaN(t) || t <= nowMs) return null;
+    return { eventId: nextEv.id, remainingMs: t - nowMs };
+  }, [events, nextEvent, nowMs]);
+
+  useEffect(() => {
+    if (!nextDeadline) return;
+    const id = window.setInterval(() => setNowMs(Date.now()), 30000);
+    return () => window.clearInterval(id);
+  }, [Boolean(nextDeadline)]);
+
+  if (nextDeadline) {
+    return (
+      <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-400/15 px-3 py-1 text-xs font-bold text-amber-300 tabular-nums">
+        <Clock className="h-3.5 w-3.5 text-amber-400" />
+        Deadline O{nextDeadline.eventId}: {formatCountdown(nextDeadline.remainingMs)}
+      </span>
+    );
+  }
+  if (nextEvent) {
+    return (
+      <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#244075] bg-[#0e1f40] px-3 py-1 text-xs font-semibold text-amber-300">
+        <Activity className="h-3.5 w-3.5 text-amber-400" />
+        Nästa: Omg {nextEvent}
+      </span>
+    );
+  }
+  return null;
+}
+
 export function Layout({
   activeTab,
   onChangeTab,
@@ -76,24 +121,27 @@ export function Layout({
   loading,
   onReload,
   onOpenSearch,
+  onPrefetchTab,
   children,
 }: LayoutProps) {
   const isFallback = meta?.source === 'mock-fallback';
-  const [nowMs, setNowMs] = useState(() => Date.now());
-
-  const nextDeadline = useMemo(() => {
-    const nextEv = events.find((e) => e.id === meta?.nextEvent) ?? events.find((e) => !e.finished && e.deadlineTime);
-    if (!nextEv?.deadlineTime) return null;
-    const t = new Date(nextEv.deadlineTime).getTime();
-    if (Number.isNaN(t) || t <= nowMs) return null;
-    return { eventId: nextEv.id, remainingMs: t - nowMs };
-  }, [events, meta?.nextEvent, nowMs]);
+  const [isOffline, setIsOffline] = useState(
+    () => typeof navigator !== 'undefined' && navigator.onLine === false,
+  );
 
   useEffect(() => {
-    if (!nextDeadline) return;
-    const id = window.setInterval(() => setNowMs(Date.now()), 30000);
-    return () => window.clearInterval(id);
-  }, [Boolean(nextDeadline)]);
+    const goOffline = () => setIsOffline(true);
+    const goOnline = () => {
+      setIsOffline(false);
+      onReload();
+    };
+    window.addEventListener('offline', goOffline);
+    window.addEventListener('online', goOnline);
+    return () => {
+      window.removeEventListener('offline', goOffline);
+      window.removeEventListener('online', goOnline);
+    };
+  }, [onReload]);
 
   return (
     <div className="min-h-screen bg-[#060f21] text-slate-100 md:flex">
@@ -146,11 +194,12 @@ export function Layout({
                     : null;
 
             return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => onChangeTab(id)}
-                className={`w-full flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => onChangeTab(id)}
+                  onPointerEnter={() => onPrefetchTab?.(id)}
+                  className={`w-full flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
                   active
                     ? 'bg-amber-400/15 text-amber-300 border border-amber-400/40 shadow-sm shadow-amber-500/10'
                     : 'text-slate-300 hover:bg-[#132952] hover:text-white border border-transparent'
@@ -286,19 +335,7 @@ export function Layout({
                   ))}
                 </select>
               )}
-              {nextDeadline ? (
-                <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-400/15 px-3 py-1 text-xs font-bold text-amber-300 tabular-nums">
-                  <Clock className="h-3.5 w-3.5 text-amber-400" />
-                  Deadline O{nextDeadline.eventId}: {formatCountdown(nextDeadline.remainingMs)}
-                </span>
-              ) : (
-                meta?.nextEvent && (
-                  <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#244075] bg-[#0e1f40] px-3 py-1 text-xs font-semibold text-amber-300">
-                    <Activity className="h-3.5 w-3.5 text-amber-400" />
-                    Nästa: Omg {meta.nextEvent}
-                  </span>
-                )
-              )}
+              <DeadlineBadge events={events} nextEvent={meta?.nextEvent} />
               <button
                 type="button"
                 onClick={(e) => {
@@ -314,6 +351,15 @@ export function Layout({
               </button>
             </div>
           </div>
+
+          {isOffline && (
+            <div className="border-t border-rose-500/30 bg-rose-500/15 px-4 py-1.5 sm:px-6">
+              <div className="mx-auto flex max-w-7xl items-center gap-2 text-xs font-semibold text-rose-200">
+                <WifiOff className="h-3.5 w-3.5 shrink-0 text-rose-400" />
+                <span>Offline-läge – visar lokalt sparad data. Uppdateras automatiskt när du är online.</span>
+              </div>
+            </div>
+          )}
 
           {isFallback && meta?.statusMessage && (
             <div className="border-t border-amber-400/25 bg-amber-400/10 px-4 py-2 sm:px-6">
@@ -345,11 +391,12 @@ export function Layout({
               (id === 'squad' && alertCount > 0) ||
               (id === 'prices' && alertCount > 0);
             return (
-              <button
-                key={id}
-                type="button"
-                onClick={() => onChangeTab(id)}
-                className={`relative flex flex-col items-center justify-center gap-1 text-[10px] font-semibold transition-colors ${
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => onChangeTab(id)}
+                  onTouchStart={() => onPrefetchTab?.(id)}
+                  className={`relative flex flex-col items-center justify-center gap-1 text-[10px] font-semibold transition-colors ${
                   active ? 'text-amber-400' : 'text-blue-200/60 hover:text-white'
                 }`}
               >

@@ -16,6 +16,18 @@ const QuickSearchModal = lazy(() =>
   import('./components/QuickSearchModal').then((m) => ({ default: m.QuickSearchModal })),
 );
 
+const prefetchedTabs = new Set<TabId>();
+
+function prefetchTabChunk(tab: TabId) {
+  if (prefetchedTabs.has(tab)) return;
+  prefetchedTabs.add(tab);
+  if (tab === 'stats') void import('./views/FormStatsView');
+  else if (tab === 'fixtures') void import('./views/FixturesView');
+  else if (tab === 'squad') void import('./views/MySquadView');
+  else if (tab === 'tools') void import('./views/ToolsView');
+  else if (tab === 'milestones') void import('./views/MilestonesView');
+}
+
 const VALID_TABS: TabId[] = ['prices', 'stats', 'fixtures', 'squad', 'tools', 'milestones'];
 
 function readTabFromHash(): TabId {
@@ -168,6 +180,7 @@ export function App() {
       loading={loading}
       onReload={reload}
       onOpenSearch={latest ? () => setQuickSearchOpen(true) : undefined}
+      onPrefetchTab={prefetchTabChunk}
     >
       {loading && !latest ? (
         <div className="flex flex-col items-center justify-center py-24 text-blue-200/70 gap-3">

@@ -9,6 +9,30 @@ function keyFor(base: string, seasonId: string): string {
   return seasonId ? `${base}:${seasonId}` : base;
 }
 
+function sanitizeSquad(raw: unknown): SquadEntry[] {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .filter(
+      (x): x is SquadEntry =>
+        Boolean(x) &&
+        typeof x === 'object' &&
+        typeof (x as SquadEntry).playerId === 'number' &&
+        Number.isFinite((x as SquadEntry).playerId),
+    )
+    .map((x) => ({
+      playerId: x.playerId,
+      role: x.role === 'bench' ? 'bench' : 'starter',
+      ...(typeof x.purchaseCost === 'number' && Number.isFinite(x.purchaseCost)
+        ? { purchaseCost: x.purchaseCost }
+        : {}),
+    }));
+}
+
+function sanitizeWatchlist(raw: unknown): number[] {
+  if (!Array.isArray(raw)) return [];
+  return Array.from(new Set(raw.filter((x): x is number => typeof x === 'number' && Number.isFinite(x))));
+}
+
 function readStorage<T>(key: string, legacyKey: string | null, fallback: T): T {
   try {
     const raw = localStorage.getItem(key);
@@ -33,10 +57,12 @@ export function useUserLists(seasonId: string) {
   const activeSeasonRef = useRef<string>(effectiveSeason);
 
   const [squad, setSquad] = useState<SquadEntry[]>(() =>
-    readStorage<SquadEntry[]>(squadKey, useLegacy ? LEGACY_SQUAD_KEY : null, []),
+    sanitizeSquad(readStorage<unknown>(squadKey, useLegacy ? LEGACY_SQUAD_KEY : null, [])),
   );
   const [watchlist, setWatchlist] = useState<number[]>(() =>
-    readStorage<number[]>(watchlistKey, useLegacy ? LEGACY_WATCHLIST_KEY : null, []),
+    sanitizeWatchlist(
+      readStorage<unknown>(watchlistKey, useLegacy ? LEGACY_WATCHLIST_KEY : null, []),
+    ),
   );
   const [customMetrics, setCustomMetrics] = useState<CustomMetricsState | null>(() =>
     readStorage<CustomMetricsState | null>(
@@ -50,8 +76,12 @@ export function useUserLists(seasonId: string) {
   useEffect(() => {
     if (activeSeasonRef.current === effectiveSeason) return;
     activeSeasonRef.current = effectiveSeason;
-    setSquad(readStorage<SquadEntry[]>(squadKey, useLegacy ? LEGACY_SQUAD_KEY : null, []));
-    setWatchlist(readStorage<number[]>(watchlistKey, useLegacy ? LEGACY_WATCHLIST_KEY : null, []));
+    setSquad(sanitizeSquad(readStorage<unknown>(squadKey, useLegacy ? LEGACY_SQUAD_KEY : null, [])));
+    setWatchlist(
+      sanitizeWatchlist(
+        readStorage<unknown>(watchlistKey, useLegacy ? LEGACY_WATCHLIST_KEY : null, []),
+      ),
+    );
     setCustomMetrics(
       readStorage<CustomMetricsState | null>(
         metricsKey,

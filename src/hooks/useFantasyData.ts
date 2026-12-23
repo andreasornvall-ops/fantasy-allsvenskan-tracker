@@ -8,7 +8,7 @@ import type {
   SeasonOption,
   SeasonsIndex,
 } from '../types';
-import { fetchJsonWithRetry } from '../utils/safeFetch';
+import { fetchJsonWithRetry, readCachedJson } from '../utils/safeFetch';
 
 const SELECTED_SEASON_KEY = 'fa_tracker_selected_season_v1';
 
@@ -160,6 +160,23 @@ export function useFantasyData(): FantasyDataState {
     const managerUrl = seasonOpt?.managerPath ? `${base}${seasonOpt.managerPath}` : null;
 
     (async () => {
+      // Instant stale-while-revalidate hydration from SW Cache Storage on initial load
+      if (!forceFresh) {
+        const [cLatest, cFixtures, cHistory, cManager] = await Promise.all([
+          readCachedJson<LatestData>(latestUrl),
+          readCachedJson<FixturesData>(fixturesUrl),
+          readCachedJson<PriceHistoryData>(historyUrl),
+          managerUrl ? readCachedJson<ManagerData>(managerUrl) : Promise.resolve(null),
+        ]);
+        if (active && cLatest && Array.isArray(cLatest.players) && cLatest.players.length > 0) {
+          setLatest(cLatest);
+          if (cFixtures) setFixtures(cFixtures);
+          if (cHistory) setPriceHistory(cHistory);
+          if (cManager) setManager(cManager);
+          setLoading(false);
+        }
+      }
+
       const [latestRes, fixturesRes, historyRes, managerRes] = await Promise.all([
         fetchJsonOrNull<LatestData>(latestUrl, forceFresh),
         fetchJsonOrNull<FixturesData>(fixturesUrl, forceFresh),

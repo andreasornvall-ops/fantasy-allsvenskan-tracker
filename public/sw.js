@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fa-tracker-v9';
+const CACHE_NAME = 'fa-tracker-v10';
 const APP_SHELL = ['./', './index.html', './manifest.json', './icons/icon.svg'];
 const JSON_TIMEOUT_MS = 4000;
 

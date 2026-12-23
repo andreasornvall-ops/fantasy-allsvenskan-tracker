@@ -872,7 +872,7 @@ export function FormStatsView({
                   const team = teamById.get(p.teamId);
                   const customRow = customMetrics?.byPlayerId[p.id];
                   return (
-                    <tr key={p.id} className="hover:bg-[#152d59] transition-colors">
+                    <tr key={p.id} className="cv-row hover:bg-[#152d59] transition-colors">
                       <td className="sticky left-0 z-10 bg-[#0e1f40] px-2.5 sm:px-3.5 py-2 sm:py-2.5 min-w-[116px] max-w-[128px] sm:min-w-[168px] sm:max-w-none shadow-[3px_0_8px_rgba(0,0,0,0.35)]">
                         <div className="flex items-center gap-1.5 sm:gap-2">
                           <span
