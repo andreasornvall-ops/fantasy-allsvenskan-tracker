@@ -5,10 +5,16 @@ import { useFantasyData } from './hooks/useFantasyData';
 import { useUserLists } from './hooks/useUserLists';
 import { usePlayerTags } from './hooks/usePlayerTags';
 import { Layout } from './components/Layout';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { PriceMovementsView } from './views/PriceMovementsView';
-import { PlayerDetailModal } from './components/PlayerDetailModal';
-import { QuickSearchModal } from './components/QuickSearchModal';
 import type { ToolsSubTab } from './views/ToolsView';
+
+const PlayerDetailModal = lazy(() =>
+  import('./components/PlayerDetailModal').then((m) => ({ default: m.PlayerDetailModal })),
+);
+const QuickSearchModal = lazy(() =>
+  import('./components/QuickSearchModal').then((m) => ({ default: m.QuickSearchModal })),
+);
 
 const VALID_TABS: TabId[] = ['prices', 'stats', 'fixtures', 'squad', 'tools', 'milestones'];
 
@@ -181,7 +187,8 @@ export function App() {
           </button>
         </div>
       ) : latest ? (
-        <Suspense fallback={<ViewFallback />}>
+        <ErrorBoundary resetKey={`${activeTab}-${selectedSeasonId}`}>
+          <Suspense fallback={<ViewFallback />}>
           {activeTab === 'prices' && (
             <PriceMovementsView
               players={latest.players}
@@ -287,7 +294,8 @@ export function App() {
               onOpenSeason={handleOpenSeasonFromMilestone}
             />
           )}
-        </Suspense>
+          </Suspense>
+        </ErrorBoundary>
       ) : null}
 
       {/* Floating Compare Pill when 1-3 players are queued */}
@@ -306,45 +314,51 @@ export function App() {
       )}
 
       {quickSearchOpen && latest && (
-        <QuickSearchModal
-          players={latest.players}
-          teams={latest.teams}
-          squadIds={squadIds}
-          watchlistIds={watchlistIds}
-          onSelectPlayer={(id) => setModalPlayerId(id)}
-          onClose={() => setQuickSearchOpen(false)}
-        />
+        <Suspense fallback={null}>
+          <QuickSearchModal
+            players={latest.players}
+            teams={latest.teams}
+            squadIds={squadIds}
+            watchlistIds={watchlistIds}
+            onSelectPlayer={(id) => setModalPlayerId(id)}
+            onClose={() => setQuickSearchOpen(false)}
+          />
+        </Suspense>
       )}
 
       {modalPlayer && latest && (
-        <PlayerDetailModal
-          player={modalPlayer}
-          teams={latest.teams}
-          fixtures={fixtures?.fixtures ?? []}
-          events={latest.events}
-          nextEvent={latest.meta.nextEvent}
-          priceHistory={priceHistory?.entries ?? []}
-          playerGwPath={selectedSeasonOpt?.playerGwPath}
-          inSquad={squadIds.has(modalPlayer.id)}
-          inWatchlist={watchlistIds.has(modalPlayer.id)}
-          inCompare={compareIds.includes(modalPlayer.id)}
-          compareFull={compareIds.length >= 3}
-          onToggleSquad={() => toggleSquad(modalPlayer.id)}
-          onToggleWatchlist={() => toggleWatchlist(modalPlayer.id)}
-          onToggleCompare={() => {
-            const willAdd = !compareIds.includes(modalPlayer.id);
-            handleToggleCompare(modalPlayer.id);
-            if (willAdd && compareIds.length >= 1) {
-              setToolsInitialSubTab('compare');
-              setActiveTab('tools');
-              setModalPlayerId(null);
-            }
-          }}
-          annotation={annotations[modalPlayer.id]}
-          onToggleTag={(tag) => toggleTag(modalPlayer.id, tag)}
-          onChangeNote={(note) => setNote(modalPlayer.id, note)}
-          onClose={() => setModalPlayerId(null)}
-        />
+        <ErrorBoundary resetKey={`modal-${modalPlayer.id}`} label="Spelarkort">
+          <Suspense fallback={null}>
+            <PlayerDetailModal
+              player={modalPlayer}
+              teams={latest.teams}
+              fixtures={fixtures?.fixtures ?? []}
+              events={latest.events}
+              nextEvent={latest.meta.nextEvent}
+              priceHistory={priceHistory?.entries ?? []}
+              playerGwPath={selectedSeasonOpt?.playerGwPath}
+              inSquad={squadIds.has(modalPlayer.id)}
+              inWatchlist={watchlistIds.has(modalPlayer.id)}
+              inCompare={compareIds.includes(modalPlayer.id)}
+              compareFull={compareIds.length >= 3}
+              onToggleSquad={() => toggleSquad(modalPlayer.id)}
+              onToggleWatchlist={() => toggleWatchlist(modalPlayer.id)}
+              onToggleCompare={() => {
+                const willAdd = !compareIds.includes(modalPlayer.id);
+                handleToggleCompare(modalPlayer.id);
+                if (willAdd && compareIds.length >= 1) {
+                  setToolsInitialSubTab('compare');
+                  setActiveTab('tools');
+                  setModalPlayerId(null);
+                }
+              }}
+              annotation={annotations[modalPlayer.id]}
+              onToggleTag={(tag) => toggleTag(modalPlayer.id, tag)}
+              onChangeNote={(note) => setNote(modalPlayer.id, note)}
+              onClose={() => setModalPlayerId(null)}
+            />
+          </Suspense>
+        </ErrorBoundary>
       )}
     </Layout>
   );

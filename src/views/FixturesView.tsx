@@ -189,8 +189,9 @@ export function FixturesView({
     return { dgws, bgws };
   }, [teams, activeTeamIds, byTeam, selectedEvents]);
 
-  // Rotation Pairs: best two-team combos where you play the easier match each GW
+  // Rotation Pairs: best two-team combos (only computed when rotation view is active)
   const rotationPairs = useMemo(() => {
+    if (viewMode !== 'rotation') return [];
     const active = teams.filter((t) => activeTeamIds.size === 0 || activeTeamIds.has(t.id));
     if (active.length < 2 || selectedEvents.length === 0) return [];
     const pairs: {
@@ -241,7 +242,7 @@ export function FixturesView({
     return pairs
       .sort((x, y) => x.avgBest - y.avgBest || y.easyCount - x.easyCount)
       .slice(0, 10);
-  }, [teams, activeTeamIds, byTeam, selectedEvents, fdrMode]);
+  }, [viewMode, teams, activeTeamIds, byTeam, selectedEvents, fdrMode]);
 
   const isPresetActive = (kind: 3 | 5 | 8 | 'all'): boolean => {
     if (allEvents.length === 0) return false;

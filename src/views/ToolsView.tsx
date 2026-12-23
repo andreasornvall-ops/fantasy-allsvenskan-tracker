@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRightLeft,
@@ -6,6 +6,7 @@ import {
   Crown,
   Gem,
   GitCompare,
+  Loader2,
   Plus,
   RotateCcw,
   Search,
@@ -42,9 +43,16 @@ import {
 import { PlayerStatusBadge } from '../components/PlayerStatusBadge';
 import { TrackActions } from '../components/TrackActions';
 import { PlayerComparePanel } from '../components/PlayerComparePanel';
-import { DraftBuilderPanel } from '../components/DraftBuilderPanel';
-import { DreamTeamPanel } from '../components/DreamTeamPanel';
-import { BudgetEnablersPanel } from '../components/BudgetEnablersPanel';
+
+const DraftBuilderPanel = lazy(() =>
+  import('../components/DraftBuilderPanel').then((m) => ({ default: m.DraftBuilderPanel })),
+);
+const DreamTeamPanel = lazy(() =>
+  import('../components/DreamTeamPanel').then((m) => ({ default: m.DreamTeamPanel })),
+);
+const BudgetEnablersPanel = lazy(() =>
+  import('../components/BudgetEnablersPanel').then((m) => ({ default: m.BudgetEnablersPanel })),
+);
 
 export type ToolsSubTab =
   | 'compare'
@@ -145,8 +153,9 @@ export function ToolsView({
   const isFinishedSim = realUpcoming.length === 0;
   const targetEvent = referenceEvents[0] ?? currentEvent ?? 1;
 
-  // ==================== 1. CAPTAIN RANKINGS ====================
+  // ==================== 1. CAPTAIN RANKINGS (lazy-computed only when active) ====================
   const captainRankings = useMemo(() => {
+    if (subTab !== 'captain') return { overall: [], mySquad: [] };
     const scored = players
       .filter((p) => p.minutes >= 180 && p.status !== 'i' && p.status !== 's' && p.status !== 'u')
       .map((p) => {
@@ -162,7 +171,7 @@ export function ToolsView({
       overall: scored.slice(0, 10),
       mySquad: scored.filter((s) => squadIds.has(s.player.id)).slice(0, 5),
     };
-  }, [players, index, targetEvent, squadIds]);
+  }, [subTab, players, index, targetEvent, squadIds]);
 
   // ==================== 2. MULTI-GW TRANSFER PLANNER ====================
   const plannerKey = `fa_tracker_transfer_plan_v1:${seasonId}`;
@@ -188,8 +197,9 @@ export function ToolsView({
     }
   };
 
-  // Simulate squad, bank, FTs, hits & projected XI across referenceEvents
+  // Simulate squad, bank, FTs, hits & projected XI across referenceEvents (only when active)
   const plannerTimeline = useMemo(() => {
+    if (subTab !== 'planner') return [];
     const baseSquadIds =
       squad.length > 0
         ? squad.map((s) => s.playerId)
@@ -242,7 +252,7 @@ export function ToolsView({
         captainId: best.captainId,
       };
     });
-  }, [squad, manager, playerById, referenceEvents, transfers, index]);
+  }, [subTab, squad, manager, playerById, referenceEvents, transfers, index]);
 
   const activePlannerStep =
     plannerTimeline.find((s) => s.event === plannerGw) ?? plannerTimeline[0] ?? null;
@@ -280,6 +290,7 @@ export function ToolsView({
   const [diffMaxPrice, setDiffMaxPrice] = useState<number>(14);
 
   const differentials = useMemo(() => {
+    if (subTab !== 'differentials') return [];
     const maxCost = Math.round(diffMaxPrice * 10);
     return players
       .filter(
@@ -299,12 +310,13 @@ export function ToolsView({
       })
       .sort((a, b) => b.gemScore - a.gemScore)
       .slice(0, 20);
-  }, [players, diffMaxOwn, diffPos, diffMaxPrice, index, referenceEvents]);
+  }, [subTab, players, diffMaxOwn, diffPos, diffMaxPrice, index, referenceEvents]);
 
   // ==================== 4. INJURIES & FLAGS FEED ====================
   const [injFilter, setInjFilter] = useState<'all' | 'tracked' | 'i' | 'd' | 's'>('all');
 
   const flaggedPlayers = useMemo(() => {
+    if (subTab !== 'injuries') return [];
     return players
       .filter((p) => p.status !== 'a')
       .filter((p) => {
@@ -314,7 +326,7 @@ export function ToolsView({
       })
       .sort((a, b) => b.selectedByPercent - a.selectedByPercent || b.totalPoints - a.totalPoints)
       .slice(0, 60);
-  }, [players, injFilter, squadIds, watchlistIds]);
+  }, [subTab, players, injFilter, squadIds, watchlistIds]);
 
   const injuryCounts = useMemo(() => {
     let i = 0;
@@ -730,41 +742,65 @@ export function ToolsView({
 
       {/* 3b. FRIKORT / DRAFT BUILDER (100 MKR) */}
       {subTab === 'draft' && (
-        <DraftBuilderPanel
-          seasonId={seasonId}
-          players={players}
-          teams={teams}
-          fixtures={fixtures}
-          events={events}
-          nextEvent={nextEvent}
-          onOpenPlayer={onOpenPlayer}
-        />
+        <Suspense
+          fallback={
+            <div className="flex items-center justify-center gap-2 py-16 text-xs text-amber-300">
+              <Loader2 className="h-4 w-4 animate-spin" /> Laddar Frikortsbyggare...
+            </div>
+          }
+        >
+          <DraftBuilderPanel
+            seasonId={seasonId}
+            players={players}
+            teams={teams}
+            fixtures={fixtures}
+            events={events}
+            nextEvent={nextEvent}
+            onOpenPlayer={onOpenPlayer}
+          />
+        </Suspense>
       )}
 
       {/* 3c. DREAM TEAM (OMG 1-30) */}
       {subTab === 'dreamteam' && (
-        <DreamTeamPanel
-          players={players}
-          teams={teams}
-          currentEvent={currentEvent}
-          playerGwPath={playerGwPath}
-          managerEventsPath={managerEventsPath}
-          squadIds={squadIds}
-          onOpenPlayer={onOpenPlayer}
-        />
+        <Suspense
+          fallback={
+            <div className="flex items-center justify-center gap-2 py-16 text-xs text-amber-300">
+              <Loader2 className="h-4 w-4 animate-spin" /> Laddar Drömelva...
+            </div>
+          }
+        >
+          <DreamTeamPanel
+            players={players}
+            teams={teams}
+            currentEvent={currentEvent}
+            playerGwPath={playerGwPath}
+            managerEventsPath={managerEventsPath}
+            squadIds={squadIds}
+            onOpenPlayer={onOpenPlayer}
+          />
+        </Suspense>
       )}
 
       {/* 3d. BUDGET ENABLERS */}
       {subTab === 'budget' && (
-        <BudgetEnablersPanel
-          players={players}
-          teams={teams}
-          squadIds={squadIds}
-          watchlistIds={watchlistIds}
-          onToggleSquad={onToggleSquad}
-          onToggleWatchlist={onToggleWatchlist}
-          onOpenPlayer={onOpenPlayer}
-        />
+        <Suspense
+          fallback={
+            <div className="flex items-center justify-center gap-2 py-16 text-xs text-amber-300">
+              <Loader2 className="h-4 w-4 animate-spin" /> Laddar Budget-enablers...
+            </div>
+          }
+        >
+          <BudgetEnablersPanel
+            players={players}
+            teams={teams}
+            squadIds={squadIds}
+            watchlistIds={watchlistIds}
+            onToggleSquad={onToggleSquad}
+            onToggleWatchlist={onToggleWatchlist}
+            onOpenPlayer={onOpenPlayer}
+          />
+        </Suspense>
       )}
 
       {/* 4. DIFFERENTIALS ("GULDKORN") */}

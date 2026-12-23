@@ -8,6 +8,7 @@ import type {
   SeasonOption,
   SeasonsIndex,
 } from '../types';
+import { fetchJsonWithRetry } from '../utils/safeFetch';
 
 const SELECTED_SEASON_KEY = 'fa_tracker_selected_season_v1';
 
@@ -33,13 +34,7 @@ interface FantasyDataState {
 }
 
 async function fetchJsonOrNull<T>(url: string, forceFresh = false): Promise<T | null> {
-  try {
-    const res = await fetch(url, { cache: forceFresh ? 'reload' : 'no-cache' });
-    if (!res.ok) return null;
-    return (await res.json()) as T;
-  } catch {
-    return null;
-  }
+  return fetchJsonWithRetry<T>(url, { timeoutMs: 10000, retries: 1, forceFresh });
 }
 
 function readSavedSeason(): string | null {

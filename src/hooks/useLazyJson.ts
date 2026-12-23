@@ -1,8 +1,13 @@
 import { useEffect, useState } from 'react';
+import { fetchJsonWithRetry } from '../utils/safeFetch';
 
 const jsonCache = new Map<string, unknown>();
+const inFlight = new Map<string, Promise<unknown>>();
 
-/** Lazily fetch & memoize a JSON file under BASE_URL (shared in-memory cache). */
+/**
+ * Lazily fetch & memoize a JSON file under BASE_URL with in-flight request deduplication
+ * and resilient timeout/retry for mobile networks.
+ */
 export function useLazyJson<T>(
   relPath?: string | null,
   versionKey?: string,
@@ -25,21 +30,26 @@ export function useLazyJson<T>(
       setLoading(false);
       return;
     }
+
     let active = true;
     setLoading(true);
-    fetch(`${import.meta.env.BASE_URL}${relPath}`, { cache: 'no-cache' })
-      .then((res) => (res.ok ? (res.json() as Promise<T>) : null))
-      .then((json) => {
-        if (!active) return;
-        if (json) jsonCache.set(cacheKey, json);
-        setData(json);
-        setLoading(false);
-      })
-      .catch(() => {
-        if (!active) return;
-        setData(null);
-        setLoading(false);
+    const url = `${import.meta.env.BASE_URL}${relPath}`;
+
+    let promise = inFlight.get(cacheKey) as Promise<T | null> | undefined;
+    if (!promise) {
+      promise = fetchJsonWithRetry<T>(url, { timeoutMs: 10000, retries: 1 }).finally(() => {
+        inFlight.delete(cacheKey);
       });
+      inFlight.set(cacheKey, promise);
+    }
+
+    promise.then((json) => {
+      if (!active) return;
+      if (json) jsonCache.set(cacheKey, json);
+      setData(json);
+      setLoading(false);
+    });
+
     return () => {
       active = false;
     };
