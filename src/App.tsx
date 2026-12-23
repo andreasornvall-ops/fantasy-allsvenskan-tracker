@@ -1,12 +1,21 @@
-import { Suspense, lazy, useMemo, useState } from 'react';
-import { AlertCircle, Loader2 } from 'lucide-react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
+import { AlertCircle, GitCompare, Loader2 } from 'lucide-react';
 import type { TabId } from './types';
 import { useFantasyData } from './hooks/useFantasyData';
 import { useUserLists } from './hooks/useUserLists';
+import { usePlayerTags } from './hooks/usePlayerTags';
 import { Layout } from './components/Layout';
 import { PriceMovementsView } from './views/PriceMovementsView';
 import { PlayerDetailModal } from './components/PlayerDetailModal';
+import { QuickSearchModal } from './components/QuickSearchModal';
 import type { ToolsSubTab } from './views/ToolsView';
+
+const VALID_TABS: TabId[] = ['prices', 'stats', 'fixtures', 'squad', 'tools', 'milestones'];
+
+function readTabFromHash(): TabId {
+  const hash = window.location.hash.replace(/^#/, '') as TabId;
+  return VALID_TABS.includes(hash) ? hash : 'prices';
+}
 
 // Code-split secondary views so initial mobile bundle loads faster
 const FormStatsView = lazy(() =>
@@ -35,10 +44,46 @@ function ViewFallback() {
 }
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<TabId>('prices');
+  const [activeTab, setActiveTabState] = useState<TabId>(() => readTabFromHash());
   const [modalPlayerId, setModalPlayerId] = useState<number | null>(null);
+  const [quickSearchOpen, setQuickSearchOpen] = useState(false);
   const [compareIds, setCompareIds] = useState<number[]>([]);
   const [toolsInitialSubTab, setToolsInitialSubTab] = useState<ToolsSubTab>('compare');
+  const { annotations, toggleTag, setNote } = usePlayerTags();
+
+  const setActiveTab = useCallback((tab: TabId) => {
+    setActiveTabState(tab);
+    if (window.location.hash !== `#${tab}`) {
+      window.history.pushState(null, '', `#${tab}`);
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, []);
+
+  // Sync browser/Android back button with URL hash
+  useEffect(() => {
+    const onHash = () => setActiveTabState(readTabFromHash());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  // Global Quick Search keyboard shortcut (Ctrl/Cmd+K or '/')
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setQuickSearchOpen((v) => !v);
+      } else if (
+        e.key === '/' &&
+        !quickSearchOpen &&
+        !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLSelectElement)
+      ) {
+        e.preventDefault();
+        setQuickSearchOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [quickSearchOpen]);
   const {
     seasons,
     selectedSeasonId,
@@ -116,6 +161,7 @@ export function App() {
       milestonesCount={milestones?.seasons.length ?? 0}
       loading={loading}
       onReload={reload}
+      onOpenSearch={latest ? () => setQuickSearchOpen(true) : undefined}
     >
       {loading && !latest ? (
         <div className="flex flex-col items-center justify-center py-24 text-blue-200/70 gap-3">
@@ -162,14 +208,17 @@ export function App() {
               onToggleSquad={toggleSquad}
               onToggleWatchlist={toggleWatchlist}
               onOpenPlayer={setModalPlayerId}
+              annotations={annotations}
             />
           )}
 
           {activeTab === 'fixtures' && (
             <FixturesView
+              seasonId={selectedSeasonId}
               teams={latest.teams}
               fixtures={fixtures?.fixtures ?? []}
               players={latest.players}
+              events={latest.events}
               nextEvent={latest.meta.nextEvent}
               trackedIds={trackedIds}
             />
@@ -241,6 +290,32 @@ export function App() {
         </Suspense>
       ) : null}
 
+      {/* Floating Compare Pill when 1-3 players are queued */}
+      {compareIds.length > 0 && activeTab !== 'tools' && (
+        <button
+          type="button"
+          onClick={() => {
+            setToolsInitialSubTab('compare');
+            setActiveTab('tools');
+          }}
+          className="fixed bottom-20 md:bottom-6 right-4 z-40 inline-flex items-center gap-2 rounded-full border border-amber-400/60 bg-[#0a1730]/95 backdrop-blur px-4 py-2.5 text-xs font-extrabold text-amber-300 shadow-lg shadow-black/40 hover:bg-amber-400 hover:text-slate-950 transition-colors"
+        >
+          <GitCompare className="h-4 w-4" />
+          <span>Jämför ({compareIds.length}/3) →</span>
+        </button>
+      )}
+
+      {quickSearchOpen && latest && (
+        <QuickSearchModal
+          players={latest.players}
+          teams={latest.teams}
+          squadIds={squadIds}
+          watchlistIds={watchlistIds}
+          onSelectPlayer={(id) => setModalPlayerId(id)}
+          onClose={() => setQuickSearchOpen(false)}
+        />
+      )}
+
       {modalPlayer && latest && (
         <PlayerDetailModal
           player={modalPlayer}
@@ -265,6 +340,9 @@ export function App() {
               setModalPlayerId(null);
             }
           }}
+          annotation={annotations[modalPlayer.id]}
+          onToggleTag={(tag) => toggleTag(modalPlayer.id, tag)}
+          onChangeNote={(note) => setNote(modalPlayer.id, note)}
           onClose={() => setModalPlayerId(null)}
         />
       )}

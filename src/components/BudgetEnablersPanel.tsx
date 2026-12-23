@@ -109,7 +109,7 @@ export function BudgetEnablersPanel({
                 <span className={`rounded border px-1.5 py-0.5 text-[10px] font-bold ${POSITION_BADGE_CLASS[pos]}`}>
                   {POSITION_SHORT[pos]}
                 </span>
-                <span>{POSITION_FULL[pos]}</span>
+                <span>{pos === 1 ? 'Målvakter' : POSITION_FULL[pos]}</span>
               </div>
               <span className="text-[11px] font-semibold text-amber-300 tabular-nums">
                 ≤ {formatPrice(cap)}

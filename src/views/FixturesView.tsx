@@ -1,18 +1,21 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Building2, CalendarDays, Info, Repeat, Search, ShieldCheck, Sparkles, Zap } from 'lucide-react';
-import type { Fixture, Player, Team, TeamFixtureCell } from '../types';
+import { Building2, CalendarDays, CalendarPlus, Info, Repeat, Search, ShieldCheck, Sparkles, Zap } from 'lucide-react';
+import type { Fixture, GameweekEvent, Player, Team, TeamFixtureCell } from '../types';
 import {
   buildSeasonFixturesMatrix,
   formatNumber,
   getDifficultyBadgeClass,
   getDifficultyLabel,
 } from '../utils/format';
+import { downloadDeadlinesIcs } from '../utils/icsExport';
 import { ChipCalendarPanel, TeamStatsPanel } from '../components/TeamStatsAndChipsPanel';
 
 interface Props {
+  seasonId?: string;
   teams: Team[];
   fixtures: Fixture[];
   players: Player[];
+  events?: GameweekEvent[];
   nextEvent: number | null;
   trackedIds: Set<number>;
 }
@@ -21,9 +24,11 @@ type SortMode = 'easiest' | 'hardest' | 'alpha';
 type FdrMode = 'combined' | 'form' | 'season';
 
 export function FixturesView({
+  seasonId = 'allsvenskan',
   teams,
   fixtures,
   players,
+  events = [],
   nextEvent,
   trackedIds,
 }: Props) {
@@ -276,6 +281,17 @@ export function FixturesView({
             >
               <Info className="h-3.5 w-3.5" />
             </button>
+            {events.some((e) => Boolean(e.deadlineTime)) && (
+              <button
+                type="button"
+                onClick={() => downloadDeadlinesIcs(events, seasonId)}
+                title="Exportera alla omgångsdeadlines till din kalender (.ics)"
+                className="inline-flex items-center gap-1 rounded-lg border border-[#244075] bg-[#0a1730] px-2 py-1 text-[11px] font-bold text-blue-200 hover:border-amber-400/50 hover:text-amber-300 transition-colors"
+              >
+                <CalendarPlus className="h-3.5 w-3.5" />
+                <span>.ics</span>
+              </button>
+            )}
           </div>
 
           {/* Quick Range Presets */}

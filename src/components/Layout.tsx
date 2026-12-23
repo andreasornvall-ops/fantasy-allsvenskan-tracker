@@ -6,14 +6,17 @@ import {
   BarChart3,
   Calendar,
   CalendarDays,
+  CalendarPlus,
   Clock,
   RefreshCw,
+  Search,
   Shield,
   TrendingUp,
   Wrench,
 } from 'lucide-react';
 import type { DataMeta, GameweekEvent, SeasonOption, TabId } from '../types';
 import { formatDateTime } from '../utils/format';
+import { downloadDeadlinesIcs } from '../utils/icsExport';
 import { AppLogo } from './AppLogo';
 
 interface LayoutProps {
@@ -30,6 +33,7 @@ interface LayoutProps {
   milestonesCount: number;
   loading: boolean;
   onReload: () => void;
+  onOpenSearch?: () => void;
   children: ReactNode;
 }
 
@@ -71,6 +75,7 @@ export function Layout({
   milestonesCount,
   loading,
   onReload,
+  onOpenSearch,
   children,
 }: LayoutProps) {
   const isFallback = meta?.source === 'mock-fallback';
@@ -212,6 +217,17 @@ export function Layout({
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin text-amber-400' : ''}`} />
             <span>{loading ? 'Uppdaterar...' : 'Ladda om data'}</span>
           </button>
+
+          {events.some((e) => Boolean(e.deadlineTime)) && (
+            <button
+              type="button"
+              onClick={() => downloadDeadlinesIcs(events, selectedSeasonId || 'allsvenskan')}
+              className="w-full flex items-center justify-center gap-2 rounded-xl border border-[#1b325c] bg-[#0e1f40] px-3 py-1.5 text-[11px] font-semibold text-blue-200 hover:border-amber-400/40 hover:text-amber-300 transition-colors"
+            >
+              <CalendarPlus className="h-3.5 w-3.5" />
+              <span>Deadlines till kalender (.ics)</span>
+            </button>
+          )}
         </div>
       </aside>
 
@@ -240,7 +256,22 @@ export function Layout({
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
+              {onOpenSearch && (
+                <button
+                  type="button"
+                  onClick={onOpenSearch}
+                  aria-label="Snabbsök spelare"
+                  title="Snabbsök spelare (Ctrl+K)"
+                  className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[#244075] bg-[#0e1f40] px-2.5 sm:px-3 text-xs font-semibold text-blue-100 hover:border-amber-400/50 hover:text-amber-300 transition-colors"
+                >
+                  <Search className="h-4 w-4 shrink-0" />
+                  <span className="hidden sm:inline text-slate-300">Sök spelare...</span>
+                  <kbd className="hidden lg:inline rounded bg-[#060f21] border border-[#1b325c] px-1.5 py-0.5 text-[10px] text-slate-400">
+                    Ctrl+K
+                  </kbd>
+                </button>
+              )}
               {seasons.length > 0 && (
                 <select
                   aria-label="Välj säsong"

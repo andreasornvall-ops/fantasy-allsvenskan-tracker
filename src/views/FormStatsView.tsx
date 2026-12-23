@@ -23,6 +23,7 @@ import {
 import { buildSampleCustomCsv, importCustomStats } from '../utils/customStats';
 import { PlayerStatusBadge } from '../components/PlayerStatusBadge';
 import { TrackActions } from '../components/TrackActions';
+import { PRESET_PLAYER_TAGS, type PlayerAnnotationsMap } from '../hooks/usePlayerTags';
 
 interface Props {
   players: Player[];
@@ -34,6 +35,7 @@ interface Props {
   onToggleSquad: (id: number) => void;
   onToggleWatchlist: (id: number) => void;
   onOpenPlayer?: (id: number) => void;
+  annotations?: PlayerAnnotationsMap;
 }
 
 type SortDir = 'asc' | 'desc';
@@ -68,6 +70,7 @@ export function FormStatsView({
   onToggleSquad,
   onToggleWatchlist,
   onOpenPlayer,
+  annotations,
 }: Props) {
   const [statCategory, setStatCategory] = useState<StatCategory>('overview');
   const [search, setSearch] = useState('');
@@ -894,8 +897,21 @@ export function FormStatsView({
                               )}
                               <PlayerStatusBadge player={p} compact />
                             </div>
-                            <div className="text-[10px] sm:text-[11px] text-slate-400">
-                              {team?.shortName}
+                            <div className="flex items-center gap-1 text-[10px] sm:text-[11px] text-slate-400">
+                              <span>{team?.shortName}</span>
+                              {annotations?.[p.id]?.tags.slice(0, 2).map((tagId) => {
+                                const def = PRESET_PLAYER_TAGS.find((t) => t.id === tagId);
+                                if (!def) return null;
+                                return (
+                                  <span
+                                    key={tagId}
+                                    title={def.label}
+                                    className={`rounded border px-1 py-0 text-[8px] font-extrabold leading-tight ${def.cls}`}
+                                  >
+                                    {def.short}
+                                  </span>
+                                );
+                              })}
                             </div>
                           </div>
                         </div>

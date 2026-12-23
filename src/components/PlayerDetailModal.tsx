@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react';
-import { Eye, GitCompare, Loader2, Shield, X } from 'lucide-react';
+import { Eye, GitCompare, Loader2, Shield, Tag, X } from 'lucide-react';
 import type {
   Fixture,
   GameweekEvent,
@@ -8,6 +8,7 @@ import type {
   PriceHistoryEntry,
   Team,
 } from '../types';
+import { PRESET_PLAYER_TAGS, type PlayerAnnotation, type PresetTagId } from '../hooks/usePlayerTags';
 import {
   POSITION_BADGE_CLASS,
   POSITION_FULL,
@@ -40,6 +41,9 @@ interface Props {
   onToggleSquad: () => void;
   onToggleWatchlist: () => void;
   onToggleCompare: () => void;
+  annotation?: PlayerAnnotation;
+  onToggleTag?: (tag: PresetTagId) => void;
+  onChangeNote?: (note: string) => void;
   onClose: () => void;
 }
 
@@ -68,6 +72,9 @@ export function PlayerDetailModal({
   onToggleSquad,
   onToggleWatchlist,
   onToggleCompare,
+  annotation,
+  onToggleTag,
+  onChangeNote,
   onClose,
 }: Props) {
   const { data: gwData, loading } = useLazyJson<PlayerGwData>(playerGwPath);
@@ -208,6 +215,43 @@ export function PlayerDetailModal({
               {inCompare ? 'Jämförs' : 'Jämför'}
             </button>
           </div>
+
+          {/* Personal Player Tags & Note */}
+          {onToggleTag && onChangeNote && (
+            <section className="rounded-xl border border-[#1b325c] bg-[#0e1f40] p-3 space-y-2">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-white">
+                <Tag className="h-3.5 w-3.5 text-amber-400" />
+                <span>Egna taggar &amp; anteckning</span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {PRESET_PLAYER_TAGS.map((t) => {
+                  const active = annotation?.tags.includes(t.id) ?? false;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => onToggleTag(t.id)}
+                      className={`rounded-lg border px-2 py-1 text-[11px] font-bold transition-colors ${
+                        active
+                          ? t.cls
+                          : 'border-[#244075] bg-[#060f21] text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      {active ? '✓ ' : '+ '}
+                      {t.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <input
+                type="text"
+                value={annotation?.note ?? ''}
+                onChange={(e) => onChangeNote(e.target.value)}
+                placeholder="Egen notering (t.ex. tar straffar, köp inför Omg 8)..."
+                className="w-full rounded-lg border border-[#244075] bg-[#060f21] px-2.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none"
+              />
+            </section>
+          )}
 
           {/* KPIs */}
           <div className="grid grid-cols-3 gap-2 tabular-nums">
