@@ -213,6 +213,8 @@ export function App() {
               currentEvent={latest.meta.currentEvent}
               nextEvent={latest.meta.nextEvent}
               manager={manager}
+              playerGwPath={selectedSeasonOpt?.playerGwPath}
+              managerEventsPath={selectedSeasonOpt?.managerEventsPath}
               squad={squad}
               squadIds={squadIds}
               watchlistIds={watchlistIds}

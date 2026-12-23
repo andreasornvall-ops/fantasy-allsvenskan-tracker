@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CalendarDays, Info, Repeat, Search, ShieldCheck, Zap } from 'lucide-react';
+import { Building2, CalendarDays, Info, Repeat, Search, ShieldCheck, Sparkles, Zap } from 'lucide-react';
 import type { Fixture, Player, Team, TeamFixtureCell } from '../types';
 import {
   buildSeasonFixturesMatrix,
@@ -7,6 +7,7 @@ import {
   getDifficultyBadgeClass,
   getDifficultyLabel,
 } from '../utils/format';
+import { ChipCalendarPanel, TeamStatsPanel } from '../components/TeamStatsAndChipsPanel';
 
 interface Props {
   teams: Team[];
@@ -52,7 +53,7 @@ export function FixturesView({
   const [onlyTrackedTeams, setOnlyTrackedTeams] = useState(false);
   const [teamSearch, setTeamSearch] = useState('');
   const [showFdrInfo, setShowFdrInfo] = useState(false);
-  const [viewMode, setViewMode] = useState<'matrix' | 'rotation'>('matrix');
+  const [viewMode, setViewMode] = useState<'matrix' | 'rotation' | 'teamstats' | 'chips'>('matrix');
 
   useEffect(() => {
     setFromEvent(defaultWindow.from);
@@ -402,26 +403,27 @@ export function FixturesView({
             </button>
           )}
 
-          <div className="ml-auto inline-flex rounded-xl border border-[#244075] bg-[#060f21] p-0.5 text-xs">
-            <button
-              type="button"
-              onClick={() => setViewMode('matrix')}
-              className={`rounded-lg px-2.5 py-1 font-bold transition-colors ${
-                viewMode === 'matrix' ? 'bg-amber-400 text-slate-950' : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              Schema
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('rotation')}
-              className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 font-bold transition-colors ${
-                viewMode === 'rotation' ? 'bg-amber-400 text-slate-950' : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              <Repeat className="h-3 w-3" />
-              Rotationspar
-            </button>
+          <div className="ml-auto grid grid-cols-4 sm:inline-flex gap-0.5 rounded-xl border border-[#244075] bg-[#060f21] p-0.5 text-[11px] sm:text-xs">
+            {(
+              [
+                ['matrix', 'Schema', null],
+                ['rotation', 'Rotation', Repeat],
+                ['teamstats', 'Lagstats', Building2],
+                ['chips', 'Chips', Sparkles],
+              ] as const
+            ).map(([id, label, Icon]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setViewMode(id)}
+                className={`inline-flex items-center justify-center gap-1 rounded-lg px-2 sm:px-2.5 py-1 font-bold transition-colors ${
+                  viewMode === id ? 'bg-amber-400 text-slate-950' : 'text-slate-300 hover:text-white'
+                }`}
+              >
+                {Icon && <Icon className="h-3 w-3 shrink-0 hidden sm:inline" />}
+                <span className="truncate">{label}</span>
+              </button>
+            ))}
           </div>
         </div>
 
@@ -492,8 +494,12 @@ export function FixturesView({
         </div>
       </div>
 
-      {/* Rotation Pairs View */}
-      {viewMode === 'rotation' ? (
+      {/* Club Stats View */}
+      {viewMode === 'teamstats' ? (
+        <TeamStatsPanel teams={teams} fixtures={fixtures} />
+      ) : viewMode === 'chips' ? (
+        <ChipCalendarPanel teams={teams} fixtures={fixtures} allEvents={allEvents} />
+      ) : viewMode === 'rotation' ? (
         <div className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] overflow-hidden">
           <div className="border-b border-[#1b325c] px-4 py-3">
             <h3 className="text-sm font-bold text-white flex items-center gap-2">

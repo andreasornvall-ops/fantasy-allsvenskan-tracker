@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   ArrowRightLeft,
+  Coins,
   Crown,
   Gem,
   GitCompare,
@@ -10,6 +11,8 @@ import {
   Search,
   Sparkles,
   Trash2,
+  Trophy,
+  Wand2,
 } from 'lucide-react';
 import type {
   Fixture,
@@ -39,8 +42,19 @@ import {
 import { PlayerStatusBadge } from '../components/PlayerStatusBadge';
 import { TrackActions } from '../components/TrackActions';
 import { PlayerComparePanel } from '../components/PlayerComparePanel';
+import { DraftBuilderPanel } from '../components/DraftBuilderPanel';
+import { DreamTeamPanel } from '../components/DreamTeamPanel';
+import { BudgetEnablersPanel } from '../components/BudgetEnablersPanel';
 
-export type ToolsSubTab = 'compare' | 'captain' | 'planner' | 'differentials' | 'injuries';
+export type ToolsSubTab =
+  | 'compare'
+  | 'captain'
+  | 'planner'
+  | 'draft'
+  | 'dreamteam'
+  | 'budget'
+  | 'differentials'
+  | 'injuries';
 
 interface Props {
   seasonId: string;
@@ -51,6 +65,8 @@ interface Props {
   currentEvent: number | null;
   nextEvent: number | null;
   manager: ManagerData | null;
+  playerGwPath?: string;
+  managerEventsPath?: string;
   squad: SquadEntry[];
   squadIds: Set<number>;
   watchlistIds: Set<number>;
@@ -89,6 +105,8 @@ export function ToolsView({
   currentEvent,
   nextEvent,
   manager,
+  playerGwPath,
+  managerEventsPath,
   squad,
   squadIds,
   watchlistIds,
@@ -317,20 +335,23 @@ export function ToolsView({
     { id: 'compare', label: 'Jämför', Icon: GitCompare, badge: compareIds.length || undefined },
     { id: 'captain', label: 'Kapten', Icon: Crown },
     { id: 'planner', label: 'Planerare', Icon: ArrowRightLeft, badge: transfers.length || undefined },
+    { id: 'draft', label: 'Frikort', Icon: Wand2 },
+    { id: 'dreamteam', label: 'Drömelva', Icon: Trophy },
+    { id: 'budget', label: 'Budget', Icon: Coins },
     { id: 'differentials', label: 'Guldkorn', Icon: Gem },
     { id: 'injuries', label: 'Skador', Icon: AlertTriangle, badge: injuryCounts.tracked || undefined },
   ];
 
   return (
     <div className="space-y-4">
-      {/* Sub-tab bar */}
-      <div className="grid grid-cols-5 sm:inline-flex gap-1 rounded-2xl border border-[#1b325c] bg-[#0a1730] p-1">
+      {/* Sub-tab bar (4x2 clean grid on mobile, inline flex on md+) */}
+      <div className="grid grid-cols-4 md:flex md:flex-wrap gap-1 rounded-2xl border border-[#1b325c] bg-[#0a1730] p-1">
         {SUB_TABS.map(({ id, label, Icon, badge }) => (
           <button
             key={id}
             type="button"
             onClick={() => setSubTab(id)}
-            className={`relative inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5 rounded-xl px-1.5 sm:px-3.5 py-2 text-[10px] sm:text-xs font-bold transition-colors ${
+            className={`relative inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 rounded-xl px-1 sm:px-3 py-1.5 sm:py-2 text-[10px] sm:text-xs font-bold transition-colors ${
               subTab === id
                 ? 'bg-amber-400 text-slate-950'
                 : 'text-slate-300 hover:bg-[#132952] hover:text-white'
@@ -705,6 +726,45 @@ export function ToolsView({
             </div>
           )}
         </div>
+      )}
+
+      {/* 3b. FRIKORT / DRAFT BUILDER (100 MKR) */}
+      {subTab === 'draft' && (
+        <DraftBuilderPanel
+          seasonId={seasonId}
+          players={players}
+          teams={teams}
+          fixtures={fixtures}
+          events={events}
+          nextEvent={nextEvent}
+          onOpenPlayer={onOpenPlayer}
+        />
+      )}
+
+      {/* 3c. DREAM TEAM (OMG 1-30) */}
+      {subTab === 'dreamteam' && (
+        <DreamTeamPanel
+          players={players}
+          teams={teams}
+          currentEvent={currentEvent}
+          playerGwPath={playerGwPath}
+          managerEventsPath={managerEventsPath}
+          squadIds={squadIds}
+          onOpenPlayer={onOpenPlayer}
+        />
+      )}
+
+      {/* 3d. BUDGET ENABLERS */}
+      {subTab === 'budget' && (
+        <BudgetEnablersPanel
+          players={players}
+          teams={teams}
+          squadIds={squadIds}
+          watchlistIds={watchlistIds}
+          onToggleSquad={onToggleSquad}
+          onToggleWatchlist={onToggleWatchlist}
+          onOpenPlayer={onOpenPlayer}
+        />
       )}
 
       {/* 4. DIFFERENTIALS ("GULDKORN") */}
