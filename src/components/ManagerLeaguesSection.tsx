@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   ArrowDown,
+  ArrowRightLeft,
   ArrowUp,
   Award,
   ChevronDown,
@@ -9,11 +10,13 @@ import {
   GitCompare,
   History,
   Minus,
+  Shield,
+  TrendingUp,
   Trophy,
   Users,
   X,
 } from 'lucide-react';
-import type { ManagerData, ManagerLeague, Player, RivalsData, Team } from '../types';
+import type { ManagerData, ManagerLeague, Player, PositionId, RivalsData, Team } from '../types';
 import { POSITION_BADGE_CLASS, POSITION_SHORT, formatNumber, formatPrice } from '../utils/format';
 import { useLazyJson } from '../hooks/useLazyJson';
 
@@ -72,8 +75,47 @@ export function ManagerLeaguesSection({
 }: LeaguesProps) {
   const { data: rivalsData } = useLazyJson<RivalsData>(rivalsPath, manager.updatedAt);
   const [selectedRivalId, setSelectedRivalId] = useState<number | null>(null);
+  const [rivalViewMode, setRivalViewMode] = useState<'vs' | 'pitch'>('vs');
   const playerById = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
   const teamById = useMemo(() => new Map(teams.map((t) => [t.id, t])), [teams]);
+
+  // Kompisliga-graf (Toppstriden omgång för omgång)
+  const raceChart = useMemo(() => {
+    const race = rivalsData?.leagueRace;
+    if (!race || race.series.length < 2) return null;
+    const allEvs = Array.from(
+      new Set(race.series.flatMap((s) => s.pointsByEvent.map((p) => p[0]))),
+    ).sort((a, b) => a - b);
+    if (allEvs.length < 2) return null;
+    const allPts = race.series.flatMap((s) => s.pointsByEvent.map((p) => p[1]));
+    const minP = Math.min(...allPts);
+    const maxP = Math.max(...allPts);
+    const span = Math.max(1, maxP - minP);
+    const width = 640;
+    const height = 185;
+    const padX = 24;
+    const padY = 18;
+    const palette = ['#fbbf24', '#34d399', '#38bdf8', '#fb7185', '#c084fc'];
+    const lines = race.series.map((s, idx) => {
+      const ptsMap = new Map(s.pointsByEvent);
+      const coords = allEvs
+        .filter((ev) => ptsMap.has(ev))
+        .map((ev) => {
+          const x = padX + ((ev - allEvs[0]) / Math.max(1, allEvs[allEvs.length - 1] - allEvs[0])) * (width - padX * 2);
+          const y = padY + (1 - ((ptsMap.get(ev)! - minP) / span)) * (height - padY * 2);
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        })
+        .join(' ');
+      const lastPts = s.pointsByEvent[s.pointsByEvent.length - 1]?.[1] ?? 0;
+      return {
+        ...s,
+        color: s.isMe ? '#fbbf24' : palette[(idx % (palette.length - 1)) + 1],
+        polyline: coords,
+        lastPts,
+      };
+    });
+    return { leagueName: race.leagueName, width, height, lines, firstEv: allEvs[0], lastEv: allEvs[allEvs.length - 1] };
+  }, [rivalsData]);
 
   const rivalEntries = useMemo(
     () =>
@@ -218,17 +260,32 @@ export function ManagerLeaguesSection({
                     <div className="inline-flex items-center justify-end gap-1.5">
                       <span>{gap === 0 ? 'Ledare' : gap}</span>
                       {!isMe && rivalsData?.entries?.[String(row.entryId)] && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setSelectedRivalId(row.entryId);
-                            window.scrollTo({ top: 0, behavior: 'smooth' });
-                          }}
-                          title={`Jämför ditt lag mot ${row.entryName}`}
-                          className="rounded-md border border-amber-400/40 bg-amber-400/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300 hover:bg-amber-400/25"
-                        >
-                          VS
-                        </button>
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSelectedRivalId(row.entryId);
+                              setRivalViewMode('vs');
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }}
+                            title={`Jämför ditt lag mot ${row.entryName}`}
+                            className="rounded-md border border-amber-400/40 bg-amber-400/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-300 hover:bg-amber-400/25"
+                          >
+                            VS
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSelectedRivalId(row.entryId);
+                              setRivalViewMode('pitch');
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }}
+                            title={`Visa fotbollsplanen för ${row.entryName}`}
+                            className="rounded-md border border-emerald-500/40 bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300 hover:bg-emerald-500/25"
+                          >
+                            Elva
+                          </button>
+                        </>
                       )}
                     </div>
                   </td>
@@ -282,6 +339,130 @@ export function ManagerLeaguesSection({
 
           {activeRival && rivalComparison ? (
             <div className="space-y-3 pt-1">
+              {/* Toggle VS vs Rival's Full Pitch */}
+              <div className="inline-flex rounded-xl border border-[#244075] bg-[#060f21] p-0.5 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setRivalViewMode('vs')}
+                  className={`inline-flex items-center gap-1 rounded-lg px-3 py-1 font-bold transition-colors ${
+                    rivalViewMode === 'vs' ? 'bg-amber-400 text-slate-950' : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  <GitCompare className="h-3 w-3" /> Jämför (VS)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setRivalViewMode('pitch')}
+                  className={`inline-flex items-center gap-1 rounded-lg px-3 py-1 font-bold transition-colors ${
+                    rivalViewMode === 'pitch' ? 'bg-amber-400 text-slate-950' : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  <Shield className="h-3 w-3" /> {activeRival.entryName}s elva
+                </button>
+              </div>
+
+              {rivalViewMode === 'pitch' ? (
+                <div className="space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="font-extrabold text-white">
+                      {activeRival.entryName}{' '}
+                      <span className="font-normal text-slate-400">({activeRival.playerName})</span>
+                    </span>
+                    <div className="flex items-center gap-2 tabular-nums">
+                      <span className="rounded-full bg-emerald-500/20 border border-emerald-500/40 px-2 py-0.5 font-bold text-emerald-300">
+                        Omg {rivalsData?.event}: {activeRival.eventPoints} p
+                      </span>
+                      <span className="text-slate-300 font-semibold">
+                        Totalt: {formatNumber(activeRival.total)} p
+                      </span>
+                      {activeRival.activeChip && (
+                        <span className="rounded-full bg-amber-400/20 px-2 py-0.5 text-[10px] font-bold text-amber-300">
+                          {getChipLabel(activeRival.activeChip)}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Rival Tactical Pitch */}
+                  <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-b from-emerald-950/85 via-[#0d2d22] to-emerald-950/85 p-3 space-y-3">
+                    {([1, 2, 3, 4] as PositionId[]).map((pos) => {
+                      const row = activeRival.picks
+                        .filter((pk) => pk[2] <= 11)
+                        .map((pk) => ({ pk, player: playerById.get(pk[0]) }))
+                        .filter((x): x is { pk: number[]; player: Player } => Boolean(x.player) && x.player!.position === pos);
+                      if (row.length === 0) return null;
+                      return (
+                        <div key={pos} className="flex justify-center gap-1.5 sm:gap-2.5 flex-wrap">
+                          {row.map(({ pk, player }) => {
+                            const isCap = pk[3] === 1;
+                            const isVc = pk[4] === 1;
+                            const mult = pk[1] || 1;
+                            return (
+                              <button
+                                key={player.id}
+                                type="button"
+                                onClick={() => onOpenPlayer?.(player.id)}
+                                className={`relative flex flex-col items-center rounded-xl border p-1.5 w-[74px] sm:w-[104px] text-center bg-slate-950/85 hover:border-amber-400 transition-colors ${
+                                  isCap ? 'border-amber-400' : 'border-emerald-500/30'
+                                }`}
+                              >
+                                {isCap && (
+                                  <span className="absolute -top-1.5 -right-1.5 flex h-4 px-1 items-center justify-center rounded-full bg-amber-400 text-[9px] font-black text-slate-950">
+                                    C{mult > 2 ? `×${mult}` : ''}
+                                  </span>
+                                )}
+                                {isVc && !isCap && (
+                                  <span className="absolute -top-1.5 -right-1.5 flex h-4 px-1 items-center justify-center rounded-full bg-slate-300 text-[8px] font-black text-slate-950">
+                                    VC
+                                  </span>
+                                )}
+                                <span className="text-[9px] font-bold text-emerald-300/80">
+                                  {teamById.get(player.teamId)?.shortName}
+                                </span>
+                                <span className="w-full truncate text-[11px] font-bold text-white">
+                                  {player.webName}
+                                </span>
+                                <span className="mt-0.5 rounded bg-slate-800 px-1.5 py-0.2 text-[10px] font-extrabold text-emerald-300 tabular-nums">
+                                  {player.eventPoints * mult} p
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Rival Bench */}
+                  <div className="grid grid-cols-4 gap-1.5">
+                    {activeRival.picks
+                      .filter((pk) => pk[2] > 11)
+                      .map((pk) => {
+                        const p = playerById.get(pk[0]);
+                        if (!p) return null;
+                        return (
+                          <button
+                            key={p.id}
+                            type="button"
+                            onClick={() => onOpenPlayer?.(p.id)}
+                            className="rounded-xl border border-slate-800 bg-slate-950/70 p-1.5 text-center hover:border-amber-400/50"
+                          >
+                            <div className="text-[9px] text-slate-400">
+                              {POSITION_SHORT[p.position]} • {teamById.get(p.teamId)?.shortName}
+                            </div>
+                            <div className="text-[11px] font-semibold text-slate-200 truncate">
+                              {p.webName}
+                            </div>
+                            <div className="text-[10px] font-bold text-slate-300 tabular-nums">
+                              {p.eventPoints} p
+                            </div>
+                          </button>
+                        );
+                      })}
+                  </div>
+                </div>
+              ) : (
+                <>
               <div className="grid grid-cols-2 gap-2.5 text-xs tabular-nums">
                 <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3">
                   <div className="font-extrabold text-emerald-300 truncate">{manager.teamName} (Du)</div>
@@ -370,6 +551,8 @@ export function ManagerLeaguesSection({
                   {rivalComparison.shared.map((id) => playerById.get(id)?.webName ?? `#${id}`).join(', ')}
                 </span>
               </div>
+                </>
+              )}
             </div>
           ) : (
             templatePlayers.length > 0 && (
@@ -396,6 +579,52 @@ export function ManagerLeaguesSection({
               </div>
             )
           )}
+        </section>
+      )}
+
+      {/* Kompisliga-graf (Toppstriden omgång för omgång) */}
+      {raceChart && (
+        <section className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] p-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <TrendingUp className="h-4 w-4 text-amber-400" />
+              <h3 className="text-sm font-bold text-white">
+                Toppstriden i {raceChart.leagueName} (Omg {raceChart.firstEv}–{raceChart.lastEv})
+              </h3>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] tabular-nums">
+              {raceChart.lines.map((l) => (
+                <span key={l.entryId} className="inline-flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: l.color }} />
+                  <span className={l.isMe ? 'font-extrabold text-amber-300' : 'text-slate-300'}>
+                    {l.entryName} ({formatNumber(l.lastPts)})
+                  </span>
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="w-full overflow-hidden rounded-xl bg-slate-950/70 border border-[#1b325c]/80 p-2">
+            <svg
+              viewBox={`0 0 ${raceChart.width} ${raceChart.height}`}
+              className="w-full h-44"
+              role="img"
+              aria-label={`Poängutveckling i ${raceChart.leagueName}`}
+            >
+              {raceChart.lines.map((l) => (
+                <polyline
+                  key={l.entryId}
+                  fill="none"
+                  stroke={l.color}
+                  strokeWidth={l.isMe ? '3.2' : '2'}
+                  strokeOpacity={l.isMe ? '1' : '0.8'}
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                  points={l.polyline}
+                />
+              ))}
+            </svg>
+          </div>
         </section>
       )}
 
@@ -516,11 +745,38 @@ export function ManagerLeaguesSection({
 
 interface HistoryProps {
   manager: ManagerData;
+  players?: Player[];
+  teams?: Team[];
   onInspectEvent?: (event: number) => void;
+  onOpenPlayer?: (id: number) => void;
 }
 
-export function ManagerHistorySection({ manager, onInspectEvent }: HistoryProps) {
+export function ManagerHistorySection({
+  manager,
+  players = [],
+  teams = [],
+  onInspectEvent,
+  onOpenPlayer,
+}: HistoryProps) {
   const history = manager.history;
+  const playerById = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
+  const teamById = useMemo(() => new Map(teams.map((t) => [t.id, t])), [teams]);
+
+  const transferStats = useMemo(() => {
+    const list = manager.transfers ?? [];
+    if (list.length === 0) return null;
+    const withDiff = list.filter((t) => typeof t.netDiff3 === 'number');
+    const best =
+      withDiff.length > 0
+        ? withDiff.reduce((b, c) => ((c.netDiff3 ?? -999) > (b.netDiff3 ?? -999) ? c : b), withDiff[0])
+        : null;
+    const worst =
+      withDiff.length > 0
+        ? withDiff.reduce((w, c) => ((c.netDiff3 ?? 999) < (w.netDiff3 ?? 999) ? c : w), withDiff[0])
+        : null;
+    const totalNet3 = withDiff.reduce((s, t) => s + (t.netDiff3 ?? 0), 0);
+    return { list, best, worst, totalNet3 };
+  }, [manager.transfers]);
   const chipByEvent = useMemo(() => {
     const map = new Map<number, string>();
     for (const c of manager.chips) {
@@ -643,6 +899,121 @@ export function ManagerHistorySection({ manager, onInspectEvent }: HistoryProps)
                 </circle>
               ))}
             </svg>
+          </div>
+        </section>
+      )}
+
+      {/* Bytesfacit – Säsongens genidrag & tyngsta byte */}
+      {transferStats && (
+        <section className="rounded-2xl border border-[#1b325c] bg-[#0e1f40] p-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <ArrowRightLeft className="h-4 w-4 text-amber-400" />
+              <h3 className="text-sm font-bold text-white">
+                Bytesfacit ({transferStats.list.length} byten • 3 omg efter byte)
+              </h3>
+            </div>
+            <span
+              className={`rounded-full px-2.5 py-0.5 text-xs font-extrabold tabular-nums ${
+                transferStats.totalNet3 >= 0
+                  ? 'bg-emerald-500/20 text-emerald-300'
+                  : 'bg-rose-500/20 text-rose-300'
+              }`}
+            >
+              Netto: {transferStats.totalNet3 >= 0 ? '+' : ''}
+              {transferStats.totalNet3} p
+            </span>
+          </div>
+
+          <div className="grid gap-2.5 sm:grid-cols-2 text-xs">
+            {transferStats.best && (
+              <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3">
+                <div className="text-[10px] font-bold uppercase text-emerald-300">
+                  Säsongens genidrag (Omg {transferStats.best.event})
+                </div>
+                <div className="mt-1 font-extrabold text-white">
+                  {playerById.get(transferStats.best.elementOut)?.webName ?? `#${transferStats.best.elementOut}`}{' '}
+                  →{' '}
+                  <span className="text-emerald-300">
+                    {playerById.get(transferStats.best.elementIn)?.webName ?? `#${transferStats.best.elementIn}`}
+                  </span>
+                </div>
+                <div className="text-[11px] text-slate-300 tabular-nums mt-0.5">
+                  In: <strong>{transferStats.best.inPoints3} p</strong> vs Ut:{' '}
+                  <strong>{transferStats.best.outPoints3} p</strong> →{' '}
+                  <strong className="text-emerald-300">+{transferStats.best.netDiff3} p</strong>
+                </div>
+              </div>
+            )}
+            {transferStats.worst && (
+              <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3">
+                <div className="text-[10px] font-bold uppercase text-rose-300">
+                  Dyraste bytet (Omg {transferStats.worst.event})
+                </div>
+                <div className="mt-1 font-extrabold text-white">
+                  {playerById.get(transferStats.worst.elementOut)?.webName ?? `#${transferStats.worst.elementOut}`}{' '}
+                  →{' '}
+                  <span className="text-rose-300">
+                    {playerById.get(transferStats.worst.elementIn)?.webName ?? `#${transferStats.worst.elementIn}`}
+                  </span>
+                </div>
+                <div className="text-[11px] text-slate-300 tabular-nums mt-0.5">
+                  In: <strong>{transferStats.worst.inPoints3} p</strong> vs Ut:{' '}
+                  <strong>{transferStats.worst.outPoints3} p</strong> →{' '}
+                  <strong className="text-rose-300">{transferStats.worst.netDiff3} p</strong>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div className="max-h-56 overflow-y-auto divide-y divide-[#1b325c]/60 rounded-xl border border-[#1b325c] bg-[#060f21]/70">
+            {transferStats.list.slice(0, 30).map((t, idx) => {
+              const pIn = playerById.get(t.elementIn);
+              const pOut = playerById.get(t.elementOut);
+              const diff = t.netDiff3 ?? 0;
+              return (
+                <div
+                  key={`${t.event}-${t.elementIn}-${t.elementOut}-${idx}`}
+                  className="flex items-center justify-between gap-2 px-3 py-2 text-xs tabular-nums"
+                >
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <span className="rounded bg-[#0e1f40] px-1.5 py-0.5 text-[10px] font-bold text-slate-300 shrink-0">
+                      O{t.event}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onOpenPlayer?.(t.elementOut)}
+                      className="text-rose-300 hover:underline truncate"
+                    >
+                      {pOut?.webName ?? `#${t.elementOut}`}
+                    </button>
+                    <span className="text-slate-500">→</span>
+                    <button
+                      type="button"
+                      onClick={() => onOpenPlayer?.(t.elementIn)}
+                      className="font-bold text-emerald-300 hover:underline truncate"
+                    >
+                      {pIn?.webName ?? `#${t.elementIn}`}
+                    </button>
+                    <span className="hidden sm:inline text-[10px] text-slate-500">
+                      ({teamById.get(pIn?.teamId ?? 0)?.shortName})
+                    </span>
+                  </div>
+                  <div className="shrink-0 flex items-center gap-2">
+                    <span className="text-[10px] text-slate-400">
+                      {t.inPoints3 ?? 0} vs {t.outPoints3 ?? 0}
+                    </span>
+                    <span
+                      className={`font-extrabold w-10 text-right ${
+                        diff > 0 ? 'text-emerald-400' : diff < 0 ? 'text-rose-400' : 'text-slate-400'
+                      }`}
+                    >
+                      {diff > 0 ? `+${diff}` : diff}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </section>
       )}

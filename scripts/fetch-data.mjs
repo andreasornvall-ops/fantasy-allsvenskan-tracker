@@ -1104,7 +1104,51 @@ async function fetchRivalsBundle(seasonId, managerData, updatedAt) {
     }
   }
 
-  return { updatedAt, season: seasonId, event: ev, managerId: managerData.id, entries };
+  // Fetch season history curves for top 4 rivals in primary private league (for Kompisliga-graf)
+  let leagueRace = existing && toNum(existing.event) === ev && existing.leagueRace ? existing.leagueRace : null;
+  if (!leagueRace && leagues.length > 0) {
+    const primary = leagues[0];
+    const topRivals = primary.standings
+      .filter((r) => r.entryId !== managerData.id)
+      .slice(0, 4);
+    const raceSeries = [
+      {
+        entryId: managerData.id,
+        entryName: managerData.teamName,
+        playerName: managerData.managerName,
+        isMe: true,
+        pointsByEvent: (managerData.history || []).map((h) => [h.event, h.totalPoints]),
+      },
+    ];
+    await Promise.all(
+      topRivals.map(async (r) => {
+        try {
+          const hist = await fetchJson(`${API_BASE}/entry/${r.entryId}/history/`);
+          const cur = Array.isArray(hist?.current) ? hist.current : [];
+          if (cur.length > 0) {
+            raceSeries.push({
+              entryId: r.entryId,
+              entryName: r.entryName,
+              playerName: r.playerName,
+              isMe: false,
+              pointsByEvent: cur.map((h) => [toNum(h.event), toNum(h.total_points)]),
+            });
+          }
+        } catch (err) {
+          console.warn(`[fetch-data] Kunde inte hämta historik för rival ${r.entryId}: ${err.message}`);
+        }
+      }),
+    );
+    if (raceSeries.length >= 2) {
+      leagueRace = {
+        leagueId: primary.id,
+        leagueName: primary.name,
+        series: raceSeries,
+      };
+    }
+  }
+
+  return { updatedAt, season: seasonId, event: ev, managerId: managerData.id, entries, leagueRace };
 }
 
 async function fetchManagerBundle(managerId, currentEvent, updatedAt) {
@@ -1144,6 +1188,23 @@ async function fetchManagerBundle(managerId, currentEvent, updatedAt) {
     historyRaw = await fetchJson(`${API_BASE}/entry/${managerId}/history/`);
   } catch (err) {
     console.warn(`[fetch-data] Kunde inte hämta historik: ${err.message}`);
+  }
+
+  let transfersRaw = [];
+  try {
+    const tr = await fetchJson(`${API_BASE}/entry/${managerId}/transfers/`);
+    if (Array.isArray(tr)) {
+      transfersRaw = tr.map((t) => ({
+        event: toNum(t.event),
+        elementIn: toNum(t.element_in),
+        elementInCost: toNum(t.element_in_cost),
+        elementOut: toNum(t.element_out),
+        elementOutCost: toNum(t.element_out_cost),
+        time: t.time || null,
+      }));
+    }
+  } catch (err) {
+    console.warn(`[fetch-data] Kunde inte hämta byteshistorik: ${err.message}`);
   }
 
   const classicLeagues = Array.isArray(entry.leagues?.classic) ? entry.leagues.classic : [];
@@ -1261,6 +1322,7 @@ async function fetchManagerBundle(managerId, currentEvent, updatedAt) {
     chips,
     history,
     pastSeasons,
+    transfers: transfersRaw,
     leagues,
   };
 }
@@ -2168,6 +2230,33 @@ async function main() {
       console.warn(`[fetch-data] Kunde inte bygga spelararkiv: ${err.message}`);
     }
     if (managerData) {
+      // Enrich manager transfers with 3-gameweek outcome from playerGwData
+      if (Array.isArray(managerData.transfers) && playerGwData?.byEvent) {
+        const ptsLookup = (ev, pid) => {
+          const rows = playerGwData.byEvent[String(ev)];
+          if (!Array.isArray(rows)) return 0;
+          const found = rows.find((r) => r[0] === pid);
+          return found ? found[1] : 0;
+        };
+        managerData.transfers = managerData.transfers.map((tr) => {
+          const inPtsGw = ptsLookup(tr.event, tr.elementIn);
+          const outPtsGw = ptsLookup(tr.event, tr.elementOut);
+          let inPts3 = 0;
+          let outPts3 = 0;
+          for (let d = 0; d < 3; d++) {
+            inPts3 += ptsLookup(tr.event + d, tr.elementIn);
+            outPts3 += ptsLookup(tr.event + d, tr.elementOut);
+          }
+          return {
+            ...tr,
+            inPointsGw: inPtsGw,
+            outPointsGw: outPtsGw,
+            inPoints3: inPts3,
+            outPoints3: outPts3,
+            netDiff3: inPts3 - outPts3,
+          };
+        });
+      }
       try {
         rivalsData = await fetchRivalsBundle(seasonId, managerData, updatedAt);
       } catch (err) {

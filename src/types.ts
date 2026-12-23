@@ -224,12 +224,42 @@ export interface RivalEntry {
   picks: number[][];
 }
 
+export interface LeagueRaceSeries {
+  entryId: number;
+  entryName: string;
+  playerName: string;
+  isMe: boolean;
+  /** [event, totalPoints][] */
+  pointsByEvent: [number, number][];
+}
+
+export interface LeagueRaceData {
+  leagueId: number;
+  leagueName: string;
+  series: LeagueRaceSeries[];
+}
+
 export interface RivalsData {
   updatedAt: string;
   season: string;
   event: number;
   managerId: number;
   entries: Record<string, RivalEntry>;
+  leagueRace?: LeagueRaceData | null;
+}
+
+export interface ManagerTransferRow {
+  event: number;
+  elementIn: number;
+  elementInCost: number;
+  elementOut: number;
+  elementOutCost: number;
+  time: string | null;
+  inPointsGw?: number;
+  outPointsGw?: number;
+  inPoints3?: number;
+  outPoints3?: number;
+  netDiff3?: number;
 }
 
 export interface SeasonsIndex {
@@ -354,6 +384,7 @@ export interface ManagerData {
   picks: ManagerPick[];
   chips: ManagerChip[];
   history: ManagerHistoryRow[];
+  transfers?: ManagerTransferRow[];
   leagues: ManagerLeague[];
 }
 

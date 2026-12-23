@@ -523,7 +523,13 @@ export function MySquadView({
 
       {/* Sub-tab: Season History */}
       {manager && subTab === 'history' && (
-        <ManagerHistorySection manager={manager} onInspectEvent={handleInspectEvent} />
+        <ManagerHistorySection
+          manager={manager}
+          players={players}
+          teams={teams}
+          onInspectEvent={handleInspectEvent}
+          onOpenPlayer={onOpenPlayer}
+        />
       )}
 
       {/* Sub-tab: Squad & Watchlist */}

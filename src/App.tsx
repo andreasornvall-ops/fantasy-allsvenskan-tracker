@@ -15,6 +15,9 @@ const PlayerDetailModal = lazy(() =>
 const QuickSearchModal = lazy(() =>
   import('./components/QuickSearchModal').then((m) => ({ default: m.QuickSearchModal })),
 );
+const BackupModal = lazy(() =>
+  import('./components/BackupModal').then((m) => ({ default: m.BackupModal })),
+);
 
 const prefetchedTabs = new Set<TabId>();
 
@@ -65,6 +68,7 @@ export function App() {
   const [activeTab, setActiveTabState] = useState<TabId>(() => readTabFromHash());
   const [modalPlayerId, setModalPlayerId] = useState<number | null>(null);
   const [quickSearchOpen, setQuickSearchOpen] = useState(false);
+  const [backupOpen, setBackupOpen] = useState(false);
   const [compareIds, setCompareIds] = useState<number[]>([]);
   const [toolsInitialSubTab, setToolsInitialSubTab] = useState<ToolsSubTab>('compare');
   const { annotations, toggleTag, setNote } = usePlayerTags();
@@ -180,6 +184,7 @@ export function App() {
       loading={loading}
       onReload={reload}
       onOpenSearch={latest ? () => setQuickSearchOpen(true) : undefined}
+      onOpenBackup={() => setBackupOpen(true)}
       onPrefetchTab={prefetchTabChunk}
     >
       {loading && !latest ? (
@@ -324,6 +329,12 @@ export function App() {
           <GitCompare className="h-4 w-4" />
           <span>Jämför ({compareIds.length}/3) →</span>
         </button>
+      )}
+
+      {backupOpen && (
+        <Suspense fallback={null}>
+          <BackupModal onClose={() => setBackupOpen(false)} />
+        </Suspense>
       )}
 
       {quickSearchOpen && latest && (

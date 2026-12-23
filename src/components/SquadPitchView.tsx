@@ -35,6 +35,7 @@ import {
 } from '../utils/format';
 import { PlayerStatusBadge } from './PlayerStatusBadge';
 import { exportSquadAsPng } from '../utils/shareImage';
+import { pickBestXI } from '../utils/analytics';
 
 type PlannedChip = 'none' | '2capt' | 'pdbus' | 'wildcard' | 'uteam';
 
@@ -120,6 +121,7 @@ export function SquadPitchView({
   );
   const [selectedPastPlayerId, setSelectedPastPlayerId] = useState<number | null>(null);
   const [selectedPlanPlayerId, setSelectedPlanPlayerId] = useState<number | null>(null);
+  const [showOptimalXi, setShowOptimalXi] = useState(false);
 
   // If season changes and planning isn't allowed, force back to 'past'
   useEffect(() => {
@@ -131,6 +133,7 @@ export function SquadPitchView({
   // Clear selected player details whenever user switches to another gameweek
   useEffect(() => {
     setSelectedPastPlayerId(null);
+    setShowOptimalXi(false);
   }, [selectedEvent]);
 
   const playerById = useMemo(() => new Map(players.map((p) => [p.id, p])), [players]);
@@ -421,6 +424,35 @@ export function SquadPitchView({
     );
   const pastActiveChip = activeSnapshot?.activeChip ?? null;
 
+  // Optimal XI ("Tänk om...") from the exact 15-man squad in this round (computed only when toggled)
+  const optimalXi = useMemo(() => {
+    if (!showOptimalXi || pastLineup.length < 11) return null;
+    const rawById = new Map<number, number>();
+    for (const x of pastLineup) {
+      rawById.set(x.player.id, x.pick.eventStats?.totalPoints ?? x.player.eventPoints);
+    }
+    const xi = pickBestXI(
+      pastLineup.map((x) => x.player),
+      (p) => rawById.get(p.id) ?? 0,
+    );
+    const capPlayer = xi.captainId ? playerById.get(xi.captainId) ?? null : null;
+    const capRaw = xi.captainId ? (rawById.get(xi.captainId) ?? 0) : 0;
+    const optimalTotal = xi.total + capRaw;
+    const actualStarterIds = new Set(pastStarters.map((x) => x.player.id));
+    const shouldStart = pastBench.filter((x) => xi.ids.has(x.player.id));
+    const shouldBench = pastStarters.filter((x) => !xi.ids.has(x.player.id));
+    return {
+      ids: xi.ids,
+      optimalTotal,
+      delta: Math.max(0, optimalTotal - pastTotalPoints),
+      capPlayer,
+      capRaw,
+      shouldStart,
+      shouldBench,
+      actualStarterIds,
+    };
+  }, [showOptimalXi, pastLineup, pastStarters, pastBench, pastTotalPoints, playerById]);
+
   // ---------- Build Planned Next-Round Lineup ----------
   const plannedLineup = useMemo(() => {
     return squad
@@ -592,6 +624,21 @@ export function SquadPitchView({
               <span className="rounded-full bg-amber-500/20 border border-amber-500/40 px-2.5 py-1 text-[11px] font-bold text-amber-300">
                 Chip: {CHIP_NAME_SV[pastActiveChip.toLowerCase()] ?? pastActiveChip}
               </span>
+            )}
+            {pastLineup.length >= 11 && (
+              <button
+                type="button"
+                onClick={() => setShowOptimalXi((v) => !v)}
+                title="Visa maximal poäng ur din egen 15-mannatrupp denna omgång"
+                className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition-colors ${
+                  showOptimalXi
+                    ? 'border-amber-400 bg-amber-400 text-slate-950'
+                    : 'border-[#244075] bg-[#060f21] text-slate-200 hover:border-amber-400/50 hover:text-amber-300'
+                }`}
+              >
+                <Sparkles className="h-3 w-3" />
+                <span>Optimal elva</span>
+              </button>
             )}
             {pastLineup.length > 0 && (
               <button
@@ -771,6 +818,62 @@ export function SquadPitchView({
             </div>
           ) : (
             <>
+              {/* Optimal XI ("Tänk om...") Analysis Banner */}
+              {optimalXi && (
+                <div className="rounded-xl border border-amber-400/40 bg-amber-400/10 p-3 text-xs space-y-1.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-extrabold text-amber-300 flex items-center gap-1.5">
+                      <Sparkles className="h-3.5 w-3.5" />
+                      Optimal elva ur din 15-mannatrupp (Omg {pastEventLabel})
+                    </span>
+                    <span className="font-extrabold text-white tabular-nums">
+                      Max: {optimalXi.optimalTotal} p{' '}
+                      {optimalXi.delta > 0 ? (
+                        <span className="text-amber-300">(+{optimalXi.delta} p kvar)</span>
+                      ) : (
+                        <span className="text-emerald-300">(Perfekt uttagning!)</span>
+                      )}
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-slate-200 flex flex-wrap gap-x-4 gap-y-1">
+                    {optimalXi.capPlayer && (
+                      <span>
+                        Optimal kapten:{' '}
+                        <strong className="text-amber-300">
+                          {optimalXi.capPlayer.webName} ({optimalXi.capRaw * 2} p)
+                        </strong>
+                      </span>
+                    )}
+                    {optimalXi.shouldStart.length > 0 && (
+                      <span>
+                        Borde startat:{' '}
+                        <strong className="text-emerald-300">
+                          {optimalXi.shouldStart
+                            .map(
+                              (x) =>
+                                `${x.player.webName} (${x.pick.eventStats?.totalPoints ?? x.player.eventPoints} p)`,
+                            )
+                            .join(', ')}
+                        </strong>
+                      </span>
+                    )}
+                    {optimalXi.shouldBench.length > 0 && (
+                      <span>
+                        Borde bänkats:{' '}
+                        <strong className="text-rose-300">
+                          {optimalXi.shouldBench
+                            .map(
+                              (x) =>
+                                `${x.player.webName} (${x.pick.eventStats?.totalPoints ?? x.player.eventPoints} p)`,
+                            )
+                            .join(', ')}
+                        </strong>
+                      </span>
+                    )}
+                  </div>
+                </div>
+              )}
+
               {/* Tactical Football Pitch */}
               <div className="relative rounded-2xl border border-emerald-500/30 bg-gradient-to-b from-emerald-950/80 via-[#0d2d22] to-emerald-950/85 p-2.5 sm:p-4 space-y-3 sm:space-y-4 overflow-hidden">
                 {/* Subtle pitch markings */}

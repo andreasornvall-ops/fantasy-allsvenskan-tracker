@@ -8,6 +8,7 @@ import {
   CalendarDays,
   CalendarPlus,
   Clock,
+  HardDrive,
   RefreshCw,
   Search,
   Shield,
@@ -35,6 +36,7 @@ interface LayoutProps {
   loading: boolean;
   onReload: () => void;
   onOpenSearch?: () => void;
+  onOpenBackup?: () => void;
   onPrefetchTab?: (tab: TabId) => void;
   children: ReactNode;
 }
@@ -121,6 +123,7 @@ export function Layout({
   loading,
   onReload,
   onOpenSearch,
+  onOpenBackup,
   onPrefetchTab,
   children,
 }: LayoutProps) {
@@ -277,6 +280,17 @@ export function Layout({
               <span>Deadlines till kalender (.ics)</span>
             </button>
           )}
+
+          {onOpenBackup && (
+            <button
+              type="button"
+              onClick={onOpenBackup}
+              className="w-full flex items-center justify-center gap-2 rounded-xl border border-[#1b325c] bg-[#0e1f40] px-3 py-1.5 text-[11px] font-semibold text-blue-200 hover:border-amber-400/40 hover:text-amber-300 transition-colors"
+            >
+              <HardDrive className="h-3.5 w-3.5" />
+              <span>Backup &amp; 2027-guide</span>
+            </button>
+          )}
         </div>
       </aside>
 
@@ -336,6 +350,17 @@ export function Layout({
                 </select>
               )}
               <DeadlineBadge events={events} nextEvent={meta?.nextEvent} />
+              {onOpenBackup && (
+                <button
+                  type="button"
+                  onClick={onOpenBackup}
+                  aria-label="Backup och inställningar"
+                  title="Backup & 2027-guide"
+                  className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#244075] bg-[#0e1f40] text-blue-100 hover:text-amber-300"
+                >
+                  <HardDrive className="h-4 w-4" />
+                </button>
+              )}
               <button
                 type="button"
                 onClick={(e) => {

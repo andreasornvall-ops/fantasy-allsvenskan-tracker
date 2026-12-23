@@ -4,6 +4,7 @@ import {
   ArrowRightLeft,
   Coins,
   Crown,
+  Flame,
   Gem,
   GitCompare,
   Loader2,
@@ -53,6 +54,9 @@ const DreamTeamPanel = lazy(() =>
 const BudgetEnablersPanel = lazy(() =>
   import('../components/BudgetEnablersPanel').then((m) => ({ default: m.BudgetEnablersPanel })),
 );
+const TrendRadarPanel = lazy(() =>
+  import('../components/TrendRadarPanel').then((m) => ({ default: m.TrendRadarPanel })),
+);
 
 export type ToolsSubTab =
   | 'compare'
@@ -60,6 +64,7 @@ export type ToolsSubTab =
   | 'planner'
   | 'draft'
   | 'dreamteam'
+  | 'trends'
   | 'budget'
   | 'differentials'
   | 'injuries';
@@ -349,6 +354,7 @@ export function ToolsView({
     { id: 'planner', label: 'Planerare', Icon: ArrowRightLeft, badge: transfers.length || undefined },
     { id: 'draft', label: 'Frikort', Icon: Wand2 },
     { id: 'dreamteam', label: 'Drömelva', Icon: Trophy },
+    { id: 'trends', label: 'Trender', Icon: Flame },
     { id: 'budget', label: 'Budget', Icon: Coins },
     { id: 'differentials', label: 'Guldkorn', Icon: Gem },
     { id: 'injuries', label: 'Skador', Icon: AlertTriangle, badge: injuryCounts.tracked || undefined },
@@ -356,8 +362,8 @@ export function ToolsView({
 
   return (
     <div className="space-y-4">
-      {/* Sub-tab bar (4x2 clean grid on mobile, inline flex on md+) */}
-      <div className="grid grid-cols-4 md:flex md:flex-wrap gap-1 rounded-2xl border border-[#1b325c] bg-[#0a1730] p-1">
+      {/* Sub-tab bar (3x3 clean grid on mobile, inline flex on md+) */}
+      <div className="grid grid-cols-3 md:flex md:flex-wrap gap-1 rounded-2xl border border-[#1b325c] bg-[#0a1730] p-1">
         {SUB_TABS.map(({ id, label, Icon, badge }) => (
           <button
             key={id}
@@ -777,6 +783,28 @@ export function ToolsView({
             playerGwPath={playerGwPath}
             managerEventsPath={managerEventsPath}
             squadIds={squadIds}
+            onOpenPlayer={onOpenPlayer}
+          />
+        </Suspense>
+      )}
+
+      {/* 3c2. TRENDRADAR (HOT vs COLD) */}
+      {subTab === 'trends' && (
+        <Suspense
+          fallback={
+            <div className="flex items-center justify-center gap-2 py-16 text-xs text-amber-300">
+              <Loader2 className="h-4 w-4 animate-spin" /> Laddar Trendradar...
+            </div>
+          }
+        >
+          <TrendRadarPanel
+            players={players}
+            teams={teams}
+            playerGwPath={playerGwPath}
+            squadIds={squadIds}
+            watchlistIds={watchlistIds}
+            onToggleSquad={onToggleSquad}
+            onToggleWatchlist={onToggleWatchlist}
             onOpenPlayer={onOpenPlayer}
           />
         </Suspense>
